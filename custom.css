@@ -145,3 +145,25 @@
   margin-top: 1px;
   line-height: 1.2;
 }
+
+/* 08. Bilingual Button Colors */
+
+html body #moreItems a {
+  color: #d4bf91 !important;
+}
+
+html body #moreItems a span {
+  color: #f5f1e8 !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+.staticNav.banner li a .jtea-jp,
+.nav-content .imgbanner+li~li a .jtea-jp {
+  color: #f5f1e8 !important;
+}
+
+html body .staticNav.banner li.membership a.btnincard,
+html body .nav-content li.membership>a.linktomypage {
+  color: #f5f1e8 !important;
+}
