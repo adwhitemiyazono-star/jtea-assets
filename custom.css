@@ -1,3 +1,127 @@
+/* ========================================
+   JAZZ&TEA ONLINE SHOP
+   Custom Stylesheet
+   ======================================== */
+
+
+/* 01. Navigation Buttons */
+
+.staticNav.banner li a,
+.nav-content .imgbanner+li~li a {
+  background: #302923 !important;
+  color: #d4bf91 !important;
+  border: 2px solid !important;
+  font: 12px/1.5 serif !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  padding: 12px 4px !important;
+  white-space: pre-line !important;
+  text-transform: uppercase;
+}
+
+.staticNav.banner a:before,
+.nav-content .imgbanner+li~li .material-icons {
+  display: none !important;
+}
+
+
+/* 02. Membership */
+
+.staticNav.banner li.membership a.btnincard {
+  color: #d4bf91 !important;
+  border-width: 1px !important;
+  padding: 6px !important;
+}
+
+.nav-content .imgbanner+li~li>a {
+  margin: 0 17px 8px !important;
+}
+
+.nav-content .membership {
+  background: #302923;
+  margin: 0 17px 8px;
+  border: 2px solid #d4bf91;
+}
+
+.nav-content li.membership>a.nav-item {
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+.nav-content li.membership>a.linktomypage {
+  margin: 0 8px 8px !important;
+  border: 1px solid !important;
+}
+
+
+/* 03. Mobile Navigation Controls */
+
+:is(.nav-close,.nav-back) a {
+  background: #302923 !important;
+  color: #d4bf91 !important;
+}
+
+:is(.nav-close,.nav-back) a span:before {
+  border-color: #d4bf91 !important;
+}
+
+
+/* 04. Category Header */
+
+#category-header {
+  background: #302923;
+  padding-block:
+    clamp(30px,830px - 100vw,65px)
+    clamp(0px,100vw - 767px,30px) !important;
+}
+
+#category-header * {
+  color: #d4bf91 !important;
+}
+
+
+/* 05. Category Navigation */
+
+:is(#x,.category a,.appsItemCategoryTag_child>a) {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #302923 !important;
+  padding: 8px 22px !important;
+}
+
+:is(#x,a).bi {
+  font-size: 11px !important;
+  color: #89733e !important;
+}
+
+:is(#x,a).bi span {
+  display: block !important;
+  font-size: 14px;
+  color: #302923;
+  margin-top: 3px;
+}
+
+
+/* 06. Hero Slideshow */
+
+.hero p.subtitle {
+  color: #d4bf91 !important;
+}
+
+.hero p,
+.hero h2 {
+  text-shadow: 0 1px 3px #000,
+               0 3px 8px #000c !important;
+}
+
+.hero p.lead {
+  font-size: clamp(12px,600vw - 4590px,18px) !important;
+  letter-spacing: .5px !important;
+}
+
+
+/* 07. View More Button */
+
 #moreItems a {
   background: #302923 !important;
   color: #d4bf91 !important;
