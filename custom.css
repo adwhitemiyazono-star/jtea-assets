@@ -821,3 +821,23 @@ html body #collections .catcard .card-title a .jtea-cat-label .jtea-cat-jp {
     font-size: 16px !important;
   }
 }
+
+/* ========================================
+   BRAND INTRODUCTION — FINAL BALANCE
+======================================== */
+
+.jtea-intro .jtea-intro-sub {
+  font-weight: 400 !important;
+}
+
+@media (min-width: 768px) {
+
+  .jtea-intro .jtea-intro-divider {
+    margin: 50px auto 18px !important;
+  }
+
+  .jtea-intro .jtea-intro-divider-bottom {
+    margin: 18px auto 0 !important;
+  }
+
+}
