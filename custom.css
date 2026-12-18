@@ -323,3 +323,19 @@ html body button.purchaseButton__btn.jtea-cart:not(:disabled):not([aria-disabled
 #mainFooter .utility.shipping .deliveryicon:before {
   color: #302923 !important;
 }
+
+/* 16. Header Typography */
+
+#headerwrap header a:not(:has(.material-icons)),
+#headerwrap header a:not(:has(.material-icons)) span,
+#headerwrap .langSelect select {
+  font-family: Vollkorn, "Noto Serif JP",
+    "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  font-variant-numeric: lining-nums !important;
+  letter-spacing: .5px !important;
+}
+
+#headerwrap .headnav .info a,
+#headerwrap .langSelect select {
+  font-weight: 400 !important;
+}
