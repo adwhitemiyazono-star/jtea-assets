@@ -126,3 +126,35 @@ if (document.readyState === 'loading') {
   setTimeout(styleSalonVisual, 2000);
 }
 
+/* 06. Add to Cart Button */
+
+(function () {
+  function styleCartButton() {
+    document.querySelectorAll('button.purchaseButton__btn').forEach(a => {
+      a.classList.toggle(
+        'jtea-cart',
+        a.textContent.trim() === 'カートに入れる'
+      );
+    });
+  }
+
+  function initCartButton() {
+    styleCartButton();
+
+    const target = document.querySelector('#item_page_wrap');
+
+    if (target) {
+      new MutationObserver(styleCartButton).observe(target, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCartButton);
+  } else {
+    initCartButton();
+  }
+})();
