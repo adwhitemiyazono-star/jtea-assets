@@ -580,3 +580,244 @@ html body #collections .catcard .card-title a .jtea-cat-label .jtea-cat-jp {
   }
 
 }
+
+/* ========================================
+   JAZZ & TEA — BRAND INTRODUCTION
+======================================== */
+
+.topIntro.imgLeft.jtea-intro {
+  background: #f9f8f5 !important;
+}
+
+.jtea-intro .topIntroBody,
+.jtea-intro .topIntroBody h2,
+.jtea-intro .topIntroBody p {
+  font-family: Vollkorn, "Noto Serif JP",
+    "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  text-align: center !important;
+  color: #302923 !important;
+  font-variant-numeric: lining-nums !important;
+}
+
+@media (min-width: 768px) {
+  .topIntro.imgLeft.jtea-intro {
+    align-items: center !important;
+  }
+
+  .jtea-intro .topIntroBody {
+    align-self: center !important;
+  }
+}
+
+/* BRAND MESSAGE */
+
+.jtea-intro .topIntroBody h2 {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 0 24px !important;
+}
+
+.jtea-intro .jtea-intro-sub {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin-top: 6px !important;
+  font-size: clamp(22px, 2.2vw, 30px) !important;
+  font-weight: 600 !important;
+  letter-spacing: 2px !important;
+  text-indent: 2px !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  transform: translateX(8px) !important;
+}
+
+/* BRAND DESCRIPTION */
+
+.jtea-intro .jtea-intro-par {
+  display: block !important;
+  font-size: clamp(14px, 1.2vw, 18px) !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+  letter-spacing: .5px !important;
+  margin-bottom: 8px !important;
+  font-variant-numeric: lining-nums !important;
+  transform: translateX(4px) !important;
+}
+
+/* BRAND LOGO */
+
+.jtea-intro .jtea-intro-brand {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  margin: 40px auto 0 !important;
+  padding: 0 !important;
+}
+
+.jtea-intro .jtea-intro-brand img {
+  display: block !important;
+  width: 320px !important;
+  max-width: 80% !important;
+  height: auto !important;
+  margin: 0 auto !important;
+}
+
+/* SHOULDER COPY */
+
+.jtea-intro .jtea-intro-shoulder {
+  display: block !important;
+  font-family: Vollkorn, serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 3px !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  color: #89733e !important;
+  -webkit-text-fill-color: #89733e !important;
+  margin: 0 auto -8px !important;
+}
+
+/* ORNAMENTAL DIVIDERS */
+
+.jtea-intro .jtea-intro-divider {
+  display: block !important;
+  width: 75% !important;
+  max-width: 440px !important;
+  margin: 80px auto 24px !important;
+}
+
+.jtea-intro .jtea-intro-divider svg {
+  display: block !important;
+  width: 100% !important;
+  height: 14px !important;
+}
+
+.jtea-intro .jtea-intro-divider-bottom {
+  margin: 24px auto 0 !important;
+}
+
+/* INTERNATIONAL AWARDS */
+
+.jtea-intro .jtea-intro-awards {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  font-variant-numeric: lining-nums !important;
+}
+
+.jtea-intro .jtea-intro-awards > span {
+  display: block !important;
+}
+
+.jtea-intro .jtea-intro-awards > .jtea-awards-title {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  letter-spacing: 2px !important;
+  line-height: 1.8 !important;
+  color: #89733e !important;
+  -webkit-text-fill-color: #89733e !important;
+  margin-bottom: 14px !important;
+}
+
+.jtea-intro .jtea-intro-awards > .jtea-award-name {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  letter-spacing: .8px !important;
+  line-height: 1.4 !important;
+  color: #302923 !important;
+  -webkit-text-fill-color: #302923 !important;
+}
+
+.jtea-intro .jtea-intro-awards > .jtea-award-rank {
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  letter-spacing: 1.2px !important;
+  line-height: 1.5 !important;
+  color: #89733e !important;
+  -webkit-text-fill-color: #89733e !important;
+  margin: 4px 0 16px !important;
+}
+
+.jtea-intro .jtea-intro-awards > .jtea-award-rank:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* HIDE ABOUT BUTTON */
+
+.jtea-intro .jtea-intro-button {
+  display: none !important;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 767px) {
+
+  .jtea-intro .topIntroBody {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .jtea-intro .topIntroBody h2 {
+    margin-bottom: 20px !important;
+  }
+
+  .jtea-intro .jtea-intro-sub {
+    font-size: 21px !important;
+    letter-spacing: 1px !important;
+    text-indent: 1px !important;
+    transform: none !important;
+  }
+
+  .jtea-intro .jtea-intro-par {
+    font-size: 14px !important;
+    line-height: 1.9 !important;
+    letter-spacing: .3px !important;
+    margin-bottom: 10px !important;
+    transform: none !important;
+  }
+
+  .jtea-intro .jtea-intro-par br {
+    display: none !important;
+  }
+
+  .jtea-intro .jtea-intro-brand {
+    margin-top: 32px !important;
+  }
+
+  .jtea-intro .jtea-intro-brand img {
+    width: 260px !important;
+    max-width: 80% !important;
+  }
+
+  .jtea-intro .jtea-intro-shoulder {
+    font-size: 10px !important;
+    letter-spacing: 2px !important;
+    margin-bottom: -4px !important;
+  }
+
+  .jtea-intro .jtea-intro-divider {
+    width: 80% !important;
+    margin: 56px auto 24px !important;
+  }
+
+  .jtea-intro .jtea-intro-divider-bottom {
+    margin: 24px auto 0 !important;
+  }
+
+  .jtea-intro .jtea-intro-awards > .jtea-award-name {
+    font-size: 16px !important;
+  }
+
+  .jtea-intro .jtea-intro-awards > .jtea-award-rank {
+    font-size: 16px !important;
+  }
+}
