@@ -125,3 +125,5 @@ if (document.readyState === 'loading') {
 } else {
   setTimeout(styleSalonVisual, 2000);
 }
+
+/* 12. Official Website Button */
