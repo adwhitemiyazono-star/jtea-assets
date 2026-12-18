@@ -240,3 +240,35 @@ html body #homecatvisual .hero a .jtea-official-jp {
   margin-top: 1px;
 }
 
+/* 13. Product Price */
+
+html body .item-price,
+html body #item_page_wrap #price p {
+  font-family: Vollkorn, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: .8px !important;
+  font-variant-numeric: lining-nums !important;
+}
+
+
+/* 14. Add to Cart Button */
+
+html body button.purchaseButton__btn.jtea-cart:not(:disabled):not([aria-disabled="true"]) {
+  background: #302923 !important;
+  color: #f5f1e8 !important;
+  border: 2px solid #d4bf91 !important;
+  border-radius: 2px !important;
+  font: 600 14px/1.4 serif !important;
+  letter-spacing: 1px !important;
+  padding: 12px 0 !important;
+  height: auto !important;
+}
+
+html body button.purchaseButton__btn.jtea-cart:not(:disabled):not([aria-disabled="true"])::before {
+  content: "ADD TO CART";
+  display: block;
+  color: #d4bf91 !important;
+  font: 400 11px/1.2 Vollkorn, serif !important;
+  letter-spacing: 2px;
+  margin-bottom: 1px !important;
+}
