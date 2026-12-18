@@ -554,3 +554,25 @@ html body button.purchaseButton__btn.jtea-cart:not(:disabled):not([aria-disabled
   width: 100% !important;
   height: 16px !important;
 }
+
+/* 18. Collections Text Color Fix */
+
+#collections .catcard .card-title a span.jtea-cat-label span.jtea-cat-en {
+  color: #e5d2a5 !important;
+}
+
+#collections .catcard .card-title a span.jtea-cat-label span.jtea-cat-jp {
+  color: #fff !important;
+}
+
+@media (hover: hover) {
+
+  #collections .catcard:hover .card-title a span.jtea-cat-label span.jtea-cat-en {
+    color: #89733e !important;
+  }
+
+  #collections .catcard:hover .card-title a span.jtea-cat-label span.jtea-cat-jp {
+    color: #302923 !important;
+  }
+
+}
