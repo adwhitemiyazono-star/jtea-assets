@@ -1,6 +1,23 @@
-#moreItems a{
-  background:#302923!important;
-  color:#d4bf91!important;
-  border:2px solid #d4bf91!important;
-  border-radius:2px!important;
+#moreItems a {
+  background: #302923 !important;
+  color: #d4bf91 !important;
+  border: 2px solid #d4bf91 !important;
+  border-radius: 2px !important;
+  font: 400 11px/1.2 serif !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  width: 300px;
+  max-width: 90%;
+  padding: 12px 0 !important;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#moreItems a span {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-top: 1px;
+  line-height: 1.2;
 }
