@@ -379,3 +379,178 @@ html body button.purchaseButton__btn.jtea-cart:not(:disabled):not([aria-disabled
     flex-shrink: 0 !important;
   }
 }
+
+/* 17. Collections Design */
+
+#collections {
+  padding-top: 0 !important;
+  padding-bottom: 48px !important;
+}
+
+#collections > h2 {
+  font-family: Vollkorn, serif !important;
+  font-size: clamp(13px, 1.2vw, 16px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  color: #89733e !important;
+  margin-top: -15px !important;
+  margin-bottom: 25px !important;
+}
+
+#collections > h2 > span {
+  display: block !important;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  font-size: clamp(22px, 2vw, 28px) !important;
+  font-weight: 400 !important;
+  letter-spacing: 1.5px !important;
+  margin-top: 2px !important;
+  line-height: 1.3 !important;
+  color: #302923 !important;
+}
+
+/* Category Image Overlay */
+
+#collections .catcard {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+#collections .catcard .card-title {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#collections .catcard .card-title > a {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(0,0,0,.6) !important;
+  transition: background .5s ease !important;
+  position: relative !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#collections .card-title .jtea-cat-label {
+  width: 100% !important;
+  max-width: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 8px !important;
+  text-align: center !important;
+  position: relative !important;
+  z-index: 1 !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+}
+
+#collections .card-title .jtea-cat-en,
+#collections .card-title .jtea-cat-jp {
+  display: block !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  text-shadow: 0 1px 3px #000, 0 2px 6px #000 !important;
+  transition: color .5s ease, text-shadow .5s ease !important;
+}
+
+#collections .card-title .jtea-cat-en {
+  font-family: Vollkorn, serif !important;
+  font-size: clamp(12px, 1.1vw, 14px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  line-height: 1.2 !important;
+  color: #e5d2a5 !important;
+}
+
+#collections .card-title .jtea-cat-jp {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  font-size: clamp(15px, 1.4vw, 18px) !important;
+  font-weight: 700 !important;
+  letter-spacing: .5px !important;
+  line-height: 1.3 !important;
+  margin-top: 2px !important;
+  color: #fff !important;
+}
+
+/* Lens Flare Effect */
+
+#collections .card-title .jtea-glow {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  opacity: 0;
+  transition: opacity .5s ease !important;
+  background:
+    radial-gradient(ellipse 75% 4% at center,
+      rgba(255,255,255,.85),
+      rgba(255,240,210,.3) 35%,
+      transparent 100%),
+    radial-gradient(ellipse 8% 35% at center,
+      rgba(255,255,255,.4),
+      transparent 100%),
+    radial-gradient(ellipse 45% 25% at center,
+      rgba(255,255,255,.65),
+      rgba(255,245,225,.3) 35%,
+      rgba(230,200,150,.08) 65%,
+      transparent 100%) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  #collections .catcard:hover .card-title > a {
+    background: transparent !important;
+  }
+
+  #collections .catcard:hover .jtea-glow {
+    opacity: 1 !important;
+  }
+
+  #collections .catcard:hover .jtea-cat-en {
+    color: #89733e !important;
+  }
+
+  #collections .catcard:hover .jtea-cat-jp {
+    color: #302923 !important;
+  }
+
+  #collections .catcard:hover .jtea-cat-en,
+  #collections .catcard:hover .jtea-cat-jp {
+    text-shadow:
+      0 0 2px #fff,
+      0 0 6px #fff,
+      0 0 12px #fff,
+      0 0 20px #fff,
+      0 0 30px #fff,
+      0 0 40px #fff !important;
+  }
+}
+
+/* Antique Gold Divider */
+
+#jtea-divider {
+  display: block !important;
+  width: 65% !important;
+  max-width: 600px !important;
+  margin: 0 auto 48px !important;
+  padding: 0 !important;
+}
+
+#jtea-divider svg {
+  display: block !important;
+  width: 100% !important;
+  height: 16px !important;
+}
