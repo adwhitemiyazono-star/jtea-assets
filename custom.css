@@ -273,7 +273,7 @@ html body button.purchaseButton__btn.jtea-cart:not(:disabled):not([aria-disabled
   margin-bottom: 1px !important;
 }
 
-/* 15. Footer Typography */
+/* 15. Footer Typography & Design */
 
 #mainFooter .utility.shipping .banner h4,
 #mainFooter .utility.shipping .banner p,
@@ -281,8 +281,45 @@ html body button.purchaseButton__btn.jtea-cart:not(:disabled):not([aria-disabled
 #mainFooter .utility.realstore dd {
   font-family: Vollkorn, "Noto Serif JP",
     "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  font-variant-numeric: lining-nums !important;
+}
+
+#mainFooter .utility h3 {
+  font-size: 16px !important;
+  letter-spacing: 1px !important;
+  line-height: 1.5 !important;
 }
 
 #mainFooter .utility.shipping .banner h4 {
+  font-size: 17px !important;
   font-weight: 700 !important;
+  letter-spacing: .5px !important;
+  line-height: 1.5 !important;
+}
+
+#mainFooter .utility.shipping .banner p,
+#mainFooter .utility.realstore dt,
+#mainFooter .utility.realstore dd {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: .5px !important;
+  line-height: 1.8 !important;
+}
+
+#mainFooter .utility.realstore dd {
+  letter-spacing: .6px !important;
+}
+
+#mainFooter .utility .read_more a {
+  font-size: 14px !important;
+  letter-spacing: .5px !important;
+  line-height: 1.6 !important;
+}
+
+#mainFooter .utility.shipping .banner {
+  background: #eae5dc !important;
+}
+
+#mainFooter .utility.shipping .deliveryicon:before {
+  color: #302923 !important;
 }
