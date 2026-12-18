@@ -126,4 +126,4 @@ if (document.readyState === 'loading') {
   setTimeout(styleSalonVisual, 2000);
 }
 
-/* 12. Official Website Button */
+/* 05. Salon Visual */
