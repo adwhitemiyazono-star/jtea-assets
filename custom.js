@@ -126,4 +126,3 @@ if (document.readyState === 'loading') {
   setTimeout(styleSalonVisual, 2000);
 }
 
-/* 05. Salon Visual */
