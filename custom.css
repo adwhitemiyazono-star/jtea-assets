@@ -167,3 +167,16 @@ html body .staticNav.banner li.membership a.btnincard,
 html body .nav-content li.membership>a.linktomypage {
   color: #f5f1e8 !important;
 }
+
+/* 09. Navigation Color Priority */
+
+html body .staticNav.banner li a .jtea-jp,
+html body .nav-content .imgbanner+li~li a .jtea-jp {
+  color: #f5f1e8 !important;
+}
+
+html body .staticNav.banner li.membership a.btnincard,
+html body .nav-content li.membership>a.linktomypage {
+  color: #f5f1e8 !important;
+  border-color: #d4bf91 !important;
+}
