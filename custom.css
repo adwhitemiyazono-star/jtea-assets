@@ -180,3 +180,62 @@ html body .nav-content li.membership>a.linktomypage {
   color: #f5f1e8 !important;
   border-color: #d4bf91 !important;
 }
+
+/* 10. Membership Login Button */
+
+html body .staticNav.banner li.membership a.btnincard,
+html body .nav-content li.membership>a.linktomypage {
+  color: #d4bf91 !important;
+  border-color: #d4bf91 !important;
+  border-width: 0.5px !important;
+}
+
+html body .staticNav.banner li.membership a.btnincard .jtea-jp,
+html body .nav-content li.membership>a.linktomypage .jtea-jp {
+  color: #d4bf91 !important;
+}
+
+
+/* 11. Salon Visual Typography */
+
+html body #homecatvisual .hero h2 {
+  font-size: clamp(24px,4vw,40px) !important;
+}
+
+html body #homecatvisual .hero p {
+  font-size: clamp(12px,600vw - 4590px,18px) !important;
+  letter-spacing: .5px !important;
+  line-height: 1.8 !important;
+}
+
+html body #homecatvisual .hero h2,
+html body #homecatvisual .hero p {
+  text-shadow: 0 1px 3px #000,
+               0 3px 8px #000c !important;
+}
+
+
+/* 12. Official Website Button */
+
+html body #homecatvisual .hero a {
+  background: rgba(48,41,35,.7) !important;
+  color: #d4bf91 !important;
+  border: .75px solid #d4bf91 !important;
+  border-radius: 2px !important;
+  font: 400 11px/1.2 serif !important;
+  letter-spacing: 2px !important;
+  width: 300px;
+  max-width: 90%;
+  padding: 12px 0 !important;
+  text-align: center;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+html body #homecatvisual .hero a .jtea-official-jp {
+  display: block;
+  color: #f5f1e8 !important;
+  font: 600 15px/1.2 serif !important;
+  letter-spacing: 1px;
+  margin-top: 1px;
+}
