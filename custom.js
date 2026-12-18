@@ -93,3 +93,35 @@ if (document.readyState === 'loading') {
 } else {
   setTimeout(styleNavColors, 2000);
 }
+
+/* 05. Salon Visual */
+
+function styleSalonVisual() {
+  const hero = document.querySelector('#homecatvisual .hero');
+  if (!hero) return;
+
+  const p = Array.from(hero.querySelectorAll('p')).find(
+    p => p.textContent.includes('お茶を知る喜び')
+  );
+
+  if (p) {
+    p.innerHTML =
+      'お茶を知る喜び、味わう楽しさ、そして新たな発見。<br>' +
+      'JAZZ & TEAは、これからもお茶の可能性を探求し続けます。';
+  }
+
+  const a = hero.querySelector('a');
+
+  if (a && !a.querySelector('.jtea-official-jp')) {
+    a.innerHTML =
+      'OFFICIAL WEBSITE<span class="jtea-official-jp">公式サイト</span>';
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(styleSalonVisual, 2000);
+  });
+} else {
+  setTimeout(styleSalonVisual, 2000);
+}
