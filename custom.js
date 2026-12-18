@@ -270,3 +270,127 @@ if (document.readyState === 'loading') {
   setTimeout(styleCollections,2000);
 
 })();
+
+/* ========================================
+   JAZZ & TEA — BRAND INTRODUCTION
+======================================== */
+
+;(() => {
+
+  function styleBrandIntro() {
+
+    const section = [...document.querySelectorAll('.topIntro.imgLeft')]
+      .find(e => e.textContent.includes('世界のお茶に魅了され'));
+
+    if (!section || section.classList.contains('jtea-intro')) return;
+
+    const body = section.querySelector('.topIntroBody');
+    if (!body) return;
+
+    const heading = body.querySelector('h2');
+
+    const paragraph = [...body.querySelectorAll('p')]
+      .find(e => e.textContent.includes('世界のお茶に魅了され'));
+
+    const button = [...body.querySelectorAll('a')]
+      .find(e => e.textContent.includes('について'));
+
+    if (!heading || !paragraph) return;
+
+    /* BRAND MESSAGE */
+
+    heading.innerHTML = `
+      <span class="jtea-intro-sub">
+        お茶の新たな、可能性を求めて。
+      </span>
+    `;
+
+    /* BRAND DESCRIPTION */
+
+    paragraph.innerHTML = `
+      <span class="jtea-intro-par">世界のお茶に魅了され、その歴史や文化、香りと味わいを探求する、<br>倉敷発のティーブランド「JAZZ &amp; TEA」。</span>
+
+      <span class="jtea-intro-par">深い知識と繊細なブレンド技術、独自の感性から生まれる、<br>100を超えるオリジナルブレンドティー。</span>
+
+      <span class="jtea-intro-par">多様なお茶文化への敬意を胸に、伝統と創造が響き合う、<br>新しいお茶の世界をお届けします。</span>
+
+      <span class="jtea-intro-brand">
+        <span class="jtea-intro-shoulder">
+          THE ART OF TEA COMPOSITION
+        </span>
+        <img
+          src="https://adwhitemiyazono-star.github.io/jtea-assets/logo.svg"
+          alt="JAZZ &amp; TEA">
+      </span>
+
+      <span class="jtea-intro-awards">
+        <span class="jtea-awards-title">
+          INTERNATIONAL AWARDS
+        </span>
+
+        <span class="jtea-award-name">
+          London Design Awards 2026
+        </span>
+
+        <span class="jtea-award-rank">
+          銀賞 — SILVER AWARD
+        </span>
+
+        <span class="jtea-award-name">
+          AVPA PARIS 2025
+        </span>
+
+        <span class="jtea-award-rank">
+          銅賞 — BRONZE AWARD
+        </span>
+      </span>
+    `;
+
+    /* ORNAMENTAL DIVIDERS */
+
+    const awards = paragraph.querySelector('.jtea-intro-awards');
+
+    const line = document.createElement('span');
+
+    line.className = 'jtea-intro-divider';
+    line.setAttribute('aria-hidden', 'true');
+
+    line.innerHTML = `
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 600 16">
+        <g fill="#b4a174">
+          <path d="M0 8 L282 7.25 L282 8.75 Z"/>
+          <path d="M600 8 L318 7.25 L318 8.75 Z"/>
+          <path d="M300 4 L304 8 L300 12 L296 8 Z"/>
+          <circle cx="288" cy="8" r="1"/>
+          <circle cx="312" cy="8" r="1"/>
+        </g>
+      </svg>
+    `;
+
+    awards.before(line);
+
+    const bottom = line.cloneNode(true);
+    bottom.classList.add('jtea-intro-divider-bottom');
+
+    awards.after(bottom);
+
+    /* HIDE ABOUT BUTTON */
+
+    if (button) {
+      button.classList.add('jtea-intro-button');
+    }
+
+    section.classList.add('jtea-intro');
+
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', styleBrandIntro);
+  } else {
+    styleBrandIntro();
+  }
+
+  setTimeout(styleBrandIntro, 2000);
+
+})();
