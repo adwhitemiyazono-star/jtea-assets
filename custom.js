@@ -158,3 +158,43 @@ if (document.readyState === 'loading') {
     initCartButton();
   }
 })();
+
+/* 16. Header Typography */
+
+#mainHeader .headMessage a span {
+  font-family: Vollkorn, "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  font-size: 14.6px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  font-variant-numeric: lining-nums !important;
+}
+
+.headnav a:not(.searchicon a),
+.headnav select,
+.headnav select option,
+.headnav .cart {
+  font-family: Vollkorn, "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+  font-variant-numeric: lining-nums !important;
+}
+
+.headnav li.info > a {
+  font-size: 15px !important;
+}
+
+#baseMenu .cart a {
+  font-family: Vollkorn, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+}
+
+@media (min-width: 768px) {
+  .headnav {
+    white-space: nowrap !important;
+  }
+
+  .headnav li {
+    flex-shrink: 0 !important;
+  }
+}
