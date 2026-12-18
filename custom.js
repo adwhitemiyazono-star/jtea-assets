@@ -52,3 +52,44 @@ if (document.readyState === 'loading') {
 } else {
   setTimeout(initializeJtea, 2000);
 }
+
+/* 04. Bilingual Button Colors */
+
+function styleNavColors() {
+  document.querySelectorAll(
+    '.staticNav.banner li a,.nav-content .imgbanner+li~li a'
+  ).forEach(a => {
+    if (a.querySelector('.jtea-jp')) return;
+
+    const w = document.createTreeWalker(a, 4);
+    const nodes = [];
+
+    while (w.nextNode()) {
+      nodes.push(w.currentNode);
+    }
+
+    nodes.forEach(n => {
+      const m = n.textContent.match(
+        /^([\s\S]*?)([ぁ-んァ-ヶ一-龯][\s\S]*)$/
+      );
+
+      if (!m) return;
+
+      const s = document.createElement('span');
+      s.className = 'jtea-jp';
+      s.textContent = m[2];
+
+      n.replaceWith(
+        document.createTextNode(m[1]), s
+      );
+    });
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(styleNavColors, 2000);
+  });
+} else {
+  setTimeout(styleNavColors, 2000);
+}
