@@ -1135,3 +1135,53 @@ html body .topIntroBody .jtea-intro-brand img{
   margin-top:-4px!important;
   padding-top:0!important;
 }
+
+/* Global Proportional Metrics */
+
+html body,
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body p,
+html body a,
+html body span,
+html body li,
+html body dt,
+html body dd,
+html body button,
+html body label{
+  font-feature-settings:"palt" 1!important;
+}
+
+/* Preserve Price & English Typography */
+
+html body .item-price,
+html body .item-price *,
+html body #item_page_wrap #price,
+html body #item_page_wrap #price *,
+html body .jtea-intro-shoulder,
+html body .jtea-intro-awards *{
+  font-feature-settings:normal!important;
+}
+
+/* Mobile Introduction - Final Typography */
+
+@media(max-width:767px){
+
+html body .topIntroBody .jtea-intro-sub{
+  font-size:clamp(16px,5.64vw,22px)!important;
+  font-feature-settings:"palt" 1!important;
+  letter-spacing:.5px!important;
+  width:calc(100% + 24px)!important;
+  max-width:none!important;
+  margin-left:-12px!important;
+  margin-right:-12px!important;
+  text-align:center!important;
+}
+
+html body .topIntroBody .jtea-intro-par{
+  letter-spacing:.2px!important;
+}
+
+}
