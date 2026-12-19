@@ -1116,3 +1116,22 @@ html body #collections .catcard:active .card-title a .jtea-cat-label span{
 }
 
 }
+
+/* Brand Logo - Final Spacing */
+
+html body .topIntroBody .jtea-intro-brand{
+  gap:0!important;
+  row-gap:0!important;
+}
+
+html body .topIntroBody .jtea-intro-shoulder{
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+  line-height:1!important;
+}
+
+html body .topIntroBody .jtea-intro-brand img{
+  display:block!important;
+  margin-top:-4px!important;
+  padding-top:0!important;
+}
