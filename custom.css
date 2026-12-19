@@ -1185,3 +1185,25 @@ html body .topIntroBody .jtea-intro-par{
 }
 
 }
+
+/* Mobile Header - Brand Wordmark */
+
+@media(max-width:767px){
+
+html body #shoplogo .logoImage{
+  content:url("https://adwhitemiyazono-star.github.io/jtea-assets/logo.svg")!important;
+  width:180px!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  vertical-align:middle!important;
+}
+
+html body #shoplogo #logo{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+}
