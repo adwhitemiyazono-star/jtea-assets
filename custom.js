@@ -394,3 +394,57 @@ if (document.readyState === 'loading') {
   setTimeout(styleBrandIntro, 2000);
 
 })();
+
+/* Mobile Brand Introduction Layout */
+
+(function(){
+
+  function initMobileIntro(){
+
+    const body=document.querySelector(
+      '.topIntro.imgLeft .topIntroBody'
+    );
+
+    if(!body)return;
+
+    const logo=body.querySelector('.jtea-intro-brand');
+    const sub=body.querySelector('.jtea-intro-sub');
+
+    if(!logo||!sub)return;
+
+    const marker=document.createComment('jtea-logo-position');
+    logo.before(marker);
+
+    const mobile=window.matchMedia('(max-width:767px)');
+
+    function updateLayout(){
+
+      if(mobile.matches){
+        sub.before(logo);
+      }else{
+        marker.after(logo);
+      }
+
+    }
+
+    body.querySelectorAll('.jtea-intro-par').forEach(e=>{
+      e.innerHTML=e.innerHTML.replace(
+        /JAZZ\s*(?:&amp;|&)\s*TEA/g,
+        'JAZZ&nbsp;&amp;&nbsp;TEA'
+      );
+    });
+
+    updateLayout();
+    mobile.addEventListener('change',updateLayout);
+
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',()=>{
+      setTimeout(initMobileIntro,2500);
+    });
+  }else{
+    setTimeout(initMobileIntro,2500);
+  }
+
+})();
