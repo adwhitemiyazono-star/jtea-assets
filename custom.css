@@ -944,3 +944,175 @@ html body #collections .catcard .card-title a .jtea-cat-label .jtea-cat-jp {
   }
 
 }
+
+/* Mobile Optimization & Awards Refinement */
+
+/* PC & Mobile Awards */
+
+html body .topIntroBody .jtea-intro-awards>.jtea-award-name{
+  font-weight:400!important;
+  letter-spacing:.3px!important;
+  color:#5c5145!important;
+  -webkit-text-fill-color:#5c5145!important;
+}
+
+/* Mobile Only */
+
+@media(max-width:767px){
+
+/* Brand Introduction */
+
+html body .topIntro.imgLeft{
+  padding-bottom:16px!important;
+  row-gap:0!important;
+}
+
+html body .topIntro.imgLeft .topIntroBody{
+  padding-top:16px!important;
+  padding-bottom:0!important;
+}
+
+html body .topIntro.imgLeft .topIntroBody h2{
+  margin-bottom:12px!important;
+}
+
+html body .topIntroBody .jtea-intro-brand{
+  margin:0 auto 12px!important;
+}
+
+html body .topIntroBody .jtea-intro-brand img{
+  width:180px!important;
+  max-width:72%!important;
+  margin:0 auto!important;
+}
+
+html body .topIntroBody .jtea-intro-shoulder{
+  font-size:9.5px!important;
+  letter-spacing:1.3px!important;
+  line-height:1.4!important;
+  margin-bottom:0!important;
+}
+
+html body .topIntroBody .jtea-intro-sub{
+  font-size:18px!important;
+  line-height:1.45!important;
+  letter-spacing:.3px!important;
+  margin:0 auto 12px!important;
+}
+
+html body .topIntroBody .jtea-intro-par{
+  font-size:13.5px!important;
+  line-height:1.55!important;
+  letter-spacing:0!important;
+  margin-bottom:5px!important;
+  width:calc(100% + 12px)!important;
+  max-width:none!important;
+  margin-left:-6px!important;
+  margin-right:-6px!important;
+  text-wrap:pretty!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+
+html body .topIntroBody .jtea-intro-par br{
+  display:none!important;
+}
+
+/* International Awards */
+
+html body .topIntroBody .jtea-intro-divider{
+  width:70%!important;
+  margin:16px auto 12px!important;
+}
+
+html body .topIntroBody .jtea-intro-divider svg{
+  height:8px!important;
+}
+
+html body .topIntroBody .jtea-intro-awards{
+  padding:0!important;
+  margin:0 auto!important;
+  line-height:1.3!important;
+}
+
+html body .topIntroBody .jtea-intro-awards>.jtea-awards-title{
+  font-size:9px!important;
+  letter-spacing:1.5px!important;
+  margin-bottom:8px!important;
+}
+
+html body .topIntroBody .jtea-intro-awards>.jtea-award-name{
+  font-size:13px!important;
+  font-weight:400!important;
+  line-height:1.4!important;
+}
+
+html body .topIntroBody .jtea-intro-awards>.jtea-award-rank{
+  font-size:12px!important;
+  line-height:1.3!important;
+  letter-spacing:.5px!important;
+  margin:2px 0 8px!important;
+}
+
+html body .topIntroBody .jtea-intro-awards>.jtea-award-rank:last-child{
+  margin-bottom:0!important;
+}
+
+html body .topIntroBody .jtea-intro-divider-bottom{
+  margin:12px auto 0!important;
+}
+
+/* Collections - Mobile Touch Effect */
+
+html body #collections .catcard .jtea-glow{
+  display:none!important;
+  opacity:0!important;
+}
+
+html body #collections .catcard .card-title > a,
+html body #collections .catcard:hover .card-title > a{
+  background:rgba(0,0,0,.60)!important;
+  transition:background-color .15s ease!important;
+}
+
+html body #collections .catcard:active .card-title > a{
+  background:rgba(0,0,0,.20)!important;
+}
+
+html body #collections .catcard .card-title a .jtea-cat-label{
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+
+html body #collections .catcard .card-title a .jtea-cat-label .jtea-cat-en,
+html body #collections .catcard:hover .card-title a .jtea-cat-label .jtea-cat-en,
+html body #collections .catcard:active .card-title a .jtea-cat-label .jtea-cat-en{
+  color:#e5d2a5!important;
+  -webkit-text-fill-color:#e5d2a5!important;
+}
+
+html body #collections .catcard .card-title a .jtea-cat-label .jtea-cat-jp,
+html body #collections .catcard:hover .card-title a .jtea-cat-label .jtea-cat-jp,
+html body #collections .catcard:active .card-title a .jtea-cat-label .jtea-cat-jp{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+
+html body #collections .catcard .card-title a .jtea-cat-label span,
+html body #collections .catcard:hover .card-title a .jtea-cat-label span,
+html body #collections .catcard:active .card-title a .jtea-cat-label span{
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:
+    0 0 2px rgba(0,0,0,.90),
+    0 1px 4px rgba(0,0,0,.80),
+    0 2px 8px rgba(0,0,0,.60),
+    0 0 16px rgba(0,0,0,.40),
+    0 0 24px rgba(0,0,0,.25)!important;
+}
+
+}
