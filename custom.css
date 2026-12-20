@@ -1868,3 +1868,9 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     margin-bottom: 34px !important;
   }
 }
+
+@media (max-width: 767px) {
+  body.tempTop #pagetopAnchor #moreItems {
+    padding-top: 12px !important;
+  }
+}
