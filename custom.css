@@ -2036,3 +2036,12 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     pointer-events: none;
   }
 }
+
+/* スマホ版：ヘッダーのロゴ下の装飾線を削除 */
+
+@media (max-width: 1000px) {
+  #headerwrap > #shoplogo::after {
+    content: none !important;
+    display: none !important;
+  }
+}
