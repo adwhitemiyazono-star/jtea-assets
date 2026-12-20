@@ -1230,11 +1230,6 @@ html body #shoplogo #logo{
     right: 10px !important;
   }
 
-  body:has(#mainHeader > .toggle.hc-nav-trigger)
-  .hc-nav-trigger.hc-nav-1:not(.toggle) {
-    display: none !important;
-  }
-
 }
 
 /* JAZZ & TEA — Top Visual Bilingual */
@@ -1667,3 +1662,59 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider
         margin-bottom: 15px !important;
     }
 }
+
+/* JAZZ & TEA: mobile navigation and homepage spacing */
+@media (max-width: 1000px) {
+  #mainHeader > .toggle.hc-nav-trigger:not(:has(span)) {
+    display: none !important;
+  }
+  body:has(#mainHeader > .toggle.hc-nav-trigger) .mobileNav + .hc-nav-trigger.hc-nav-1:not(.toggle) {
+    display: block !important;
+    position: fixed !important;
+    top: 8px !important;
+    left: 12px !important;
+    width: 44px;
+    height: 44px;
+  }
+  body:has(#headerwrap.unpinned) .mobileNav + .hc-nav-trigger.hc-nav-1:not(.toggle) {
+    visibility: hidden !important;
+  }
+  body:has(#mainHeader > .toggle.hc-nav-trigger) .mobileNav + .hc-nav-trigger.hc-nav-1:not(.toggle) > span {
+    left: 8px;
+  }
+}
+@media (max-width: 767px) {
+  html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+    margin-top: 16px !important;
+  }
+  html body #pagetopAnchor .topIntro.jtea-intro {
+    padding-bottom: 10px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .topIntroBody {
+    padding-top: 12px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .topIntroBody h2 {
+    margin-bottom: 10px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-brand {
+    margin-bottom: 8px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-sub {
+    margin-bottom: 0 !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+    margin-top: 4px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-par {
+    margin-bottom: 5px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    margin-top: 10px !important;
+    line-height: 1.55 !important;
+    text-align: left !important;
+  }
+  html body #pagetopAnchor .topIntro.jtea-intro .jtea-intro-divider:not(.jtea-intro-divider-bottom) {
+    margin: 17px auto 10px !important;
+  }
+}
+
