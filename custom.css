@@ -1855,3 +1855,16 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     margin-bottom: 22px !important;
   }
 }
+
+/* スマホ版：ロゴを写真とキャッチの中央に配置 */
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jtea-intro .topIntroImg > img {
+    display: block !important;
+  }
+  html body #pagetopAnchor .jtea-intro .topIntroBody {
+    padding-top: 34px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-brand {
+    margin-bottom: 34px !important;
+  }
+}
