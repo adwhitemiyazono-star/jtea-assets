@@ -249,3 +249,16 @@ html.jtea-product-v1 body #item_page_wrap #price .tax.jtea-tax-bilingual {
 @media(max-width:767px) {
   .jtea-product-v1 #item-body .jtea-product-header.jtea-product-other .jtea-product-name {font-size:24px!important}
 }
+
+/* 販売期間のデザイン調整 */
+
+html body #itemAttention .salesPeriod {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  color: #89733e !important;
+  font-weight: 500 !important;
+  padding: 0 !important;
+  margin: 4px 0 !important;
+}
