@@ -1207,3 +1207,23 @@ html body #shoplogo #logo{
 }
 
 }
+
+/* Mobile Layout Refinement */
+
+@media (max-width: 999px) {
+
+  /* 商品写真と商品タイトルの余白 */
+  #item_page_wrap .firstview #item-photos + #item-body {
+    margin-top: 12px !important;
+  }
+
+  /* ハンバーガーメニューの固定表示を解除 */
+  #mainHeader {
+    position: relative !important;
+  }
+
+  #mainHeader > .hc-nav-trigger {
+    position: absolute !important;
+  }
+
+}
