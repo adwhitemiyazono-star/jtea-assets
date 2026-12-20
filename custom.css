@@ -1959,12 +1959,12 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
   .sideArea .categoryNav > ul.category > li > :is(#x, a):is(
     [href$="/categories/6778139"], [href$="/categories/6685288"]
   ) {
-    padding-bottom: 20px !important;
+    padding-bottom: 24px !important;
   }
   .sideArea .categoryNav > ul.category > li:has(> a:is(
     [href$="/categories/6778139"], [href$="/categories/6685288"]
   )) + li > :is(#x, a) {
-    padding-top: 20px !important;
+    padding-top: 24px !important;
   }
   html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
     margin-top: 30px !important;
