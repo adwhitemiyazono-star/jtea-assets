@@ -2660,3 +2660,16 @@ html body #ShopInquiryInquiryForm #buttonLeave {
     }
 
 }
+
+/* スマホ版 MEMBERSHIP 内部の余白調整 */
+
+@media screen and (max-width: 1000px) {
+
+    html body .hc-offcanvas-nav .nav-content
+    ul > li.membership:has(> a.linktomypage.nav-item)
+    > a.linktoguide.nav-item {
+        padding: 12px 4px 3px !important;
+        margin-bottom: 0 !important;
+    }
+
+}
