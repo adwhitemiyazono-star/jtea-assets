@@ -448,3 +448,58 @@ if (document.readyState === 'loading') {
   }
 
 })();
+
+/* JAZZ & TEA — Top Visual English */
+(function () {
+  function initHomeBilingual() {
+    if (location.pathname !== "/") return;
+
+    const translations = {
+      "音楽を、味覚に翻訳する。": [
+        "Music, Translated into Taste.",
+        "Original tea blends, each inspired by a jazz tune."
+      ],
+      "100を超える、味わいの旋律。": [
+        "Over 100 Melodies of Flavour.",
+        "Fine ingredients, the delicate art of blending."
+      ],
+      "お茶の世界を、もっと自由に。": [
+        "Tea Without Boundaries.",
+        "Find your own cup, by aroma, colour or mood."
+      ]
+    };
+
+    document.querySelectorAll(
+      "#pagetopAnchor .flexslider .slides .hero"
+    ).forEach(function (hero) {
+      if (hero.classList.contains("jtea-home-bilingual")) return;
+
+      const title = hero.querySelector("h2");
+      const lead = hero.querySelector(".lead");
+
+      if (!title || !lead) return;
+
+      const en = translations[title.textContent.trim()];
+      if (!en) return;
+
+      function addEnglish(parent, text, className) {
+        const span = document.createElement("span");
+        span.className = className;
+        span.lang = "en";
+        span.textContent = text;
+        parent.appendChild(span);
+      }
+
+      addEnglish(title, en[0], "jtea-home-title-en");
+      addEnglish(lead, en[1], "jtea-home-lead-en");
+
+      hero.classList.add("jtea-home-bilingual");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHomeBilingual);
+  } else {
+    initHomeBilingual();
+  }
+})();
