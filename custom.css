@@ -1781,3 +1781,27 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider
     text-align: center !important;
   }
 }
+
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jtea-intro .jtea-intro-sub {
+    font-size: clamp(17px, 4.6vw, 18px) !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+    font-size: 14px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-awards > .jtea-awards-title {
+    line-height: 1.15 !important;
+    margin-bottom: 5px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-awards > .jtea-award-name {
+    line-height: 1.15 !important;
+    margin-bottom: 0 !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-awards > .jtea-award-rank {
+    line-height: 1.15 !important;
+    margin: 1px 0 6px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-awards > .jtea-award-rank:last-child {
+    margin-bottom: 0 !important;
+  }
+}
