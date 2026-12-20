@@ -1740,3 +1740,19 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider
     line-height: 1.42 !important;
   }
 }
+
+/* JAZZ & TEA: mobile brand introduction, finer spacing */
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+    margin-top: -5px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .topIntroBody h2 {
+    margin-bottom: 14px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    font-size: 12.5px !important;
+    line-height: 1.30 !important;
+    color: #756c60 !important;
+    text-align: center !important;
+  }
+}
