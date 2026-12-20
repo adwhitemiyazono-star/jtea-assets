@@ -804,3 +804,16 @@
   }
 
 })();
+
+(() => {
+  const base = 'https://adwhitemiyazono-star.github.io/jtea-assets/';
+
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = base + 'polish.css?v=1';
+  document.head.appendChild(css);
+
+  const js = document.createElement('script');
+  js.src = base + 'polish.js?v=1';
+  document.head.appendChild(js);
+})();
