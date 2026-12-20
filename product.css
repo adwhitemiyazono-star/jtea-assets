@@ -275,3 +275,25 @@ html body #purchase_form option {
   font-variant-numeric: lining-nums proportional-nums !important;
   font-feature-settings: "palt" 1, "lnum" 1, "onum" 0 !important;
 }
+
+/* 数字専用フォント */
+@font-face {
+  font-family: "JTEA Numbers";
+  src: local("Times New Roman"),
+       local("TimesNewRomanPSMT"),
+       local("Noto Serif");
+  unicode-range: U+0030-0039;
+}
+
+/* 商品説明・購入情報の数字を最適化 */
+html body #item_detail .jtea-content,
+html body #item_detail .jtea-content *,
+html body #itemAttention .attention,
+html body #itemAttention .attention *,
+html body #purchase_form label,
+html body #purchase_form select,
+html body #purchase_form option {
+  font-family: "JTEA Numbers", "Vollkorn",
+    "Noto Serif JP", "Hiragino Mincho ProN",
+    "Yu Mincho", serif !important;
+}
