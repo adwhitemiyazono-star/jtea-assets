@@ -557,9 +557,7 @@ if (document.readyState === 'loading') {
 
             var isPC = !!a.closest('.staticNav.banner');
 
-            var jpText = isPC
-                ? 'お問い合わせください'
-                : 'お問い合わせ';
+            var jpText = 'お問い合わせ';
 
             var currentEn = a.querySelector('.jtea-contact-en');
             var currentJp = a.querySelector('.jtea-contact-jp');
