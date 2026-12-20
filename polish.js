@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v3
+/* JAZZ & TEA — site-wide polish v4
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
@@ -123,27 +123,81 @@
     }
     titleCover();
   }
-  // Correct just the mobile title's hidden top padding when a fixed header
-  // or announcement ticker overlaps the title at the top of the page.
+  // The original theme uses ID-specific important rules. Only the two
+  // verified title elements receive inline-important geometry on mobile.
+  // Preserve any pre-existing inline declarations when returning to desktop.
+  const titleOriginal = new WeakMap();
+  function setTitleStyles(el, values) {
+    if (!el) return;
+    let old = titleOriginal.get(el);
+    if (!old) { old = new Map(); titleOriginal.set(el, old); }
+    for (const [property,value] of Object.entries(values)) {
+      if (!old.has(property)) old.set(property,[el.style.getPropertyValue(property),el.style.getPropertyPriority(property)]);
+      if (el.style.getPropertyValue(property)!==value || el.style.getPropertyPriority(property)!=='important')
+        el.style.setProperty(property,value,'important');
+    }
+  }
+  function restoreTitleStyles(el) {
+    const old = el && titleOriginal.get(el);
+    if (!old) return;
+    for (const [property,[value,priority]] of old) {
+      if (value) el.style.setProperty(property,value,priority);
+      else el.style.removeProperty(property);
+    }
+    titleOriginal.delete(el);
+  }
   function titleCover() {
-    const title = path === '/about'
-      ? q('.mainArea-inner > .jt-polish-page-title')
-      : q('.inquirySection > h1');
+    const contactTitle = q('#contact .inquirySection > h1');
+    const title = contactTitle || (path === '/about' && q('.mainArea-inner > .jt-polish-page-title'));
     if (!title) return;
+    const heading = contactTitle || q('h1,h2',title);
+    if (!heading) return;
     if (!window.matchMedia('(max-width:767px)').matches) {
+      restoreTitleStyles(title);
+      if (heading!==title) restoreTitleStyles(heading);
       title.style.removeProperty('--jt-title-cover');
       return;
     }
+    // Keep the measured padding stable while the visitor scrolls.
     if (window.scrollY > 2) return;
-    const bars = [q('#mainHeader'), q('#mainHeader .headMessage')].filter(Boolean);
+    const bars = [q('#headerwrap'),q('#mainHeader'),q('#mainHeader .headMessage'),q('#shoplogo')].filter(Boolean);
     const bottoms = bars.map(e => {
-      const r = e.getBoundingClientRect();
-      const cs = getComputedStyle(e);
-      return r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' ? r.bottom : 0;
+      const r=e.getBoundingClientRect(), cs=getComputedStyle(e);
+      return r.height>0 && r.width>0 && r.bottom>0 && r.bottom<Math.min(280,window.innerHeight*.55) && cs.display!=='none' && cs.visibility!=='hidden' ? r.bottom : 0;
     });
-    if (!bottoms.length) return;
-    const overlap = Math.max(0, Math.min(64, Math.ceil(Math.max(...bottoms) - title.getBoundingClientRect().top)));
-    title.style.setProperty('--jt-title-cover', overlap + 'px');
+    const top=title.getBoundingClientRect().top;
+    const overlap=Math.max(0,Math.min(150,Math.ceil(Math.max(0,...bottoms)-top)));
+    setTitleStyles(title,{
+      'display':'block','box-sizing':'border-box','height':'auto','min-height':'0',
+      'max-height':'none','padding-top':(22+overlap)+'px','padding-bottom':'22px',
+      'padding-left':'16px','padding-right':'16px','text-align':'center'
+    });
+    setTitleStyles(heading,{
+      'font-size':'clamp(20px,5.5vw,28px)','line-height':'1.4','font-weight':'400',
+      'letter-spacing':'.025em','white-space':'normal','overflow-wrap':'break-word',
+      'text-align':'center'
+    });
+    if (heading!==title) setTitleStyles(heading,{'margin':'0','padding':'0','height':'auto','min-height':'0'});
+  }
+  // Keep each existing footer link, destination, hidden state and cart behavior.
+  // Only convert the known Japanese/default labels; leave translated labels alone.
+  function bottomFooter() {
+    const bar=q('#pagetopAnchor > .footerbar') || q('.footerbar');
+    if (!bar) return;
+    bar.classList.add('jt-polish-bottom-footer');
+    const defs=[
+      ['top','HOME','トップページ',/^(HOME|トップページ)$/i],
+      ['about','ABOUT US','ブランド紹介',/^ABOUT US ブランド紹介$/i],
+      ['contact','CONTACT','お問い合わせ',/^(Contact Us|CONTACT お問い合わせ|お問い合わせ)$/i],
+      ['membership','MEMBERSHIP TERMS','会員規約',/^会員規約$/],
+      ['privacy','PRIVACY POLICY','プライバシーポリシー',/^プライバシーポリシー$/],
+      ['law','LEGAL NOTICE','特定商取引法に基づく表記',/^特定商取引法に基づく表記$/]
+    ];
+    const nav=q('.pagenav',bar);
+    if (!nav || !jp(nav.textContent)) return;
+    for (const [cls,en,ja,re] of defs) {
+      pair(q('li.'+cls+' > a',nav),en,ja,'jt-polish-footerlink',s=>re.test(s));
+    }
   }
   function footer() {
     const f = q('#mainFooter #utilities');
@@ -327,7 +381,7 @@
   function run() {
     // Separate sections: one unexpected theme structure cannot disable the rest.
     for (const job of [
-      staticTitles, footer, about, membership, product, () => {
+      staticTitles, footer, bottomFooter, about, membership, product, () => {
         if (path === '/search') {
           root.classList.add('jt-polish-search');
           productCards(q('#itemthumbs'));
@@ -343,9 +397,11 @@
   // A bounded retry, without a page-wide observer or overriding theme listeners.
   window.addEventListener('load', run, {once:true});
   window.addEventListener('resize',staticTitles,{passive:true});
-  if (path === '/about' || q('.inquirySection')) {
+  if (path === '/about' || /contact|inquiry/i.test(path) || q('.inquirySection')) {
     // Recalculate after layout/font loading and when the top returns into view.
     requestAnimationFrame(titleCover);
+    setTimeout(titleCover,250);
+    setTimeout(titleCover,1000);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(titleCover);
     window.addEventListener('scroll', () => {
       if (window.scrollY <= 2) titleCover();

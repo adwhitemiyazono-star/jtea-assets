@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v3
+/* JAZZ & TEA — site-wide polish v4
    Load AFTER custom.css, product.css and listing.css.
    Scoped additions; never edits BASE checkout, header, drawer or hero. */
 :root {
@@ -494,4 +494,207 @@ html.jt-polish-contact #ShopInquiryInquiryForm dl > dd.error:empty {
     min-height:135px!important;
     font-size:16px!important;
   }
+}
+
+/* v4: contact title geometry and spacing; ID-specific rules win over the
+   previous theme's important declarations. No changes to BASE form behavior. */
+html.jt-polish-contact #pagetopAnchor .mainArea-inner #contact .inquirySection > h1 {
+  display:block!important;box-sizing:border-box!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  padding:34px 60px!important;margin:0 0 28px!important;
+  font:400 clamp(25px,2.5vw,36px)/1.4 var(--jt-polish-serif)!important;
+  letter-spacing:.025em!important;color:var(--jt-polish-gold-light)!important;
+  background:#141313 var(--jt-polish-texture) center/cover!important;
+  border-bottom:1px solid rgba(212,191,145,.5)!important;
+}
+html.jt-polish-contact #pagetopAnchor .mainArea-inner #contact .inquirySection > p:first-of-type,
+html.jt-polish-contact #pagetopAnchor .mainArea-inner #contact .inquirySection > #ShopInquiryInquiryForm {
+  width:85%!important;max-width:800px!important;min-width:0!important;
+  box-sizing:border-box!important;margin:0 auto!important;padding:0!important;
+}
+html.jt-polish-contact #pagetopAnchor .mainArea-inner #contact .inquirySection > p:first-of-type {
+  margin-bottom:20px!important;font:400 15px/1.65 var(--jt-polish-info-font)!important;
+  color:var(--jt-polish-ink)!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm > dl {
+  margin:0!important;padding:0!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dt {
+  margin:0 0 7px!important;font-size:15px!important;line-height:1.5!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd:not(.error) {
+  margin:0 0 18px!important;padding:0!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd:has(>textarea) {
+  margin-bottom:0!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd.error:empty {
+  display:none!important;margin:0!important;padding:0!important;min-height:0!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd > input:not([type=hidden]) {
+  height:48px!important;min-height:44px!important;padding:10px 12px!important;
+  font-size:16px!important;box-sizing:border-box!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd > textarea {
+  height:auto!important;min-height:148px!important;padding:12px!important;box-sizing:border-box!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm > .clear {
+  margin:0!important;padding:0!important;min-height:0!important;height:0!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm .control-panel {
+  padding:20px 0 0!important;margin:0!important;min-height:0!important;height:auto!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm #buttonLeave {
+  box-sizing:border-box!important;height:auto!important;min-height:48px!important;
+  padding:12px 18px!important;margin:0 auto!important;line-height:1.5!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm > p:last-of-type {
+  display:block!important;width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;padding:0!important;margin:18px 0 0!important;
+  font:400 12px/1.65 var(--jt-polish-info-font)!important;color:#625e56!important;
+  text-align:left!important;overflow-wrap:break-word!important;
+}
+html.jt-polish-contact #pagetopAnchor .mainArea-inner {
+  padding-bottom:28px!important;
+}
+html.jt-polish-contact #pagetopAnchor #contact.static_wrap,
+html.jt-polish-contact #pagetopAnchor #contact .main,
+html.jt-polish-contact #pagetopAnchor #contact .inquirySection {
+  margin-bottom:0!important;padding-bottom:0!important;
+}
+html.jt-polish-contact #pagetopAnchor #mainFooter #utilities {
+  padding-top:24px!important;
+}
+
+/* End-of-page navigation: share the shop's existing black stone texture and
+   gold rather than a different plain grey footer. Layout is local to this bar. */
+html body #pagetopAnchor > .footerbar,
+html body .footerbar.jt-polish-bottom-footer {
+  box-sizing:border-box!important;min-height:0!important;height:auto!important;
+  padding:27px clamp(20px,3vw,48px) 22px!important;
+  background:#141313 var(--jt-polish-texture) center/cover!important;
+  border-top:1px solid rgba(212,191,145,.72)!important;
+  color:#d4bf91!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footernav {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:16px!important;min-width:0!important;width:100%!important;
+  box-sizing:border-box!important;margin:0!important;padding:0!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footernav::before,
+html body .footerbar.jt-polish-bottom-footer .footernav::after,
+html body .footerbar.jt-polish-bottom-footer .pagenav::before,
+html body .footerbar.jt-polish-bottom-footer .pagenav::after {
+  display:none!important;content:none!important;
+}
+html body .footerbar.jt-polish-bottom-footer .pagenav {
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  flex:1 1 auto!important;flex-wrap:wrap!important;gap:10px 20px!important;
+  list-style:none!important;float:none!important;min-width:0!important;
+  width:auto!important;margin:0!important;padding:0!important;
+}
+html body .footerbar.jt-polish-bottom-footer .pagenav > li {
+  float:none!important;box-sizing:border-box!important;min-width:0!important;
+  width:auto!important;margin:0!important;padding:0!important;text-align:center!important;
+}
+html body .footerbar.jt-polish-bottom-footer .pagenav > li > a {
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;min-height:44px!important;
+  box-sizing:border-box!important;padding:5px 0!important;
+  font:400 13px/1.45 var(--jt-polish-serif)!important;
+  color:#f1e9da!important;text-decoration:none!important;text-align:center!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-footerlink .jt-polish-en {
+  display:block!important;color:#d4bf91!important;
+  font:400 11px/1.35 var(--jt-polish-serif)!important;letter-spacing:.09em!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-footerlink .jt-polish-jp {
+  display:block!important;color:#f1e9da!important;
+  font:400 12px/1.45 var(--jt-polish-serif)!important;letter-spacing:.025em!important;
+}
+html body .footerbar.jt-polish-bottom-footer .pagenav a:hover {text-decoration:underline!important;text-underline-offset:4px!important}
+html body .footerbar.jt-polish-bottom-footer a:focus-visible {
+  outline:1px solid #d4bf91!important;outline-offset:4px!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc,
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu {
+  position:static!important;float:none!important;flex:0 0 auto!important;
+  width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+  background:none!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu > ul {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  list-style:none!important;margin:0!important;padding:0!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.base[style*="visibility: hidden"],
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.base[style*="visibility:hidden"] {
+  /* Keep BASE's hidden logo hidden, without a phantom flex gap. */
+  width:0!important;margin:0!important;padding:0!important;overflow:hidden!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart {
+  float:none!important;margin:0!important;padding:0!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a {
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;min-height:44px!important;min-width:44px!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a > img {
+  width:24px!important;height:auto!important;max-height:24px!important;object-fit:contain!important;
+  filter:brightness(0) saturate(100%) invert(83%) sepia(26%) saturate(466%) hue-rotate(354deg) brightness(96%) contrast(88%)!important;
+  opacity:1!important;
+}
+html body .footerbar.jt-polish-bottom-footer > address {
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  margin:15px auto 0!important;padding:13px 0 0!important;
+  border-top:1px solid rgba(212,191,145,.24)!important;
+  color:#c5b793!important;font:400 12px/1.5 var(--jt-polish-serif)!important;
+  text-align:center!important;letter-spacing:.025em!important;overflow-wrap:anywhere!important;
+}
+html body #pagetopAnchor #mainFooter #utilities {padding-bottom:26px!important}
+
+/* Mobile: center the visible part of the title; JS adds only the actual
+   header overlap to top padding. Keep links and form controls touch-friendly. */
+@media(max-width:767px) {
+  html.jt-polish-contact #pagetopAnchor .mainArea-inner #contact .inquirySection > h1,
+  html.jt-polish-about #pagetopAnchor .mainArea-inner > .jt-polish-page-title {
+    padding:22px 16px!important;min-height:0!important;height:auto!important;
+    max-height:none!important;text-align:center!important;margin-bottom:22px!important;
+  }
+  html.jt-polish-contact #pagetopAnchor .mainArea-inner #contact .inquirySection > h1,
+  html.jt-polish-about #pagetopAnchor .mainArea-inner > .jt-polish-page-title :is(h1,h2) {
+    font:400 clamp(20px,5.5vw,28px)/1.4 var(--jt-polish-serif)!important;
+    text-align:center!important;letter-spacing:.025em!important;white-space:normal!important;
+  }
+  html.jt-polish-contact #pagetopAnchor .mainArea-inner #contact .inquirySection > p:first-of-type {
+    font-size:14px!important;margin-bottom:16px!important;
+  }
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dt {
+    margin-bottom:5px!important;font-size:15px!important;
+  }
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd:not(.error) {margin-bottom:14px!important}
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd:has(>textarea) {margin-bottom:0!important}
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd > input:not([type=hidden]) {
+    height:44px!important;min-height:44px!important;padding:8px 10px!important;
+  }
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm dl > dd > textarea {
+    min-height:132px!important;
+  }
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm .control-panel {padding-top:14px!important}
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm #buttonLeave {width:100%!important;max-width:100%!important;min-height:48px!important;padding:10px 12px!important}
+  html.jt-polish-contact #pagetopAnchor #contact #ShopInquiryInquiryForm > p:last-of-type {margin-top:14px!important}
+  html.jt-polish-contact #pagetopAnchor .mainArea-inner {padding-bottom:20px!important}
+  html.jt-polish-contact #pagetopAnchor #mainFooter #utilities {padding-top:20px!important}
+  html body #pagetopAnchor #mainFooter #utilities {padding-bottom:20px!important}
+  html body #pagetopAnchor > .footerbar,
+  html body .footerbar.jt-polish-bottom-footer {padding:20px 16px 18px!important}
+  html body .footerbar.jt-polish-bottom-footer .footernav {flex-direction:column!important;gap:5px!important}
+  html body .footerbar.jt-polish-bottom-footer .pagenav {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;gap:6px 12px!important;align-items:stretch!important;
+  }
+  html body .footerbar.jt-polish-bottom-footer .pagenav > li > a {min-height:44px!important;padding:6px 2px!important}
+  html body .footerbar.jt-polish-bottom-footer .jt-polish-footerlink .jt-polish-en {font-size:11px!important;letter-spacing:.055em!important}
+  html body .footerbar.jt-polish-bottom-footer .jt-polish-footerlink .jt-polish-jp {font-size:12px!important}
+  html body .footerbar.jt-polish-bottom-footer > address {font-size:11px!important;margin-top:6px!important;padding-top:12px!important}
 }
