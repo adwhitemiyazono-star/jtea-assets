@@ -1,4 +1,4 @@
-/* JAZZ & TEA | Product detail design, approved pilot v1
+/* JAZZ & TEA | Product detail design, catalogue v2 (approved pilot retained)
    Scoped to a product enabled by product.js. Existing custom.css is unchanged. */
 html.jtea-product-v1 {
   --jtea-ink:#302923;
@@ -230,4 +230,22 @@ html.jtea-product-v1 body #item_page_wrap #price .tax.jtea-tax-bilingual {
   .jtea-product-v1 #jtea-volume-test svg {width:32px!important}
   .jtea-product-v1 #jtea-volume-test .jv-jp {font-size:14px!important}
   .jtea-product-v1 #jtea-volume-test .jv-num {font-size:26px!important}
+}
+
+/* 05 Gift, sample, subscription and accessory titles. */
+.jtea-product-v1 #item-body .jtea-product-header.jtea-product-other .jtea-product-name {
+  font-size:clamp(23px,3.8vw,30px)!important;
+  line-height:1.42!important;letter-spacing:.6px!important;
+  overflow-wrap:anywhere;
+}
+.jtea-product-v1 #item-body .jtea-product-header.jtea-product-other .jtea-product-feature {
+  margin-top:9px!important;line-height:1.6!important;
+}
+.jtea-product-v1 #item-body .jtea-product-header.jtea-product-other .jtea-product-feature-en {
+  margin-top:4px!important;line-height:1.4!important;
+}
+.jtea-product-v1 #item_detail .jtea-other-content .jtea-product-jp {margin-bottom:6px!important}
+.jtea-product-v1 #item_detail .jtea-other-pair {overflow-wrap:anywhere}
+@media(max-width:767px) {
+  .jtea-product-v1 #item-body .jtea-product-header.jtea-product-other .jtea-product-name {font-size:24px!important}
 }
