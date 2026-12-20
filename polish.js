@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v4
+/* JAZZ & TEA — site-wide polish v5
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
@@ -185,6 +185,21 @@
     const bar=q('#pagetopAnchor > .footerbar') || q('.footerbar');
     if (!bar) return;
     bar.classList.add('jt-polish-bottom-footer');
+    const cart=q('.footerFunc #baseMenu li.cart > a',bar);
+    const cartImage=cart && q(':scope > img',cart);
+    if (cartImage && !q('.jt-polish-cart-label',cart)) {
+      const label=span('jt-polish-cart-label','');
+      label.append(span('jt-polish-cart-en','CART','en'),span('jt-polish-cart-ja','カート','ja'));
+      cartImage.after(label);
+      cartImage.alt='';
+      cart.classList.add('jt-polish-cart-link');
+    }
+    const copyright=q(':scope > address',bar);
+    if (copyright && !copyright.children.length && /All Rights Reserved\.\s*$/.test(copyright.textContent)) {
+      const original=copyright.textContent.trim();
+      const ending='All Rights Reserved.';
+      copyright.replaceChildren(document.createTextNode(original.slice(0,-ending.length)),span('jt-polish-copyright-end',ending,'en'));
+    }
     const defs=[
       ['top','HOME','トップページ',/^(HOME|トップページ)$/i],
       ['about','ABOUT US','ブランド紹介',/^ABOUT US ブランド紹介$/i],
@@ -346,6 +361,45 @@
     heading(q('.register > h3.heading', area), 'Join the Membership', '会員登録する');
   }
 
+  // Tea Tasting: improve presentation only, without editing the actual catalogue
+  // name, link, image, price, or product data. The catalogue script can load
+  // asynchronously, so observe only the existing listing/recommendation roots.
+  const tastingObserved=new WeakSet();
+  const tastingJP=/^(お試し(?:ティーバッグ1個|茶葉1杯分[（(]2\s*g[）)]))(\s*)(【[A-CＡ-Ｃ]タイプ】)$/;
+  const tastingEN=/^(Single-Serving (?:Tea Bag|Loose Leaf Tea\s*\(2\s*g\)))(\s*)(—\s*Type\s+[ABC])$/i;
+  function tastingLine(e,re,lang) {
+    if (!e || e.children.length || q('.jt-polish-tasting-type',e)) return;
+    const text=e.textContent;
+    const m=text.match(re);
+    if (!m) return;
+    const frag=document.createDocumentFragment();
+    const unit=/([（(]2\s*g[）)])/i;
+    for (const [i,part] of m[1].split(unit).entries()) {
+      if (!part) continue;
+      frag.append(i%2 ? span('jt-polish-tasting-unit',part,lang) : document.createTextNode(part));
+    }
+    if (m[2]) frag.append(document.createTextNode(m[2]));
+    frag.append(span('jt-polish-tasting-type',m[3],lang));
+    e.replaceChildren(frag);
+  }
+  function tastingTypes(scope=document) {
+    for (const title of all('.item-meta .item-title.jtea-catalogue-title, .item-title.jtea-catalogue-title',scope)) {
+      const name=q('.jtea-catalogue-name',title);
+      if (!name || norm(name.textContent)!=='Tea Tasting') continue;
+      tastingLine(q('.jtea-catalogue-jp',title),tastingJP,'ja');
+      tastingLine(q('.jtea-catalogue-en',title),tastingEN,'en');
+    }
+  }
+  function watchTasting() {
+    tastingTypes();
+    if (!window.MutationObserver) return;
+    for (const el of all('#itemthumbs,#relatedItems,#viewhistoryBox')) {
+      if (tastingObserved.has(el)) continue;
+      tastingObserved.add(el);
+      const observer=new MutationObserver(()=>tastingTypes(el));
+      observer.observe(el,{childList:true,subtree:true,characterData:true});
+    }
+  }
   function productCards(scope) {
     if (!scope) return;
     for (const e of all('.item-box .item-meta .item-title, .item-box .item-title', scope)) {
@@ -381,7 +435,7 @@
   function run() {
     // Separate sections: one unexpected theme structure cannot disable the rest.
     for (const job of [
-      staticTitles, footer, bottomFooter, about, membership, product, () => {
+      staticTitles, footer, bottomFooter, about, membership, product, watchTasting, () => {
         if (path === '/search') {
           root.classList.add('jt-polish-search');
           productCards(q('#itemthumbs'));

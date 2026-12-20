@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v4
+/* JAZZ & TEA — site-wide polish v5
    Load AFTER custom.css, product.css and listing.css.
    Scoped additions; never edits BASE checkout, header, drawer or hero. */
 :root {
@@ -697,4 +697,78 @@ html body #pagetopAnchor #mainFooter #utilities {padding-bottom:26px!important}
   html body .footerbar.jt-polish-bottom-footer .jt-polish-footerlink .jt-polish-en {font-size:11px!important;letter-spacing:.055em!important}
   html body .footerbar.jt-polish-bottom-footer .jt-polish-footerlink .jt-polish-jp {font-size:12px!important}
   html body .footerbar.jt-polish-bottom-footer > address {font-size:11px!important;margin-top:6px!important;padding-top:12px!important}
+}
+
+/* v5: the cart is part of the footer navigation, not a floating glyph. */
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a.jt-polish-cart-link {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:9px!important;min-width:120px!important;min-height:44px!important;
+  width:auto!important;height:auto!important;max-width:100%!important;
+  box-sizing:border-box!important;padding:7px 15px!important;
+  border:1px solid rgba(212,191,145,.59)!important;border-radius:3px!important;
+  color:#d4bf91!important;background:rgba(0,0,0,.14)!important;text-decoration:none!important;
+  white-space:normal!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a.jt-polish-cart-link:hover {
+  border-color:#d4bf91!important;background:rgba(212,191,145,.09)!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a.jt-polish-cart-link > img {
+  display:block!important;flex:0 0 auto!important;width:19px!important;height:auto!important;
+  max-height:20px!important;margin:0!important;
+  filter:brightness(0) saturate(100%) invert(82%) sepia(12%) saturate(771%) hue-rotate(356deg) brightness(95%) contrast(90%)!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-cart-label {
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;
+  font-family:var(--jt-polish-serif)!important;line-height:1.2!important;text-align:center!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-cart-en {
+  display:block!important;color:#d4bf91!important;font:400 11px/1.3 var(--jt-polish-serif)!important;letter-spacing:.10em!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-cart-ja {
+  display:block!important;color:#f1e9da!important;font:400 12px/1.35 var(--jt-polish-serif)!important;
+}
+html body .footerbar.jt-polish-bottom-footer > address {
+  white-space:normal!important;text-wrap:wrap!important;line-height:1.5!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-copyright-end {
+  display:inline-block!important;white-space:nowrap!important;
+}
+/* Keep the existing SNS assets and links: consistent scale and restrained
+   spacing, without recoloring brand artwork or adding a second button row. */
+html body #mainFooter #utilities .utility.sociallinks ul {
+  gap:12px!important;
+}
+html body #mainFooter #utilities .utility.sociallinks li > a {
+  min-width:40px!important;min-height:40px!important;padding:0!important;
+}
+html body #mainFooter #utilities .utility.sociallinks li > a > img {
+  display:block!important;width:21px!important;height:21px!important;
+  object-fit:contain!important;margin:auto!important;mix-blend-mode:multiply;
+}
+/* Tea Tasting: type suffixes form their own unbroken line on all catalogue
+   sizes. The original font style/color of each language is inherited. */
+html body .item-meta .item-title.jtea-catalogue-title :is(.jtea-catalogue-jp,.jtea-catalogue-en) .jt-polish-tasting-type,
+html body .item-title.jtea-catalogue-title :is(.jtea-catalogue-jp,.jtea-catalogue-en) .jt-polish-tasting-type {
+  display:block!important;margin:2px 0 0!important;padding:0!important;
+  color:inherit!important;font:inherit!important;letter-spacing:inherit!important;
+  line-height:1.3!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+html body .item-title.jtea-catalogue-title .jt-polish-tasting-unit {
+  display:inline-block!important;white-space:nowrap!important;
+  overflow-wrap:normal!important;word-break:normal!important;margin:0!important;padding:0!important;
+  color:inherit!important;font:inherit!important;letter-spacing:inherit!important;
+}
+@media(max-width:767px) {
+  html body .footerbar.jt-polish-bottom-footer .footernav {gap:8px!important}
+  html body .footerbar.jt-polish-bottom-footer .footerFunc {
+    align-self:center!important;margin:5px auto 2px!important;
+  }
+  html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a.jt-polish-cart-link {
+    min-width:140px!important;padding:7px 16px!important;
+  }
+  html body .footerbar.jt-polish-bottom-footer .jt-polish-copyright-end {display:block!important;margin-top:2px!important}
+  html body .footerbar.jt-polish-bottom-footer > address {
+    margin-top:12px!important;padding-top:12px!important;
+    font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  }
 }
