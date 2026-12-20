@@ -1583,3 +1583,87 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
         margin-top: 16px !important;
     }
 }
+
+/* ==================================
+   BRAND INTRO — 余白とゴールドの調整
+================================== */
+
+/* 日本語キャッチ */
+html body #pagetopAnchor .jtea-intro .jtea-intro-sub {
+    line-height: 1.3 !important;
+}
+
+/* 英語キャッチ */
+html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+    color: #7c652e !important;
+    font-weight: 400 !important;
+    font-size: 20px !important;
+    margin-top: 0 !important;
+}
+
+/* キャッチと本文の間隔 */
+html body #pagetopAnchor .jtea-intro .topIntroBody h2 {
+    margin-bottom: 18px !important;
+}
+
+/* 英文本文 */
+html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    color: #62594b !important;
+    margin-top: 16px !important;
+    line-height: 1.65 !important;
+}
+
+/* ショルダー・受賞歴のゴールド */
+html body #pagetopAnchor .jtea-intro .jtea-intro-shoulder,
+html body #pagetopAnchor .jtea-intro .jtea-awards-title,
+html body #pagetopAnchor .jtea-intro .jtea-award-rank {
+    color: #7c652e !important;
+}
+
+/* ロゴとキャッチの間隔 */
+@media screen and (min-width: 768px) {
+    html body #pagetopAnchor .jtea-intro .jtea-intro-brand {
+        margin-bottom: 22px !important;
+    }
+}
+
+/* 本文と受賞歴の間隔 */
+html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider-bottom) {
+    margin-top: 32px !important;
+}
+
+
+/* ==================================
+   MOBILE — トップスライド視認性改善
+================================== */
+
+@media screen and (max-width: 767px) {
+
+    html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual {
+        filter:
+            drop-shadow(0 1px 3px rgba(0,0,0,.9))
+            drop-shadow(0 3px 5px rgba(0,0,0,.75)) !important;
+    }
+
+    html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual :is(
+        .subtitle,
+        h2,
+        .lead,
+        .jtea-home-title-en,
+        .jtea-home-lead-en
+    ) {
+        text-shadow:
+            0 0 2px #000,
+            0 1px 4px #000,
+            0 3px 8px rgba(0,0,0,.95),
+            0 0 16px rgba(0,0,0,.8) !important;
+    }
+
+    html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+        font-size: 17px !important;
+    }
+
+    html body #pagetopAnchor .jtea-intro .topIntroBody h2 {
+        margin-bottom: 15px !important;
+    }
+}
