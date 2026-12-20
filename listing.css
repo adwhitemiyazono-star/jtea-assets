@@ -1,0 +1,102 @@
+/* JAZZ & TEA — Catalogue typography v1
+   Only the BASE product listing; no changes to the header or product detail. */
+#itemthumbs .item-box .item-meta {
+  padding: 14px 0 0 !important;
+  text-align: left !important;
+}
+#itemthumbs .item-box .item-title.jtea-catalogue-title {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  margin: 0 0 9px !important;
+  padding: 0 !important;
+  color: #302923;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  letter-spacing: normal !important;
+  font-feature-settings: "palt" 1;
+  font-variant-numeric: lining-nums;
+}
+#itemthumbs .jtea-catalogue-title > span {
+  display: block;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+#itemthumbs .jtea-catalogue-title .jtea-catalogue-name {
+  font-family: "Vollkorn", "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  line-height: 1.24 !important;
+  letter-spacing: .015em !important;
+  color: #302923 !important;
+  font-variant-numeric: lining-nums;
+}
+#itemthumbs .jtea-catalogue-title .jtea-catalogue-kana {
+  margin: 2px 0 0 !important;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  font-size: 11.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  color: #6b6155 !important;
+}
+#itemthumbs .jtea-catalogue-title .jtea-catalogue-jp {
+  margin: 8px 0 0 !important;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  color: #302923 !important;
+}
+#itemthumbs .jtea-catalogue-title .jtea-catalogue-en {
+  margin: 2px 0 0 !important;
+  font-family: "Vollkorn", Georgia, serif !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  line-height: 1.42 !important;
+  color: #806a35 !important;
+  font-variant-numeric: lining-nums;
+}
+#itemthumbs .item-box .item-meta .item-price {
+  font-family: "Vollkorn", Georgia, serif !important;
+  font-size: 17px !important;
+  line-height: 1.35 !important;
+  font-weight: 400 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  font-feature-settings: "lnum" 1, "tnum" 1 !important;
+  margin-top: 0 !important;
+  margin-bottom: 6px !important;
+}
+@media (max-width: 767px) {
+  #itemthumbs .item-box .item-meta {
+    padding-top: 10px !important;
+  }
+  #itemthumbs .item-box .item-title.jtea-catalogue-title {
+    margin-bottom: 7px !important;
+  }
+  #itemthumbs .jtea-catalogue-title .jtea-catalogue-name {
+    font-size: 16.5px !important;
+    line-height: 1.23 !important;
+  }
+  #itemthumbs .jtea-catalogue-title .jtea-catalogue-kana {
+    font-size: 10.5px !important;
+    line-height: 1.4 !important;
+  }
+  #itemthumbs .jtea-catalogue-title .jtea-catalogue-jp {
+    font-size: 12px !important;
+    margin-top: 6px !important;
+    line-height: 1.5 !important;
+  }
+  #itemthumbs .jtea-catalogue-title .jtea-catalogue-en {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+  }
+  #itemthumbs .item-box .item-meta .item-price {
+    font-size: 15px !important;
+  }
+}
