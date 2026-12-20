@@ -1874,3 +1874,10 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     padding-top: 12px !important;
   }
 }
+
+@media (max-width: 767px) {
+  body.tempTop #pagetopAnchor #itemthumbs.clearfix::after {
+    content: none !important;
+    display: none !important;
+  }
+}
