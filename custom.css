@@ -2588,3 +2588,26 @@ html body #ShopInquiryInquiryForm #buttonLeave {
     }
 
 }
+
+/* スマホ版 MEMBERSHIP 内枠・余白修正 */
+
+@media screen and (max-width: 1000px) {
+
+    html body .hc-offcanvas-nav .nav-content
+    ul > li.membership {
+        box-sizing: border-box !important;
+        height: auto !important;
+        padding-bottom: 8px !important;
+    }
+
+    html body .hc-offcanvas-nav .nav-content
+    ul > li.membership > a.linktomypage.nav-item {
+        display: block !important;
+        box-sizing: border-box !important;
+        width: calc(100% - 16px) !important;
+        margin: 4px 8px 0 !important;
+        padding: 9px 4px !important;
+        border-radius: 3px !important;
+    }
+
+}
