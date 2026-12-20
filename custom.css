@@ -1402,3 +1402,8 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-e
     font-style: normal !important;
     letter-spacing: 0.025em !important;
 }
+
+/* Hero — 英語見出しの文字間隔 */
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .subtitle {
+    letter-spacing: 0.35em !important;
+}
