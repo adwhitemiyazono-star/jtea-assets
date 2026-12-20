@@ -2166,3 +2166,25 @@ html body .staticNav.banner li.membership a.btnincard {
 html body .nav-content li.membership > a {
   background: transparent !important;
 }
+
+/* ========================================
+   Navigation - Refined Gold Borders
+======================================== */
+
+/* PC・スマホのメインボタン */
+
+html body .staticNav.banner > li > a,
+html body .nav-content .imgbanner + li ~ li:not(.membership) > a,
+html body .nav-content li.membership {
+  border: 1px solid #d4bf91 !important;
+  border-radius: 3px !important;
+}
+
+/* マイページ／ログイン */
+
+html body .staticNav.banner li.membership a.btnincard,
+html body .nav-content li.membership > a.linktomypage {
+  border: 1px solid rgba(212, 191, 145, .8) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+}
