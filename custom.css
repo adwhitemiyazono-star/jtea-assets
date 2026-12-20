@@ -1905,3 +1905,10 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     bottom: 5px;
   }
 }
+
+@media (min-width: 1001px) {
+  .sideArea .sideArea-inner > #shoplogo::after {
+    bottom: 8px;
+    width: calc(100% - 60px);
+  }
+}
