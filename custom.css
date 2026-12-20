@@ -1216,8 +1216,18 @@ html body #shoplogo #logo{
     margin-top: 12px !important;
   }
 
+  #mainHeader {
+    position: static !important;
+  }
+
   #mainHeader > .hc-nav-trigger {
     position: absolute !important;
+  }
+
+  #mainHeader > .headnav {
+    position: absolute !important;
+    top: 14px !important;
+    right: 10px !important;
   }
 
 }
