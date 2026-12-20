@@ -2127,3 +2127,42 @@ html body #category-header .category-title {
   text-shadow:
     0 1px 3px rgba(0,0,0,.45) !important;
 }
+
+/* ========================================
+   JAZZ & TEA
+   Navigation - Black Stone Texture
+======================================== */
+
+/* PC・スマホ共通のボタン背景 */
+
+html body .staticNav.banner li > a,
+html body .nav-content .imgbanner + li ~ li > a,
+html body .nav-content li.membership {
+
+  background-color: #191715 !important;
+
+  background-image:
+    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+    !important;
+
+  background-size: cover !important;
+  background-size: max(100%, 420px) auto !important;
+
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+}
+
+
+/* PC版：会員特典のログインボタン */
+
+html body .staticNav.banner li.membership a.btnincard {
+  background: transparent !important;
+}
+
+
+/* スマホ版：会員特典カードの内部背景 */
+
+html body .nav-content li.membership > a {
+  background: transparent !important;
+}
