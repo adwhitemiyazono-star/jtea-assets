@@ -1810,3 +1810,13 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider
 html body #headerwrap #mainHeader .headMessage.marquee a span {
   font-weight: 400 !important;
 }
+
+/* スマホ版：コレクション見出しを1行に */
+@media (max-width: 767px) {
+  #collections > h2[data-jtea-styled="true"] > span {
+    display: none !important;
+  }
+  #collections > h2[data-jtea-styled="true"] {
+    margin-bottom: 16px !important;
+  }
+}
