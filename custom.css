@@ -1820,3 +1820,12 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     margin-bottom: 16px !important;
   }
 }
+
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jtea-intro .topIntroBody {
+    padding-top: 20px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-brand {
+    margin-bottom: 18px !important;
+  }
+}
