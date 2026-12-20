@@ -1546,3 +1546,40 @@ html body #pagetopAnchor .flexslider .slides > li:first-child .hero.jtea-home-bi
         letter-spacing: 0.035em !important;
     }
 }
+
+/* BRAND INTRO — English Typography */
+
+html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+    display: block !important;
+    font-family: "Cormorant Garamond", serif !important;
+    font-size: 19px !important;
+    font-weight: 300 !important;
+    font-style: italic !important;
+    color: #947b40 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.3 !important;
+    margin-top: 5px !important;
+}
+
+html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    display: block !important;
+    font-family: "Vollkorn", serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #746a5c !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0.01em !important;
+    margin-top: 20px !important;
+    text-align: center !important;
+}
+
+@media screen and (max-width: 767px) {
+    html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+        font-size: 17px !important;
+    }
+
+    html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+        font-size: 13px !important;
+        margin-top: 16px !important;
+    }
+}
