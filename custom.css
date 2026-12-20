@@ -1386,3 +1386,19 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-e
   -webkit-text-stroke: 0 !important;
   letter-spacing: .025em !important;
 }
+
+/* JAZZ & TEA — Hero English Typography */
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-title-en {
+    font-family: "Cormorant Garamond", serif !important;
+    font-weight: 300 !important;
+    font-style: italic !important;
+    letter-spacing: 0.025em !important;
+}
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-en {
+    font-family: "Cormorant Garamond", serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: 0.025em !important;
+}
