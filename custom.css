@@ -1718,3 +1718,25 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider
   }
 }
 
+
+/* JAZZ & TEA: mobile brand introduction typography */
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jtea-intro .topIntroBody h2 {
+    margin-bottom: 8px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-sub {
+    line-height: 1.18 !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+    margin-top: -2px !important;
+    line-height: 1.14 !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-par {
+    line-height: 1.42 !important;
+    margin-bottom: 4px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    margin-top: 8px !important;
+    line-height: 1.42 !important;
+  }
+}
