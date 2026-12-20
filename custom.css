@@ -1944,31 +1944,29 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
   }
 }
 
-/* PC版：ナビ内は少し詰め、区切り線の上下に余白を出す */
+/* PC版：ナビの余白とトップのコピー間隔 */
 @media (min-width: 1001px) {
-  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item:not(:first-child) > a {
+  .sideArea .categoryNav > ul.category > li > :is(#x, a) {
     padding-top: 6px !important;
-  }
-  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item:not(:last-child) > a {
     padding-bottom: 6px !important;
   }
-  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item > a:is(
-    [href$="/categories/6778139"],
-    [href$="/categories/6685288"]
+  .sideArea .categoryNav > ul.category > li:first-child > :is(#x, a) {
+    padding-top: 8px !important;
+  }
+  .sideArea .categoryNav > ul.category > li:last-child > :is(#x, a) {
+    padding-bottom: 8px !important;
+  }
+  .sideArea .categoryNav > ul.category > li > :is(#x, a):is(
+    [href$="/categories/6778139"], [href$="/categories/6685288"]
   ) {
     padding-bottom: 20px !important;
   }
-  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item:has(> a:is(
-    [href$="/categories/6778139"],
-    [href$="/categories/6685288"]
-  )) + li > a {
+  .sideArea .categoryNav > ul.category > li:has(> a:is(
+    [href$="/categories/6778139"], [href$="/categories/6685288"]
+  )) + li > :is(#x, a) {
     padding-top: 20px !important;
   }
-}
-
-/* PC版：トップのキャッチとリードを近づける */
-@media (min-width: 1001px) {
   html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
-    margin-top: 36px !important;
+    margin-top: 30px !important;
   }
 }
