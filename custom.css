@@ -1436,3 +1436,15 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-e
         font-size: 13px !important;
     }
 }
+
+/* Hero — キャッチとリードの余白調整 */
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+    margin-top: 32px !important;
+}
+
+@media screen and (max-width: 767px) {
+    html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+        margin-top: 22px !important;
+    }
+}
