@@ -1321,3 +1321,40 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual {
     drop-shadow(0 2px 3px #000)
     drop-shadow(0 4px 8px rgba(0, 0, 0, .9)) !important;
 }
+
+/* トップビジュアルの説明文を調整 */
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+  font-size: clamp(19px, 1.5vw, 23px) !important;
+  line-height: 1.6 !important;
+}
+
+/* 英語説明文をゴールドに統一 */
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-en {
+  color: #d6c398 !important;
+}
+
+/* スマホ版 */
+@media (max-width: 767px) {
+  html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+    font-size: clamp(14px, 3.8vw, 16px) !important;
+  }
+}
+
+/* 日英併記の間隔を最適化 */
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual h2 {
+  line-height: 1.15 !important;
+}
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-title-en {
+  margin-top: 0 !important;
+  line-height: 1.25 !important;
+}
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+  line-height: 1.35 !important;
+}
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-en {
+  margin-top: 0 !important;
+  line-height: 1.3 !important;
+}
