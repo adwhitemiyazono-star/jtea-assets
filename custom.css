@@ -1912,3 +1912,20 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     width: calc(100% - 60px);
   }
 }
+
+@media (min-width: 1001px) {
+  .sideArea .sideArea-inner > #shoplogo:not(.unpinned) {
+    padding-top: 77px !important;
+  }
+  .sideArea .sideArea-inner > #shoplogo::after {
+    left: 21px !important;
+    right: 21px !important;
+    width: auto !important;
+    bottom: 2px !important;
+    transform: none !important;
+    background: rgba(181, 160, 119, .58) !important;
+  }
+  .sideArea .sideArea-inner > #shoplogo.unpinned::after {
+    bottom: 5px !important;
+  }
+}
