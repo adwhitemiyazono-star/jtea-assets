@@ -1881,3 +1881,27 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     display: none !important;
   }
 }
+
+/* 左サイドバーとスマホヘッダーのロゴ下に細い罫線 */
+.sideArea .sideArea-inner > #shoplogo,
+#headerwrap > #shoplogo {
+  position: relative;
+}
+.sideArea .sideArea-inner > #shoplogo::after,
+#headerwrap > #shoplogo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 1px;
+  bottom: 19px;
+  background: linear-gradient(90deg, transparent, #b5a077, transparent);
+  pointer-events: none;
+}
+@media (max-width: 1000px) {
+  #headerwrap > #shoplogo::after {
+    width: 40px;
+    bottom: 5px;
+  }
+}
