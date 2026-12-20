@@ -1807,6 +1807,6 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider
 }
 
 /* 上部の流れるお知らせ：文字の太さだけ調整 */
-html body #mainHeader .headMessage.marquee a > span {
-  font-weight: 500 !important;
+html body #headerwrap #mainHeader .headMessage.marquee a span {
+  font-weight: 400 !important;
 }
