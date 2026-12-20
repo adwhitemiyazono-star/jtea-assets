@@ -1288,3 +1288,15 @@ html body .jtea-home-bilingual .jtea-home-lead-en {
     margin-top: 4px !important;
   }
 }
+
+/* トップビジュアルのドロップシャドウ強化 */
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual h2,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .subtitle,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-title-en,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-en {
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, .95),
+    0 3px 8px rgba(0, 0, 0, .90),
+    0 0 18px rgba(0, 0, 0, .80) !important;
+}
