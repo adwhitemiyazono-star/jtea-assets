@@ -1832,7 +1832,7 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
 
 @media (max-width: 767px) {
   html body #pagetopAnchor .jtea-intro .topIntroBody {
-    padding-top: 30px !important;
+    padding-top: 52px !important;
   }
   html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
     font-size: 12px !important;
