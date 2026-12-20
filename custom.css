@@ -2273,3 +2273,318 @@ html body .nav-content li.membership > a.linktomypage {
   }
 
 }
+
+/* =========================================
+   JAZZ & TEA
+   CONTACT / SEARCH / MOBILE NAV
+========================================= */
+
+
+/* CONTACT 日英併記 */
+
+html body .staticNav.banner li.contact > a,
+html body .hc-offcanvas-nav .nav-content
+a[href*="/inquiry/"] {
+    text-align: center !important;
+}
+
+html body .staticNav.banner li.contact > a
+.jtea-contact-en,
+html body .hc-offcanvas-nav .nav-content
+.jtea-contact-en {
+    display: block !important;
+    color: #d4bf91 !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.5 !important;
+}
+
+html body .staticNav.banner li.contact > a
+.jtea-contact-jp,
+html body .hc-offcanvas-nav .nav-content
+.jtea-contact-jp {
+    display: block !important;
+    color: #f5f1e8 !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    margin-top: 2px !important;
+}
+
+html body .hc-offcanvas-nav .nav-content
+a[href*="/inquiry/"]::before {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* スマホ版 HOME 非表示 */
+
+@media screen and (max-width: 1000px) {
+
+    html body .hc-offcanvas-nav .nav-content
+    .imgbanner + li:has(
+        > a[href="https://www.jtea.shop"],
+        > a[href="https://www.jtea.shop/"]
+    ) {
+        display: none !important;
+    }
+
+    html body .hc-offcanvas-nav .nav-content
+    .imgbanner {
+        margin-bottom: 8px !important;
+    }
+
+}
+
+
+/* 検索バー PC・スマホ共通 */
+
+html body #searchform input[type="search"],
+html body #search2 input[type="search"],
+html body .searchformobile input[type="search"] {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 12px 0 42px !important;
+
+    background: #fcfbf8 !important;
+    border: 1px solid #baaa82 !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+
+    color: #302923 !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.02em !important;
+}
+
+html body #searchform input::placeholder,
+html body #search2 input::placeholder,
+html body .searchformobile input::placeholder {
+    color: #80735f !important;
+    opacity: 1 !important;
+}
+
+html body #searchform input:focus,
+html body #search2 input:focus,
+html body .searchformobile input:focus {
+    outline: none !important;
+    border-color: #927b45 !important;
+    box-shadow: 0 0 0 2px
+        rgba(173, 149, 85, 0.15) !important;
+}
+
+
+/* PC検索オーバーレイ */
+
+html body #searchwrap .searchbar {
+    background: #f7f5f1 !important;
+}
+
+html body #searchform {
+    position: relative !important;
+    width: min(560px, calc(100% - 48px)) !important;
+    margin: 0 auto !important;
+}
+
+
+/* 検索アイコン */
+
+html body .searchformobile form {
+    position: relative !important;
+}
+
+html body .searchformobile form::before {
+    display: none !important;
+}
+
+html body .jtea-search-submit,
+html body #search2 #sbtn2 {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 42px !important;
+    height: 44px !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: transparent !important;
+    border: none !important;
+    color: #927b45 !important;
+    cursor: pointer !important;
+    z-index: 2 !important;
+}
+
+html body .jtea-search-submit .material-icons,
+html body #sbtn2 .material-icons {
+    font-family: "Material Icons" !important;
+    font-size: 21px !important;
+    color: #927b45 !important;
+}
+
+
+/* =========================================
+   お問い合わせページ
+========================================= */
+
+html body .mainArea-inner:has(> #contact) {
+    padding: 0 0 60px !important;
+}
+
+
+/* ページ見出し */
+
+html body #contact .inquirySection > h1 {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin: 0 0 38px !important;
+    padding: 42px 60px !important;
+
+    background: #191715
+        url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+        center 45% / cover no-repeat !important;
+
+    border-bottom: 1px solid #b8a475 !important;
+    color: #d4bf91 !important;
+
+    font-size: 32px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.045em !important;
+    line-height: 1.5 !important;
+    text-transform: none !important;
+}
+
+
+/* 本文・フォーム幅 */
+
+html body #contact .inquirySection > p,
+html body #ShopInquiryInquiryForm {
+    box-sizing: border-box !important;
+    width: min(800px, calc(100% - 120px)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+html body #contact .inquirySection > p {
+    color: #51463b !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    margin-bottom: 12px !important;
+}
+
+
+/* 入力項目の見出し */
+
+html body #ShopInquiryInquiryForm dt {
+    color: #392f28 !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 8px !important;
+}
+
+html body #ShopInquiryInquiryForm dt span {
+    color: #915547 !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+}
+
+
+/* 入力欄 */
+
+html body #ShopInquiryInquiryForm dd
+input:not([type="hidden"]),
+html body #ShopInquiryInquiryForm textarea {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+
+    background: #fffefa !important;
+    border: 1px solid #c6b894 !important;
+    border-radius: 3px !important;
+
+    padding: 12px !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    color: #302923 !important;
+    box-shadow: none !important;
+}
+
+html body #ShopInquiryInquiryForm textarea {
+    min-height: 150px !important;
+    resize: vertical !important;
+}
+
+html body #ShopInquiryInquiryForm dd input:focus,
+html body #ShopInquiryInquiryForm textarea:focus {
+    outline: none !important;
+    border-color: #927b45 !important;
+    box-shadow: 0 0 0 2px
+        rgba(173, 149, 85, 0.15) !important;
+}
+
+
+/* 確認ボタン */
+
+html body #ShopInquiryInquiryForm #buttonLeave {
+    box-sizing: border-box !important;
+    width: min(360px, 100%) !important;
+
+    margin: 0 auto !important;
+    padding: 17px 20px !important;
+
+    background: #191715
+        url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+        center / cover no-repeat !important;
+
+    border: 1px solid #c7b482 !important;
+    border-radius: 3px !important;
+    color: #d4bf91 !important;
+
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.08em !important;
+    cursor: pointer !important;
+}
+
+
+/* お問い合わせ スマホ最適化 */
+
+@media screen and (max-width: 1000px) {
+
+    html body #contact .inquirySection > h1 {
+        padding: 28px 16px !important;
+        margin-bottom: 24px !important;
+        font-size: 25px !important;
+        text-align: center !important;
+    }
+
+    html body #contact .inquirySection > p,
+    html body #ShopInquiryInquiryForm {
+        width: calc(100% - 40px) !important;
+    }
+
+    html body #contact .inquirySection > p {
+        font-size: 13px !important;
+    }
+
+    html body #ShopInquiryInquiryForm dt {
+        font-size: 14px !important;
+        margin-bottom: 5px !important;
+    }
+
+    html body #ShopInquiryInquiryForm dd {
+        margin-bottom: 14px !important;
+    }
+
+    html body #ShopInquiryInquiryForm dd.error:empty {
+        display: none !important;
+    }
+
+}
