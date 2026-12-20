@@ -810,10 +810,10 @@
 
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = base + 'polish.css?v=4';
+  css.href = base + 'polish.css?v=5';
   document.head.appendChild(css);
 
   const js = document.createElement('script');
-  js.src = base + 'polish.js?v=4';
+  js.src = base + 'polish.js?v=5';
   document.head.appendChild(js);
 })();
