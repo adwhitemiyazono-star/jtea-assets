@@ -538,3 +538,135 @@ if (document.readyState === 'loading') {
         initIntroEnglish();
     }
 })();
+
+/* =========================================
+   JAZZ & TEA CONTACT / SEARCH
+========================================= */
+
+(function () {
+
+    function updateJteaNavigation() {
+
+        /* CONTACT 日英併記 */
+
+        document.querySelectorAll(
+            '.staticNav.banner li.contact > a,' +
+            '.mobileNav a[href*="/inquiry/"],' +
+            '.hc-offcanvas-nav .nav-content a[href*="/inquiry/"]'
+        ).forEach(function (a) {
+
+            var isPC = !!a.closest('.staticNav.banner');
+
+            var jpText = isPC
+                ? 'お問い合わせください'
+                : 'お問い合わせ';
+
+            var currentEn = a.querySelector('.jtea-contact-en');
+            var currentJp = a.querySelector('.jtea-contact-jp');
+
+            if (
+                currentEn &&
+                currentJp &&
+                currentEn.textContent === 'CONTACT' &&
+                currentJp.textContent === jpText
+            ) {
+                return;
+            }
+
+            var en = document.createElement('span');
+            en.className = 'jtea-contact-en';
+            en.textContent = 'CONTACT';
+
+            var jp = document.createElement('span');
+            jp.className = 'jtea-contact-jp jtea-jp';
+            jp.textContent = jpText;
+
+            a.replaceChildren(en, jp);
+
+        });
+
+
+        /* 検索バー */
+
+        document.querySelectorAll(
+            '#searchform input[type="search"],' +
+            '#search2 input[type="search"],' +
+            '.searchformobile input[type="search"]'
+        ).forEach(function (input) {
+
+            input.placeholder = 'お茶を探す / Search';
+
+            var form = input.closest('form');
+
+            if (!form || form.querySelector(
+                'button[type="submit"], input[type="submit"]'
+            )) {
+                return;
+            }
+
+            var button = document.createElement('button');
+
+            button.type = 'submit';
+            button.className = 'jtea-search-submit';
+            button.setAttribute('aria-label', '検索 / Search');
+
+            button.innerHTML =
+                '<span class="material-icons" aria-hidden="true">' +
+                'search</span>';
+
+            form.appendChild(button);
+
+        });
+
+
+        /* お問い合わせページの見出し */
+
+        var heading = document.querySelector(
+            '#contact .inquirySection > h1'
+        );
+
+        if (
+            heading &&
+            /^(contact|お問い合わせ)$/i.test(
+                heading.textContent.trim()
+            )
+        ) {
+            heading.textContent = 'Contact　お問い合わせ';
+        }
+
+    }
+
+
+    function init() {
+
+        updateJteaNavigation();
+
+        var scheduled = false;
+
+        var observer = new MutationObserver(function () {
+
+            if (scheduled) return;
+
+            scheduled = true;
+
+            requestAnimationFrame(function () {
+                scheduled = false;
+                updateJteaNavigation();
+            });
+
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
