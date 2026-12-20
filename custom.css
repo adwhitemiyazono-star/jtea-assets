@@ -1377,3 +1377,12 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-e
     margin-top: -1px !important;
   }
 }
+
+/* トップビジュアルの英訳を繊細に */
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-title-en,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-en {
+  font-family: "Times New Roman", "Noto Serif", serif !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0 !important;
+  letter-spacing: .025em !important;
+}
