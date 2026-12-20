@@ -2188,3 +2188,88 @@ html body .nav-content li.membership > a.linktomypage {
   border-radius: 2px !important;
   background: transparent !important;
 }
+
+/* ========================================
+   Mobile Navigation - Final Refinement
+======================================== */
+
+@media screen and (max-width: 1000px) {
+
+  /* メインボタンの枠線を細くする */
+
+  html body .hc-offcanvas-nav .nav-content
+  .imgbanner + li ~ li:not(.membership) > a.nav-item,
+
+  html body .hc-offcanvas-nav .nav-content
+  ul > li.membership {
+
+    border: 0 !important;
+    border-radius: 3px !important;
+
+    box-shadow:
+      inset 0 0 0 .65px #cbb789 !important;
+  }
+
+
+  /* 会員特典の背景を一体化 */
+
+  html body .hc-offcanvas-nav .nav-content
+  ul > li.membership > a.linktoguide.nav-item {
+
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+
+  /* マイページ／ログインの四辺を修正 */
+
+  html body .hc-offcanvas-nav .nav-content
+  ul > li.membership > a.linktomypage.nav-item {
+
+    position: relative !important;
+    z-index: 2 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 2px !important;
+
+    box-shadow:
+      inset 0 0 0 .75px #bda77b !important;
+
+    margin: 4px 8px 8px !important;
+    padding: 8px 4px !important;
+  }
+
+
+  /* お問い合わせを日英併記に統一 */
+
+  html body .hc-offcanvas-nav .nav-content
+  a[href*="/inquiry/"]::before {
+
+    content: "CONTACT" !important;
+    display: block !important;
+    position: static !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    font: 400 12px/1.5 serif !important;
+    color: #d4bf91 !important;
+
+    background: none !important;
+    border: none !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+
+  html body .hc-offcanvas-nav .nav-content
+  a[href*="/inquiry/"] .jtea-jp {
+
+    display: block !important;
+    color: #f5f1e8 !important;
+  }
+
+}
