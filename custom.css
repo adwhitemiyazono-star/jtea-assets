@@ -1236,3 +1236,55 @@ html body #shoplogo #logo{
   }
 
 }
+
+/* JAZZ & TEA — Top Visual Bilingual */
+html body #pagetopAnchor .hero.jtea-home-bilingual .subtitle {
+  margin-bottom: 16px !important;
+}
+
+html body .jtea-home-bilingual .jtea-home-title-en {
+  display: block !important;
+  font-family: "Vollkorn", serif !important;
+  font-size: clamp(18px, 2vw, 28px) !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  line-height: 1.35 !important;
+  letter-spacing: .02em !important;
+  color: #d6c398 !important;
+  margin-top: 6px !important;
+}
+
+html body #pagetopAnchor .hero.jtea-home-bilingual .lead {
+  margin-top: 18px !important;
+}
+
+html body .jtea-home-bilingual .jtea-home-lead-en {
+  display: block !important;
+  font-family: "Vollkorn", serif !important;
+  font-size: clamp(12px, 1.2vw, 16px) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .01em !important;
+  color: #ddd5c8 !important;
+  margin-top: 4px !important;
+}
+
+@media (max-width: 767px) {
+  html body #pagetopAnchor .hero.jtea-home-bilingual .subtitle {
+    margin-bottom: 12px !important;
+  }
+
+  html body .jtea-home-bilingual .jtea-home-title-en {
+    font-size: clamp(14px, 4vw, 18px) !important;
+    margin-top: 5px !important;
+  }
+
+  html body #pagetopAnchor .hero.jtea-home-bilingual .lead {
+    margin-top: 14px !important;
+  }
+
+  html body .jtea-home-bilingual .jtea-home-lead-en {
+    font-size: 12px !important;
+    margin-top: 4px !important;
+  }
+}
