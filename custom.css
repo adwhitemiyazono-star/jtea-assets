@@ -1230,4 +1230,9 @@ html body #shoplogo #logo{
     right: 10px !important;
   }
 
+  body:has(#mainHeader > .toggle.hc-nav-trigger)
+  .hc-nav-trigger.hc-nav-1:not(.toggle) {
+    display: none !important;
+  }
+
 }
