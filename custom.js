@@ -457,7 +457,7 @@ if (document.readyState === 'loading') {
     const translations = {
       "音楽を、味覚に翻訳する。": [
         "Music, Translated into Taste.",
-        "Original tea blends, each inspired by a jazz tune."
+        "A cup of tea inspired by a jazz tune."
       ],
       "100を超える、味わいの旋律。": [
         "Over 100 Melodies of Flavour.",
