@@ -1946,22 +1946,22 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
 
 /* PC版：ナビ内は少し詰め、区切り線の上下に余白を出す */
 @media (min-width: 1001px) {
-  .sideArea .categoryNav > ul.category > li:not(:first-child) > a {
+  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item:not(:first-child) > a {
     padding-top: 6px !important;
   }
-  .sideArea .categoryNav > ul.category > li:not(:last-child) > a {
+  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item:not(:last-child) > a {
     padding-bottom: 6px !important;
   }
-  .sideArea .categoryNav > ul.category > li > a:is(
+  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item > a:is(
     [href$="/categories/6778139"],
     [href$="/categories/6685288"]
   ) {
-    padding-bottom: 14px !important;
+    padding-bottom: 20px !important;
   }
-  .sideArea .categoryNav > ul.category > li:has(> a:is(
+  .sideArea .sideArea-inner .categoryNav > ul.category > li.category__item:has(> a:is(
     [href$="/categories/6778139"],
     [href$="/categories/6685288"]
   )) + li > a {
-    padding-top: 14px !important;
+    padding-top: 20px !important;
   }
 }
