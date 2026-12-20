@@ -1829,3 +1829,19 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     margin-bottom: 18px !important;
   }
 }
+
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jtea-intro .topIntroBody {
+    padding-top: 30px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    font-size: 12px !important;
+    margin-top: 15px !important;
+  }
+  html body #pagetopAnchor .topIntro.jtea-intro .jtea-intro-divider:not(.jtea-intro-divider-bottom) {
+    margin-top: 10px !important;
+  }
+  #collections > h2[data-jtea-styled="true"] {
+    margin-top: -24px !important;
+  }
+}
