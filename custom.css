@@ -1468,3 +1468,68 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-e
         margin-top: 32px !important;
     }
 }
+
+/* ==================================
+   HERO — ドロップシャドウの微調整
+================================== */
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual {
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.7)) !important;
+}
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual :is(
+    .subtitle,
+    h2,
+    .lead,
+    .jtea-home-title-en,
+    .jtea-home-lead-en
+) {
+    text-shadow:
+        0 0 3px rgba(0,0,0,.85),
+        0 2px 6px rgba(0,0,0,.85),
+        0 4px 12px rgba(0,0,0,.75),
+        0 0 24px rgba(0,0,0,.55) !important;
+}
+
+
+/* ==================================
+   BRAND INTRO — ロゴを上部に配置
+================================== */
+
+@media screen and (min-width: 768px) {
+
+    html body #pagetopAnchor .jtea-intro .topIntroBody {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    html body #pagetopAnchor .jtea-intro .conceptbody {
+        display: contents !important;
+    }
+
+    html body #pagetopAnchor .jtea-intro .jtea-intro-brand {
+        order: -2 !important;
+        margin: 0 0 28px !important;
+    }
+
+    html body #pagetopAnchor .jtea-intro .topIntroBody h2 {
+        order: -1 !important;
+    }
+}
+
+
+/* ショルダーコピーとロゴの間隔 */
+
+html body #pagetopAnchor .jtea-intro .jtea-intro-shoulder {
+    margin-bottom: 0 !important;
+}
+
+html body #pagetopAnchor .jtea-intro .jtea-intro-brand img {
+    margin-top: -12px !important;
+}
+
+@media screen and (max-width: 767px) {
+    html body #pagetopAnchor .jtea-intro .jtea-intro-brand img {
+        margin-top: -8px !important;
+    }
+}
