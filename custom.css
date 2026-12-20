@@ -1986,3 +1986,34 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     display: none !important;
   }
 }
+
+/* PC版：英文と受賞歴の間を詰め、2賞を横並びに */
+@media (min-width: 1001px) {
+  html body #pagetopAnchor .topIntro.jtea-intro .jtea-intro-divider:not(.jtea-intro-divider-bottom) {
+    margin-top: 18px !important;
+  }
+
+  #pagetopAnchor .jtea-intro .jtea-intro-awards {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(12px, 2vw, 28px);
+    align-items: end;
+    max-width: 560px !important;
+  }
+
+  #pagetopAnchor .jtea-intro .jtea-intro-awards > .jtea-awards-title {
+    grid-area: 1 / 1 / 2 / -1;
+    margin-bottom: 10px !important;
+  }
+
+  #pagetopAnchor .jtea-intro .jtea-intro-awards > .jtea-award-name {
+    grid-row: 2;
+    font-size: clamp(15px, 1.3vw, 18px) !important;
+  }
+
+  #pagetopAnchor .jtea-intro .jtea-intro-awards > .jtea-award-rank {
+    grid-row: 3;
+    margin: 2px 0 0 !important;
+    font-size: 15px !important;
+  }
+}
