@@ -1943,3 +1943,25 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     background-repeat: no-repeat !important;
   }
 }
+
+/* PC版：ナビ内は少し詰め、区切り線の上下に余白を出す */
+@media (min-width: 1001px) {
+  .sideArea .categoryNav > ul.category > li:not(:first-child) > a {
+    padding-top: 6px !important;
+  }
+  .sideArea .categoryNav > ul.category > li:not(:last-child) > a {
+    padding-bottom: 6px !important;
+  }
+  .sideArea .categoryNav > ul.category > li > a:is(
+    [href$="/categories/6778139"],
+    [href$="/categories/6685288"]
+  ) {
+    padding-bottom: 14px !important;
+  }
+  .sideArea .categoryNav > ul.category > li:has(> a:is(
+    [href$="/categories/6778139"],
+    [href$="/categories/6685288"]
+  )) + li > a {
+    padding-top: 14px !important;
+  }
+}
