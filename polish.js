@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v1
+/* JAZZ & TEA — site-wide polish v2
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
@@ -38,14 +38,75 @@
   };
   function details(dl) {
     if (!dl) return;
+    dl.classList.add('jt-polish-details');
     for (const dt of all('dt', dl)) {
       if (dt.dataset.jtPolish) continue;
       const label = norm(dt.textContent);
-      if (!dtTranslations[label]) continue;
-      // TEL is already English; do not repeat essentially identical words.
-      if (label !== 'TEL') dt.append(span('jt-polish-dt-en', dtTranslations[label], 'en'));
+      if (!dtTranslations[label] && label !== 'Email') continue;
+      if (label === 'TEL') dt.replaceChildren(document.createTextNode('電話番号'), span('jt-polish-dt-en','TEL','en'));
+      else if (label === 'Email') dt.replaceChildren(document.createTextNode('メール'), span('jt-polish-dt-en','Email','en'));
+      else dt.append(span('jt-polish-dt-en', dtTranslations[label], 'en'));
       dt.dataset.jtPolish = '1';
     }
+    // Keep existing links, punctuation and content. Numeric runs stay unbroken.
+    for (const dd of all('dd',dl)) {
+      if (dd.dataset.jtPolishNumbers) continue;
+      const walker = document.createTreeWalker(dd,NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const n of nodes) {
+        const parts = n.nodeValue.split(/(〒?\d+(?:[-:~〜～–]\d+)+)/g);
+        if(parts.length < 2) continue;
+        const frag = document.createDocumentFragment();
+        parts.forEach((s,i)=>frag.append(i % 2 ? span('jt-polish-num',s) : document.createTextNode(s)));
+        n.replaceWith(frag);
+      }
+      dd.dataset.jtPolishNumbers='1';
+    }
+  }
+  function reservation(section, dl, link) {
+    if (!section || !dl || q('.jt-polish-reservation',section)) return;
+    const address = all('dd', dl).find(e=>/完全予約制/.test(e.textContent));
+    if (!address && !(link && /完全予約制/.test(link.textContent))) return;
+    const note=document.createElement('p');
+    note.className='jt-polish-reservation';
+    note.append(span('jt-polish-reservation-jp','完全予約制','ja'),
+      span('jt-polish-reservation-sep',' / '),
+      span('jt-polish-reservation-en','By Appointment Only','en'));
+    dl.before(note);
+    if(address && !address.children.length) {
+      address.textContent=address.textContent.replace(/\s*[（(]プライベートサロン完全予約制[）)]\s*$/, '').trim();
+    }
+  }
+  function paymentLogos(box) {
+    for (const li of all('#payment ul > li',box)) {
+      if (q('.jt-polish-payment-logos',li)) continue;
+      const direct=[...li.children].filter(n=>n.tagName==='IMG');
+      if (direct.length) {
+        const wrap=document.createElement('div');
+        wrap.className='jt-polish-payment-logos';
+        direct[0].before(wrap);
+        direct.forEach(img=>wrap.append(img));
+      } else {
+        const wrap=[...li.children].find(n=>n.tagName==='DIV' && q('img',n));
+        if(wrap) wrap.classList.add('jt-polish-payment-logos');
+      }
+      if(q('.jt-polish-payment-logos',li)) li.classList.add('jt-polish-payment-row');
+    }
+  }
+  function staticTitles() {
+    const inner=q('.mainArea-inner');
+    if(!inner) return;
+    const title=q(':scope > .static.pagetitle',inner) || (path==='/search' && q(':scope > .pagetitle',inner));
+    if(title) {
+      root.classList.add('jt-polish-static');
+      title.classList.add('jt-polish-page-title');
+      const cs=getComputedStyle(inner);
+      title.style.setProperty('--jt-pad-top',cs.paddingTop);
+      title.style.setProperty('--jt-pad-left',cs.paddingLeft);
+      title.style.setProperty('--jt-pad-right',cs.paddingRight);
+    }
+    if(q('.inquirySection')) root.classList.add('jt-polish-contact');
   }
   function footer() {
     const f = q('#mainFooter #utilities');
@@ -64,25 +125,19 @@
     if (store) {
       heading(q('h3', store), 'About JAZZ & TEA', 'JAZZ & TEAについて', s => /^JAZZ\s*&\s*TEA\s*について$/i.test(s));
       const dl = q('dl', store);
+      const link=q('.read_more a',store);
+      reservation(store,dl,link);
       details(dl);
-      // Keep the existing address and booking statement intact. A separate,
-      // visible booking label reinforces it without altering the shop's facts.
-      const addressDD = dl && all('dd', dl).find(e => /完全予約制/.test(e.textContent));
-      const link = q('.read_more a', store);
-      const hasReservation = addressDD || (link && /完全予約制/.test(link.textContent));
-      if (hasReservation && dl && !q('.jt-polish-reservation', store)) {
-        const note = document.createElement('p');
-        note.className = 'jt-polish-reservation';
-        note.append(span('jt-polish-reservation-jp', '完全予約制', 'ja'),
-          document.createTextNode(' / '),
-          span('jt-polish-reservation-en', 'By Appointment Only', 'en'));
-        dl.before(note);
-        if (addressDD && !addressDD.children.length) {
-          addressDD.textContent = addressDD.textContent.replace(/\s*[（(]プライベートサロン完全予約制[）)]\s*$/, '').trim();
-        }
-      }
       cta(link, 'PRIVATE SALON', 'サロンのご案内', s => /JAZZ\s*&\s*TEA.*プライベートサロン.*完全予約制/i.test(s) && !!q('.jt-polish-reservation', store));
     }
+    const g1 = q('.utilityG1',f);
+    const g2 = q('.utilityG2',f);
+    const banner = g2 && q(':scope > .utility.imgbanner',g2);
+    if(g1 && banner) {
+      g1.append(banner);
+      f.classList.add('jt-polish-footer-balanced');
+    }
+    // The original photos/links and payment availability are preserved.
     // Preserve field name, form action, search URL and existing label in other locales.
     const search = q('#search2 #sinput2', f);
     if (search && jp(search.getAttribute('placeholder') || '')) {
@@ -113,6 +168,28 @@
       en.lang = 'en';
       en.textContent = 'Born in Kurashiki, Japan, JAZZ & TEA explores the art of translating music into taste. Through original tea blends, we invite you to discover the rich cultures, aromas and flavours of tea.';
       bio.after(en);
+      // Keep existing Japanese text; move only the two exact award lines.
+      const awards = [...bio.childNodes].filter(n => n.nodeType===Node.TEXT_NODE &&
+        /^(London Design Awards|AVPA Teas of the World)/i.test(n.nodeValue.trim()) &&
+        !n.nodeValue.trim().includes('\n'));
+      if(awards.length===2) {
+        const block=document.createElement('div');
+        block.className='jt-polish-bio-awards';
+        const label=document.createElement('p');
+        label.className='jt-polish-awards-label';
+        label.textContent='INTERNATIONAL AWARDS';
+        const grid=document.createElement('div');
+        grid.className='jt-polish-awards-grid';
+        for(const n of awards) {
+          const p=document.createElement('p');
+          p.lang='en'; p.textContent=n.nodeValue.trim();
+          const prev=n.previousSibling;
+          if(prev && prev.nodeName==='BR')prev.remove();
+          n.remove();grid.append(p);
+        }
+        block.append(label,grid);en.after(block);
+      }
+
     }
     const defs = [
       ['#shopinfo', 'Shop Information', '店舗情報', /店舗情報|ショップ情報|店舗について|JAZZ\s*&\s*TEAについて/i],
@@ -126,7 +203,12 @@
       const h = q('h3', section);
       // Use the actual Japanese caption, rather than silently changing it.
       if (h) heading(h, en, norm(h.textContent), s => jp(s) && matcher.test(s));
-      if (sel === '#shopinfo') details(q('dl', section));
+      if (sel === '#shopinfo') {
+        const dl=q('dl',section);
+        reservation(section,dl,null);
+        details(dl);
+      }
+      if (sel === '#payment') paymentLogos(box);
     }
     // Format the existing shipping prose only if it really is separated by
     // the published ⸻ marker. Preserve section heading/body text, not rewrite.
@@ -198,10 +280,7 @@
   function run() {
     // Separate sections: one unexpected theme structure cannot disable the rest.
     for (const job of [
-      () => {
-        if (q('.mainArea-inner > .static.pagetitle')) root.classList.add('jt-polish-static');
-        if (path === '/contact') root.classList.add('jt-polish-contact');
-      }, footer, about, membership, product, () => {
+      staticTitles, footer, about, membership, product, () => {
         if (path === '/search') {
           root.classList.add('jt-polish-search');
           productCards(q('#itemthumbs'));
@@ -216,6 +295,7 @@
   // Built-in Apps may populate review/recommendation/history areas after DOM ready.
   // A bounded retry, without a page-wide observer or overriding theme listeners.
   window.addEventListener('load', run, {once:true});
+  window.addEventListener('resize',staticTitles,{passive:true});
   if (/^\/items\/\d+\/?$/.test(path)) {
     setTimeout(run, 800);
     setTimeout(run, 2200);

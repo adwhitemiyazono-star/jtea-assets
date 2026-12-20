@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v1
+/* JAZZ & TEA — site-wide polish v2
    Load AFTER custom.css, product.css and listing.css.
    Scoped additions; never edits BASE checkout, header, drawer or hero. */
 :root {
@@ -37,23 +37,23 @@
 #mainFooter #utilities .utility .read_more a.jt-polish-cta::after {content:none!important;display:none!important}
 #mainFooter #utilities .utility.payment .paymentLogos {display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:9px 12px!important;list-style:none!important;box-sizing:border-box!important;margin:0!important;padding:17px 12px!important;border:1px solid rgba(128,104,49,.28)!important;border-radius:3px!important;background:rgba(252,251,248,.72)!important}
 #mainFooter #utilities .utility.payment .paymentLogos > li {width:auto!important;max-width:100%!important;min-width:0!important;gap:5px!important;float:none!important;margin:0!important;padding:0!important;line-height:1.5!important}
-#mainFooter #utilities .utility.payment .paymentLogos > li.credit {flex-basis:100%!important;text-align:center!important}
+#mainFooter #utilities .utility.payment .paymentLogos > li.credit {flex:0 1 100%!important;text-align:center!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;background:transparent!important;border:0!important}
 #mainFooter #utilities .utility.payment .paymentLogos img {max-width:76px!important;height:auto!important;max-height:30px!important;object-fit:contain!important;margin:0!important}
 #mainFooter #utilities .utility.payment .paymentLogos span {font-size:12px!important;line-height:1.45!important}
 #mainFooter #utilities .utility.imgbanner img {display:block!important;width:100%!important;max-width:100%!important;height:auto!important;border-radius:4px!important}
 #mainFooter #utilities .utility.realstore #retailstoreImg {display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;border-radius:4px!important;background-size:cover!important;background-position:center!important}
-#mainFooter #utilities .utility.realstore .jt-polish-reservation {text-align:center!important;font:400 12px/1.6 var(--jt-polish-serif)!important;color:var(--jt-polish-gold)!important;letter-spacing:.08em!important;margin:16px 0 8px!important}
+#mainFooter #utilities .utility.realstore .jt-polish-reservation {text-align:center!important;font:400 16px/1.6 var(--jt-polish-serif)!important;color:var(--jt-polish-gold)!important;letter-spacing:.035em!important;margin:18px 0 12px!important}
 #mainFooter #utilities .utility.realstore dl,
 .jt-polish-about #shopinfo dl {display:grid!important;grid-template-columns:minmax(68px,.29fr) minmax(0,1fr)!important;width:100%!important;margin:15px 0 0!important;padding:0!important;box-sizing:border-box!important;border-top:1px solid rgba(128,104,49,.28)!important}
 #mainFooter #utilities .utility.realstore dl::before,#mainFooter #utilities .utility.realstore dl::after,
 .jt-polish-about #shopinfo dl::before,.jt-polish-about #shopinfo dl::after {content:none!important;display:none!important}
 #mainFooter #utilities .utility.realstore dl > :is(dt,dd),
-.jt-polish-about #shopinfo dl > :is(dt,dd) {display:block!important;float:none!important;clear:none!important;min-width:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;text-align:left!important;margin:0!important;padding:12px 0!important;border:0!important;border-bottom:1px solid rgba(128,104,49,.25)!important;font:400 13px/1.65 var(--jt-polish-serif)!important;overflow-wrap:anywhere}
+.jt-polish-about #shopinfo dl > :is(dt,dd) {display:block!important;float:none!important;clear:none!important;min-width:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;text-align:left!important;margin:0!important;padding:12px 0!important;border:0!important;border-bottom:1px solid rgba(128,104,49,.25)!important;font:400 16px/1.65 var(--jt-polish-serif)!important;overflow-wrap:anywhere}
 #mainFooter #utilities .utility.realstore dl > dt,
 .jt-polish-about #shopinfo dl > dt {color:var(--jt-polish-gold)!important;padding-right:12px!important}
 #mainFooter #utilities .utility.realstore dl > dd,
 .jt-polish-about #shopinfo dl > dd {color:var(--jt-polish-ink)!important}
-#mainFooter #utilities .jt-polish-dt-en,.jt-polish-about .jt-polish-dt-en {display:block!important;font:400 10px/1.2 var(--jt-polish-serif)!important;letter-spacing:.04em!important;color:var(--jt-polish-gold)!important;margin:3px 0 0!important}
+#mainFooter #utilities .jt-polish-dt-en,.jt-polish-about .jt-polish-dt-en {display:block!important;font:400 12px/1.3 var(--jt-polish-serif)!important;letter-spacing:.04em!important;color:var(--jt-polish-gold)!important;margin:3px 0 0!important}
 #mainFooter #utilities .utility.sociallinks ul {display:flex!important;justify-content:center!important;align-items:center!important;gap:14px!important;flex-wrap:wrap!important;margin:0!important;padding:0!important}
 #mainFooter #utilities .utility.sociallinks ul::before,#mainFooter #utilities .utility.sociallinks ul::after {content:none!important;display:none!important}
 #mainFooter #utilities .utility.sociallinks li {float:none!important;margin:0!important;padding:0!important}
@@ -66,7 +66,7 @@
 .footerbar {border-top:1px solid rgba(128,104,49,.32)!important}
 .footerbar .pagenav a {font-family:var(--jt-polish-serif)!important;font-weight:400!important;line-height:1.5!important;letter-spacing:.035em!important;text-underline-offset:4px!important}
 .footerbar address {font-family:var(--jt-polish-serif)!important;font-style:normal!important;letter-spacing:.045em!important;line-height:1.6!important}
-/* Static pages only — existing page banner sizes and alignment remain unchanged. */
+/* Static pages only. */
 .jt-polish-static .mainArea-inner > .static.pagetitle {background:#171615 var(--jt-polish-texture) center/cover!important;border-bottom:1px solid rgba(212,191,145,.45)!important;box-shadow:none!important}
 .jt-polish-static .mainArea-inner > .static.pagetitle h2 {color:var(--jt-polish-gold-light)!important;font-weight:400!important;line-height:1.4!important;overflow-wrap:break-word}
 .jt-polish-about .static_wrap#about {font-family:var(--jt-polish-serif)!important;color:var(--jt-polish-ink)!important;box-sizing:border-box!important;overflow-wrap:break-word}
@@ -77,7 +77,6 @@
 .jt-polish-about .jt-polish-about-heading {margin:34px auto 22px!important}
 .jt-polish-about :is(#shopinfo,#access,#payment,#shipping) {box-sizing:border-box!important;max-width:940px!important;margin:42px auto!important;padding:24px 0 0!important;border-top:1px solid rgba(128,104,49,.24)!important;font:400 15px/1.85 var(--jt-polish-serif)!important;color:var(--jt-polish-ink)!important;scroll-margin-top:84px}
 .jt-polish-about #access iframe {width:100%!important;max-width:100%!important;border:0!important;border-radius:3px!important}
-.jt-polish-about #payment img {max-width:100%!important;height:auto!important;object-fit:contain!important}
 .jt-polish-about #shipping .jt-polish-shipping-part {margin:20px 0 0!important;padding:17px 0 0!important;border-top:1px solid rgba(128,104,49,.25)!important}
 .jt-polish-about #shipping .jt-polish-shipping-part h4 {font:400 17px/1.5 var(--jt-polish-serif)!important;color:var(--jt-polish-gold)!important;margin:0 0 8px!important;letter-spacing:.04em!important}
 .jt-polish-about #shipping .jt-polish-shipping-part p {white-space:pre-line!important;margin:0!important;font:400 14px/1.85 var(--jt-polish-serif)!important}
@@ -128,8 +127,8 @@ html.jtea-product-v1 #jtea-volume-test .jv-en {color:var(--jt-polish-gold)!impor
   #mainFooter #utilities .utility .read_more {margin-top:12px!important}
   #mainFooter #utilities .utility .read_more a.jt-polish-cta {padding:10px 8px!important}
   #mainFooter #utilities .utility.realstore dl,.jt-polish-about #shopinfo dl {grid-template-columns:minmax(65px,.27fr) minmax(0,1fr)!important;margin-top:12px!important}
-  #mainFooter #utilities .utility.realstore dl > :is(dt,dd),.jt-polish-about #shopinfo dl > :is(dt,dd) {font-size:12px!important;line-height:1.65!important;padding-top:10px!important;padding-bottom:10px!important}
-  #mainFooter #utilities .utility.realstore .jt-polish-reservation {font-size:11px!important;margin-top:12px!important}
+  #mainFooter #utilities .utility.realstore dl > :is(dt,dd),.jt-polish-about #shopinfo dl > :is(dt,dd) {font-size:15px!important;line-height:1.65!important;padding-top:11px!important;padding-bottom:11px!important}
+  #mainFooter #utilities .utility.realstore .jt-polish-reservation {font-size:15px!important;margin-top:14px!important}
   #mainFooter #utilities #search2 #sinput2 {font-size:16px!important}
   .jt-polish-about #AboutHeaderImg {margin-bottom:22px!important}
   .jt-polish-about .shopbio {font-size:14px!important;line-height:1.9!important;margin-bottom:12px!important}
@@ -147,3 +146,217 @@ html.jtea-product-v1 #jtea-volume-test .jv-en {color:var(--jt-polish-gold)!impor
   :is(.jt-polish-product :is(#relatedItems,#viewhistoryBox),.jt-polish-search #itemthumbs) .jt-polish-card-description {font-size:12px!important;margin-top:5px!important}
 }
 @media (prefers-reduced-motion:reduce) {.jt-polish-cta {transition:none!important}}
+
+/* v2: readable lining numerals, balanced utility columns and explicit logo geometry.
+   These rules are limited to the audited page elements; no global img/reset rules. */
+:root {
+  --jt-polish-info-font: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --jt-polish-numeric-font: "Noto Serif JP", "Times New Roman", serif;
+}
+#mainFooter #utilities .jt-polish-details,
+.jt-polish-about #shopinfo .jt-polish-details {
+  grid-template-columns:minmax(84px,.29fr) minmax(0,1fr)!important;
+  column-gap:0!important;
+}
+#mainFooter #utilities .jt-polish-details > :is(dt,dd),
+.jt-polish-about #shopinfo .jt-polish-details > :is(dt,dd) {
+  font-family:var(--jt-polish-info-font)!important;
+  font-size:16px!important;
+  font-weight:400!important;
+  line-height:1.65!important;
+  text-align:left!important;
+  align-content:center!important;
+  font-variant-numeric:lining-nums tabular-nums!important;
+  font-feature-settings:"lnum" 1,"tnum" 1!important;
+  letter-spacing:.01em!important;
+}
+#mainFooter #utilities .jt-polish-details > dt,
+.jt-polish-about #shopinfo .jt-polish-details > dt {
+  color:#79612c!important;
+  font-size:15px!important;
+  padding-right:10px!important;
+}
+#mainFooter #utilities .jt-polish-details dd,
+.jt-polish-about #shopinfo .jt-polish-details dd,
+#mainFooter #utilities .jt-polish-details dd a,
+.jt-polish-about #shopinfo .jt-polish-details dd a {color:#302923!important}
+#mainFooter #utilities .jt-polish-num,
+.jt-polish-about #shopinfo .jt-polish-num {
+  font-family:var(--jt-polish-numeric-font)!important;
+  font-size:1.04em!important;
+  font-feature-settings:"lnum" 1,"tnum" 1!important;
+  font-variant-numeric:lining-nums tabular-nums!important;
+  white-space:nowrap!important;
+  letter-spacing:.015em!important;
+}
+#mainFooter #utilities .jt-polish-reservation,
+.jt-polish-about #shopinfo .jt-polish-reservation {
+  display:flex!important;align-items:baseline!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:3px 7px!important;text-align:center!important;
+  color:#79612c!important;font:400 16px/1.55 var(--jt-polish-info-font)!important;
+  letter-spacing:.025em!important;margin:18px 0 12px!important;padding:0!important;
+}
+#mainFooter #utilities .jt-polish-reservation-en,
+.jt-polish-about #shopinfo .jt-polish-reservation-en {
+  font:400 15px/1.45 var(--jt-polish-serif)!important;letter-spacing:.035em!important;
+  white-space:nowrap!important;color:#79612c!important;
+}
+#mainFooter #utilities .jt-polish-reservation-sep,.jt-polish-about #shopinfo .jt-polish-reservation-sep {font-size:14px!important;color:#9a885d!important}
+#mainFooter #utilities .utility.shipping .banner h4,
+#mainFooter #utilities .utility.shipping .banner p,
+.jt-polish-about #shipping {font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1!important}
+#mainFooter #utilities .utility.shipping .banner h4 {font-size:18px!important}
+#mainFooter #utilities .utility.shipping .banner p {font-size:15px!important;line-height:1.8!important}
+#mainFooter #utilities .utility.payment .paymentLogos > li.credit {
+  display:flex;flex-wrap:wrap!important;justify-content:center!important;
+  gap:6px!important;box-sizing:border-box!important;min-width:0!important;
+  width:100%!important;max-width:100%!important;
+}
+#mainFooter #utilities .utility.payment .paymentLogos > li.credit img {
+  display:block!important;flex:0 1 auto!important;
+  width:calc((100% - 24px)/5)!important;max-width:66px!important;
+  min-width:0!important;height:auto!important;max-height:38px!important;
+  margin:0!important;object-fit:contain!important;box-sizing:border-box!important;
+}
+#mainFooter #utilities.jt-polish-footer-balanced > :is(.utilityG1,.utilityG2) {min-width:0!important;box-sizing:border-box!important}
+#mainFooter #utilities.jt-polish-footer-balanced .utilityG1 > .utility.imgbanner {margin-top:28px!important}
+@media (min-width:768px) {
+  #mainFooter #utilities.jt-polish-footer-balanced {align-items:flex-start!important}
+  #mainFooter #utilities.jt-polish-footer-balanced > :is(.utilityG1,.utilityG2) {align-self:flex-start!important;height:auto!important}
+}
+/* About / membership / search banner follows category title alignment. */
+html.jt-polish-static .mainArea-inner > .jt-polish-page-title {
+  display:block!important;box-sizing:border-box!important;
+  width:auto!important;max-width:none!important;min-width:0!important;
+  height:auto!important;min-height:0!important;
+  margin:calc(-1 * var(--jt-pad-top,0px)) calc(-1 * var(--jt-pad-right,0px)) 34px calc(-1 * var(--jt-pad-left,0px))!important;
+  padding:34px var(--jt-pad-right,24px) 34px var(--jt-pad-left,24px)!important;
+  background-color:#141313!important;background-image:var(--jt-polish-texture)!important;
+  background-position:center!important;background-size:cover!important;
+  text-align:left!important;border-bottom:1px solid rgba(212,191,145,.4)!important;
+}
+html.jt-polish-static .mainArea-inner > .jt-polish-page-title :is(h1,h2) {
+  margin:0!important;padding:0!important;line-height:1.4!important;
+  font:400 clamp(25px,2.5vw,36px)/1.4 var(--jt-polish-serif)!important;
+  letter-spacing:.025em!important;color:var(--jt-polish-gold-light)!important;
+  white-space:normal!important;overflow-wrap:break-word!important;text-align:inherit!important;
+}
+.jt-polish-about .static_wrap#about {max-width:100%!important;min-width:0!important}
+.jt-polish-about #AboutHeaderImg {margin:0 auto 26px!important}
+.jt-polish-about .jt-polish-about-heading {margin:26px auto 18px!important}
+.jt-polish-about .static_wrap#about .shopbio {
+  padding:0!important;text-align:center!important;
+  font:400 17px/1.85 var(--jt-polish-info-font)!important;letter-spacing:.025em!important;
+  margin:0 auto 14px!important;
+}
+.jt-polish-about .static_wrap#about .jt-polish-bio-en {
+  font:400 15px/1.6 var(--jt-polish-serif)!important;
+  margin:0 auto 20px!important;padding:0!important;text-align:center!important;
+}
+.jt-polish-about .jt-polish-bio-awards {max-width:680px;margin:24px auto 30px;text-align:center;border-block:1px solid rgba(128,104,49,.28);padding:15px 0}
+.jt-polish-about .jt-polish-awards-label {font:400 12px/1.4 var(--jt-polish-serif)!important;letter-spacing:.13em;color:#79612c;margin:0 0 12px!important}
+.jt-polish-about .jt-polish-awards-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.jt-polish-about .jt-polish-awards-grid p {font:400 15px/1.5 var(--jt-polish-serif)!important;margin:0!important;padding:0 12px!important;font-variant-numeric:lining-nums!important}
+.jt-polish-about .jt-polish-awards-grid p+p {border-left:1px solid rgba(128,104,49,.3)}
+/* Retain the individual payment-service images and all labels, but prevent
+   both the desktop single oversized row and the mobile full-width logo stack. */
+html.jt-polish-about .static_wrap#about #payment ul {
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  margin:14px 0 0!important;padding:0!important;list-style:none!important;
+}
+html.jt-polish-about .static_wrap#about #payment ul > li.jt-polish-payment-row {
+  display:grid!important;grid-template-columns:minmax(138px,.37fr) minmax(0,1fr)!important;
+  align-items:center!important;gap:12px 22px!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;
+  box-sizing:border-box!important;margin:0!important;padding:17px 0!important;
+  border:0!important;border-bottom:1px solid rgba(128,104,49,.24)!important;
+  background:none!important;float:none!important;clear:both!important;
+}
+html.jt-polish-about #payment li.jt-polish-payment-row::before,
+html.jt-polish-about #payment li.jt-polish-payment-row::after {content:none!important;display:none!important}
+html.jt-polish-about #payment li.jt-polish-payment-row > span {
+  width:auto!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;float:none!important;
+  font:400 15px/1.5 var(--jt-polish-info-font)!important;white-space:normal!important;
+  color:var(--jt-polish-ink)!important;text-align:left!important;
+}
+html.jt-polish-about #payment .jt-polish-payment-logos {
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;
+  gap:7px!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;float:none!important;box-sizing:border-box!important;
+}
+html.jt-polish-about #payment .jt-polish-payment-logos > img {
+  display:block!important;float:none!important;
+  flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;max-height:38px!important;object-fit:contain!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important;
+}
+html.jt-polish-about #payment li.credit .jt-polish-payment-logos > img {
+  width:calc((100% - 28px)/5)!important;max-width:66px!important;max-height:40px!important;
+}
+html.jt-polish-about #payment li.carrier .jt-polish-payment-logos > img {max-width:calc((100% - 14px)/3)!important;max-height:34px!important}
+html.jt-polish-about #payment li.bank .jt-polish-payment-logos > img {width:144px!important;max-height:40px!important}
+html.jt-polish-about #payment li.amznpay .jt-polish-payment-logos > img {width:136px!important;max-height:36px!important}
+html.jt-polish-about #payment li.paypal .jt-polish-payment-logos > img {width:100px!important;max-height:35px!important}
+/* Contact's real BASE inquiry template, including hosted inquiry URLs. */
+html.jt-polish-contact .inquirySection > h1 {
+  background-color:#141313!important;background-image:var(--jt-polish-texture)!important;
+  background-position:center!important;background-size:cover!important;
+  color:var(--jt-polish-gold-light)!important;font-family:var(--jt-polish-serif)!important;
+  font-weight:400!important;line-height:1.4!important;box-sizing:border-box!important;
+}
+html.jt-polish-contact #ShopInquiryInquiryForm {
+  width:calc(100% - 32px)!important;max-width:800px!important;min-width:0!important;
+  margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;
+}
+html.jt-polish-contact #ShopInquiryInquiryForm :is(dt,label) {font-size:16px!important;line-height:1.55!important;color:var(--jt-polish-ink)!important}
+html.jt-polish-contact #ShopInquiryInquiryForm :is(input:not([type]),input[type=text],input[type=email],input[type=tel],textarea) {
+  width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  background-color:var(--jt-polish-paper)!important;color:var(--jt-polish-ink)!important;
+  border:1px solid var(--jt-polish-line)!important;border-radius:3px!important;font-size:16px!important;
+}
+html.jt-polish-contact #buttonLeave:not(:disabled):not([aria-disabled=true]) {
+  background-color:#141313!important;background-image:var(--jt-polish-texture)!important;
+  background-position:center!important;background-size:cover!important;
+  color:var(--jt-polish-gold-light)!important;border:1px solid var(--jt-polish-line)!important;
+  font:400 16px/1.5 var(--jt-polish-serif)!important;min-height:44px!important;box-sizing:border-box!important;
+}
+html.jtea-product-v1 #item-body select.amountSelect {
+  width:82px!important;min-width:72px!important;max-width:100%!important;
+  padding:7px 24px 7px 10px!important;box-sizing:border-box!important;
+  font-size:16px!important;font-variant-numeric:lining-nums!important;
+}
+@media (max-width:767px) {
+  #mainFooter #utilities .jt-polish-details,.jt-polish-about #shopinfo .jt-polish-details {grid-template-columns:minmax(75px,.29fr) minmax(0,1fr)!important}
+  #mainFooter #utilities .jt-polish-details > :is(dt,dd),.jt-polish-about #shopinfo .jt-polish-details > :is(dt,dd) {font-size:15px!important}
+  #mainFooter #utilities .jt-polish-details > dt,.jt-polish-about #shopinfo .jt-polish-details > dt {font-size:14px!important}
+  #mainFooter #utilities .jt-polish-reservation,.jt-polish-about #shopinfo .jt-polish-reservation {font-size:15px!important;gap:3px 5px!important;margin:14px 0 10px!important}
+  #mainFooter #utilities .jt-polish-reservation-en,.jt-polish-about #shopinfo .jt-polish-reservation-en {font-size:14px!important}
+  #mainFooter #utilities .utility.shipping .banner h4 {font-size:16px!important}
+  #mainFooter #utilities .utility.shipping .banner p {font-size:14px!important;line-height:1.75!important}
+  #mainFooter #utilities .utility.payment .paymentLogos > li.credit img {max-width:54px!important;max-height:34px!important}
+  #mainFooter #utilities.jt-polish-footer-balanced .utilityG1 > .utility.imgbanner {margin-top:0!important}
+  html.jt-polish-static .mainArea-inner > .jt-polish-page-title {
+    padding:23px 16px!important;margin-bottom:23px!important;text-align:center!important;
+  }
+  html.jt-polish-static .mainArea-inner > .jt-polish-page-title :is(h1,h2) {font-size:clamp(21px,5.7vw,29px)!important}
+  .jt-polish-about #AboutHeaderImg {margin-bottom:18px!important}
+  .jt-polish-about .jt-polish-about-heading {margin:20px auto 14px!important}
+  .jt-polish-about .static_wrap#about .shopbio {font-size:15px!important;line-height:1.75!important;margin-bottom:12px!important}
+  .jt-polish-about .static_wrap#about .jt-polish-bio-en {font-size:13px!important;line-height:1.55!important;margin-bottom:18px!important}
+  .jt-polish-about .jt-polish-bio-awards {margin:18px auto 22px;padding:13px 0}
+  .jt-polish-about .jt-polish-awards-grid {grid-template-columns:minmax(0,1fr);gap:8px}
+  .jt-polish-about .jt-polish-awards-grid p {font-size:14px!important}
+  .jt-polish-about .jt-polish-awards-grid p+p {border-left:0}
+  html.jt-polish-about .static_wrap#about #payment ul > li.jt-polish-payment-row {grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:12px 0!important}
+  html.jt-polish-about #payment li.jt-polish-payment-row > span {font-size:15px!important}
+  html.jt-polish-about #payment li.credit .jt-polish-payment-logos > img {max-width:62px!important;max-height:35px!important}
+  html.jt-polish-about #payment li.carrier .jt-polish-payment-logos > img {max-height:30px!important}
+  html.jt-polish-contact #ShopInquiryInquiryForm :is(dt,label) {font-size:15px!important}
+}
+
+/* Never make unavailable payment options visible. */
+html.jt-polish-about #payment li.jt-polish-payment-row[hidden],
+html.jt-polish-about #payment li.jt-polish-payment-row[style*="display:none"],
+html.jt-polish-about #payment li.jt-polish-payment-row[style*="display: none"] {display:none!important}
