@@ -1845,3 +1845,13 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     margin-top: -24px !important;
   }
 }
+
+/* スマホ版：コレクション下の装飾ライン周り */
+@media (max-width: 767px) {
+  #pagetopAnchor #collections {
+    padding-bottom: 22px !important;
+  }
+  #pagetopAnchor #jtea-divider {
+    margin-bottom: 22px !important;
+  }
+}
