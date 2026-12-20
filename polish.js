@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v2
+/* JAZZ & TEA — site-wide polish v3
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
@@ -106,7 +106,44 @@
       title.style.setProperty('--jt-pad-left',cs.paddingLeft);
       title.style.setProperty('--jt-pad-right',cs.paddingRight);
     }
-    if(q('.inquirySection')) root.classList.add('jt-polish-contact');
+    const contact = q('.inquirySection');
+    if (contact) {
+      root.classList.add('jt-polish-contact');
+      // BASE inserts a non-breaking space between the intro and form.
+      // Remove only direct whitespace-only text nodes, not labels or fields.
+      const intro = q(':scope > p', contact);
+      const form = q(':scope > #ShopInquiryInquiryForm', contact);
+      if (intro && form) {
+        for (let n = intro.nextSibling; n && n !== form;) {
+          const next = n.nextSibling;
+          if (n.nodeType === Node.TEXT_NODE && !n.nodeValue.trim()) n.remove();
+          n = next;
+        }
+      }
+    }
+    titleCover();
+  }
+  // Correct just the mobile title's hidden top padding when a fixed header
+  // or announcement ticker overlaps the title at the top of the page.
+  function titleCover() {
+    const title = path === '/about'
+      ? q('.mainArea-inner > .jt-polish-page-title')
+      : q('.inquirySection > h1');
+    if (!title) return;
+    if (!window.matchMedia('(max-width:767px)').matches) {
+      title.style.removeProperty('--jt-title-cover');
+      return;
+    }
+    if (window.scrollY > 2) return;
+    const bars = [q('#mainHeader'), q('#mainHeader .headMessage')].filter(Boolean);
+    const bottoms = bars.map(e => {
+      const r = e.getBoundingClientRect();
+      const cs = getComputedStyle(e);
+      return r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden' ? r.bottom : 0;
+    });
+    if (!bottoms.length) return;
+    const overlap = Math.max(0, Math.min(64, Math.ceil(Math.max(...bottoms) - title.getBoundingClientRect().top)));
+    title.style.setProperty('--jt-title-cover', overlap + 'px');
   }
   function footer() {
     const f = q('#mainFooter #utilities');
@@ -182,7 +219,17 @@
         grid.className='jt-polish-awards-grid';
         for(const n of awards) {
           const p=document.createElement('p');
-          p.lang='en'; p.textContent=n.nodeValue.trim();
+          const original=n.nodeValue.trim();
+          const match=original.match(/^(London Design Awards 2026) Silver Winner$/i) ||
+                      original.match(/^(AVPA Teas of the World 2025) Bronze Award$/i);
+          if (match) {
+            const isSilver = /silver winner$/i.test(original);
+            p.append(span('jt-polish-award-name',match[1],'en'),
+              span('jt-polish-award-medal',isSilver ? '銀賞 — SILVER AWARD' : '銅賞 — BRONZE AWARD'));
+          } else {
+            p.lang='en';
+            p.textContent=original;
+          }
           const prev=n.previousSibling;
           if(prev && prev.nodeName==='BR')prev.remove();
           n.remove();grid.append(p);
@@ -296,6 +343,14 @@
   // A bounded retry, without a page-wide observer or overriding theme listeners.
   window.addEventListener('load', run, {once:true});
   window.addEventListener('resize',staticTitles,{passive:true});
+  if (path === '/about' || q('.inquirySection')) {
+    // Recalculate after layout/font loading and when the top returns into view.
+    requestAnimationFrame(titleCover);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(titleCover);
+    window.addEventListener('scroll', () => {
+      if (window.scrollY <= 2) titleCover();
+    }, {passive:true});
+  }
   if (/^\/items\/\d+\/?$/.test(path)) {
     setTimeout(run, 800);
     setTimeout(run, 2200);

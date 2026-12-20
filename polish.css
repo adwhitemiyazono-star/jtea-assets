@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v2
+/* JAZZ & TEA — site-wide polish v3
    Load AFTER custom.css, product.css and listing.css.
    Scoped additions; never edits BASE checkout, header, drawer or hero. */
 :root {
@@ -360,3 +360,138 @@ html.jtea-product-v1 #item-body select.amountSelect {
 html.jt-polish-about #payment li.jt-polish-payment-row[hidden],
 html.jt-polish-about #payment li.jt-polish-payment-row[style*="display:none"],
 html.jt-polish-about #payment li.jt-polish-payment-row[style*="display: none"] {display:none!important}
+
+/* v3 — align the ABOUT awards and CONTACT form with the existing brand layout.
+   Scope changes to the two audited pages only. */
+html.jt-polish-about .static_wrap#about .jt-polish-bio-awards {
+  text-align:center!important;
+  max-width:680px!important;
+  padding:17px 0!important;
+  margin:24px auto 28px!important;
+}
+html.jt-polish-about .static_wrap#about .jt-polish-bio-awards .jt-polish-awards-label {
+  text-align:center!important;
+  font:400 12px/1.4 var(--jt-polish-serif)!important;
+  letter-spacing:.15em!important;
+  color:#79612c!important;
+  margin:0 0 14px!important;
+}
+html.jt-polish-about .static_wrap#about .jt-polish-bio-awards .jt-polish-awards-grid p {
+  text-align:center!important;
+  align-self:center!important;
+  margin:0!important;
+  font-variant-numeric:lining-nums!important;
+}
+html.jt-polish-about .static_wrap#about .jt-polish-award-name {
+  display:block!important;
+  font:400 16px/1.5 var(--jt-polish-serif)!important;
+  color:var(--jt-polish-ink)!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
+html.jt-polish-about .static_wrap#about .jt-polish-award-medal {
+  display:block!important;
+  margin:3px 0 0!important;
+  font:400 13px/1.45 var(--jt-polish-serif)!important;
+  letter-spacing:.055em!important;
+  color:#79612c!important;
+  text-align:center!important;
+}
+html.jt-polish-contact .inquirySection > h1 {
+  font:400 clamp(25px,2.5vw,36px)/1.4 var(--jt-polish-serif)!important;
+  padding:34px 60px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 0 34px!important;
+  letter-spacing:.025em!important;
+}
+html.jt-polish-contact .inquirySection > p:first-of-type {
+  width:calc(100% - 32px)!important;
+  max-width:800px!important;
+  margin:0 auto 20px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  font:400 15px/1.65 var(--jt-polish-info-font)!important;
+  color:var(--jt-polish-ink)!important;
+}
+html.jt-polish-contact .inquirySection > #ShopInquiryInquiryForm {
+  margin-top:0!important;
+}
+html.jt-polish-contact #ShopInquiryInquiryForm dl > dd.error:empty {
+  margin:0!important;
+  padding:0!important;
+  min-height:0!important;
+}
+@media (max-width:767px) {
+  html.jt-polish-about .mainArea-inner > .jt-polish-page-title,
+  html.jt-polish-contact .inquirySection > h1 {
+    padding:calc(22px + var(--jt-title-cover,0px)) 16px 22px!important;
+    text-align:center!important;
+    height:auto!important;
+    min-height:0!important;
+  }
+  html.jt-polish-about .mainArea-inner > .jt-polish-page-title :is(h1,h2),
+  html.jt-polish-contact .inquirySection > h1 {
+    font:400 clamp(20px,5.5vw,28px)/1.4 var(--jt-polish-serif)!important;
+    letter-spacing:.025em!important;
+    overflow-wrap:break-word!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  html.jt-polish-contact .inquirySection > h1 {
+    margin:0 0 25px!important;
+  }
+  html.jt-polish-about .static_wrap#about .jt-polish-bio-en {
+    font-size:12.5px!important;
+    line-height:1.55!important;
+    margin-bottom:15px!important;
+  }
+  html.jt-polish-about .static_wrap#about .jt-polish-bio-awards {
+    margin:18px auto 22px!important;
+    padding:14px 0!important;
+  }
+  html.jt-polish-about .static_wrap#about .jt-polish-bio-awards .jt-polish-awards-label {
+    margin:0 0 11px!important;
+    font-size:11px!important;
+  }
+  html.jt-polish-about .static_wrap#about .jt-polish-awards-grid {
+    gap:12px!important;
+  }
+  html.jt-polish-about .static_wrap#about .jt-polish-award-name {
+    font-size:15px!important;
+    line-height:1.45!important;
+  }
+  html.jt-polish-about .static_wrap#about .jt-polish-award-medal {
+    font-size:12px!important;
+    margin:2px 0 0!important;
+  }
+  html.jt-polish-contact .inquirySection > p:first-of-type,
+  html.jt-polish-contact .inquirySection > #ShopInquiryInquiryForm {
+    width:85%!important;
+    max-width:800px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    box-sizing:border-box!important;
+  }
+  html.jt-polish-contact .inquirySection > p:first-of-type {
+    margin-bottom:18px!important;
+    font-size:14px!important;
+  }
+  html.jt-polish-contact #ShopInquiryInquiryForm dl > dt {
+    margin:0 0 6px!important;
+    line-height:1.5!important;
+  }
+  html.jt-polish-contact #ShopInquiryInquiryForm dl > dd:not(.error) {
+    margin:0 0 16px!important;
+  }
+  html.jt-polish-contact #ShopInquiryInquiryForm dl > dd > input:not([type=hidden]) {
+    height:46px!important;
+    min-height:44px!important;
+    padding:9px 12px!important;
+    font-size:16px!important;
+  }
+  html.jt-polish-contact #ShopInquiryInquiryForm dl > dd > textarea {
+    min-height:135px!important;
+    font-size:16px!important;
+  }
+}
