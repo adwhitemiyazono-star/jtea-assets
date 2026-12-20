@@ -293,3 +293,148 @@ ul.ChildCategories > li.ChildCategory_child > a:hover {
     line-height: 1.6 !important;
   }
 }
+
+/* ========================================
+   JAZZ & TEA
+   Catalogue Layout Refinement
+======================================== */
+
+/* サブカテゴリーの余白 */
+
+ul.ChildCategories.upper {
+  margin: 16px auto 22px !important;
+  padding: 8px 0 !important;
+}
+
+/* ボタンの高さ */
+
+ul.ChildCategories > li.ChildCategory_child > a {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* サブカテゴリーの日英の間隔 */
+
+ul.ChildCategories .jtea-subcat-en {
+  line-height: 1.2 !important;
+}
+
+ul.ChildCategories .jtea-subcat-jp {
+  margin-top: 1px !important;
+  line-height: 1.4 !important;
+}
+
+
+/* ========================================
+   商品一覧の価格位置を揃える
+======================================== */
+
+#itemthumbs {
+  align-items: stretch !important;
+}
+
+#itemthumbs > .item-box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  min-width: 0 !important;
+}
+
+#itemthumbs > .item-box > a {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+#itemthumbs .item-thumb-wrap {
+  flex-shrink: 0 !important;
+}
+
+#itemthumbs .item-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+#itemthumbs .item-title {
+  flex: 1 0 auto !important;
+}
+
+#itemthumbs .item-price {
+  margin-top: auto !important;
+}
+
+
+/* ========================================
+   Mobile Refinement
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+  /* サブカテゴリー */
+
+  ul.ChildCategories.upper {
+    margin: 8px auto 12px !important;
+    padding: 6px 16px !important;
+  }
+
+  ul.ChildCategories {
+    gap: 8px !important;
+  }
+
+  ul.ChildCategories > li.ChildCategory_child > a {
+    padding: 9px 24px 9px 12px !important;
+  }
+
+  ul.ChildCategories .jtea-subcat-en {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  ul.ChildCategories .jtea-subcat-jp {
+    font-size: 12px !important;
+    margin-top: 1px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* 商品写真とテキストの間隔 */
+
+  #itemthumbs .item-meta {
+    padding-top: 10px !important;
+  }
+
+  /* 英語の商品名 */
+
+  #itemthumbs .jtea-catalogue-name:lang(en) {
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+    letter-spacing: .01em !important;
+  }
+
+  /* カタカナの商品名 */
+
+  #itemthumbs .jtea-catalogue-kana {
+    margin-top: 2px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* 日本語の商品説明 */
+
+  #itemthumbs .jtea-catalogue-jp {
+    font-size: 14px !important;
+    margin-top: 6px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* 英語の商品説明 */
+
+  #itemthumbs .jtea-catalogue-en {
+    font-size: 11.5px !important;
+    margin-top: 2px !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+  }
+
+}
