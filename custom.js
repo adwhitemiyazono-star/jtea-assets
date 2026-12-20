@@ -503,3 +503,38 @@ if (document.readyState === 'loading') {
     initHomeBilingual();
   }
 })();
+
+/* JAZZ & TEA — Brand Introduction English */
+
+(function () {
+    function initIntroEnglish() {
+        if (location.pathname !== "/") return;
+
+        const intro = document.querySelector(".jtea-intro");
+        if (!intro || intro.querySelector(".jtea-intro-heading-en")) return;
+
+        const heading = intro.querySelector(".topIntroBody h2");
+        const paragraphs = intro.querySelectorAll(".jtea-intro-par");
+
+        if (!heading || !paragraphs.length) return;
+
+        const headingEn = document.createElement("span");
+        headingEn.className = "jtea-intro-heading-en";
+        headingEn.lang = "en";
+        headingEn.textContent = "Exploring New Possibilities in Tea.";
+        heading.appendChild(headingEn);
+
+        const bodyEn = document.createElement("span");
+        bodyEn.className = "jtea-intro-body-en";
+        bodyEn.lang = "en";
+        bodyEn.textContent = "Born in Kurashiki, Japan, JAZZ & TEA explores the rich history, cultures, aromas and flavours of teas from around the world. Our collection of over 100 original blends is shaped by deep knowledge, delicate blending techniques and a distinctive sensibility. With respect for diverse tea cultures, we invite you into a new world of tea where tradition and creativity meet.";
+
+        paragraphs[paragraphs.length - 1].appendChild(bodyEn);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initIntroEnglish);
+    } else {
+        initIntroEnglish();
+    }
+})();
