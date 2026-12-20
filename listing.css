@@ -100,3 +100,45 @@
     font-size: 15px !important;
   }
 }
+
+/* JAZZ & TEA｜商品一覧の列幅修正 */
+
+#itemthumbs.itemThumbClm4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+#itemthumbs,
+#itemthumbs .item-box,
+#itemthumbs .item-box > a,
+#itemthumbs .item-meta,
+#itemthumbs .item-thumb-wrap,
+#itemthumbs .item-title {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#itemthumbs .item-title,
+#itemthumbs .jtea-catalogue-title > span {
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+  word-break: normal !important;
+}
+
+@media screen and (max-width: 767px) {
+
+  #itemthumbs.spClm2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 14px !important;
+    row-gap: 28px !important;
+  }
+
+  #itemthumbs .item-box,
+  #itemthumbs .item-thumb-wrap,
+  #itemthumbs .item-img__primary,
+  #itemthumbs .item-img__primary img {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+}
