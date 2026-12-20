@@ -1533,3 +1533,16 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-brand img {
         margin-top: -8px !important;
     }
 }
+
+/* Hero — 1枚目の日本語リード文の字間調整 */
+
+html body #pagetopAnchor .flexslider .slides > li:first-child .hero.jtea-home-bilingual .lead {
+    letter-spacing: 0.08em !important;
+}
+
+/* スマートフォン */
+@media screen and (max-width: 767px) {
+    html body #pagetopAnchor .flexslider .slides > li:first-child .hero.jtea-home-bilingual .lead {
+        letter-spacing: 0.035em !important;
+    }
+}
