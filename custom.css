@@ -1756,3 +1756,28 @@ html body #pagetopAnchor .jtea-intro .jtea-intro-divider:not(.jtea-intro-divider
     text-align: center !important;
   }
 }
+
+/* スマホ版：ブランド紹介の見出しと英文 */
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jtea-intro .jtea-intro-brand {
+    margin-bottom: 12px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-sub {
+    font-size: clamp(17px, 5.05vw, 20px) !important;
+    line-height: 1.18 !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-heading-en {
+    font-size: 15px !important;
+    margin-top: -3px !important;
+    line-height: 1.14 !important;
+  }
+  html body #pagetopAnchor .jtea-intro .topIntroBody h2 {
+    margin-bottom: 17px !important;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    font-size: 12.5px !important;
+    line-height: 1.22 !important;
+    color: #786f64 !important;
+    text-align: center !important;
+  }
+}
