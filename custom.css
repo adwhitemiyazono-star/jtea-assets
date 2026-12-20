@@ -2679,7 +2679,7 @@ html body #ShopInquiryInquiryForm #buttonLeave {
     html body .hc-offcanvas-nav .nav-content
     ul > li.membership:has(> a.linktomypage.nav-item)
     > a.linktomypage.nav-item {
-        margin-top: -6px !important;
+        margin-top: 4px !important;
     }
 
 }
