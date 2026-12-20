@@ -2017,3 +2017,22 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     font-size: 15px !important;
   }
 }
+
+/* PC版：アワード2列の間に薄い縦線 */
+@media (min-width: 1001px) {
+  #pagetopAnchor .jtea-intro .jtea-intro-awards {
+    position: relative;
+  }
+
+  #pagetopAnchor .jtea-intro .jtea-intro-awards::after {
+    content: "";
+    position: absolute;
+    grid-area: 2 / 1 / 4 / -1;
+    top: 4px;
+    bottom: 4px;
+    left: 50%;
+    width: 1px;
+    background: rgba(181, 160, 119, .32);
+    pointer-events: none;
+  }
+}
