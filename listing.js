@@ -735,3 +735,72 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
+
+/* ========================================
+   JAZZ & TEA
+   Bilingual Subcategory Navigation
+======================================== */
+
+(function () {
+
+  function styleSubcategories() {
+
+    document.querySelectorAll(
+      'ul.ChildCategories > li.ChildCategory_child > a'
+    ).forEach(function (link) {
+
+      if (link.dataset.jteaSubcat === 'true') return;
+
+      const text = link.textContent
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!text) return;
+
+      const index = text.search(
+        /[\u3040-\u30ff\u3400-\u9fff々]/
+      );
+
+      let en = '';
+      let jp = '';
+
+      if (index === -1) {
+        en = text;
+      } else {
+        en = text.slice(0, index).trim();
+        jp = text.slice(index).trim();
+      }
+
+      link.textContent = '';
+      link.setAttribute('aria-label', text);
+
+      if (en) {
+        const span = document.createElement('span');
+        span.className = 'jtea-subcat-en';
+        span.lang = 'en';
+        span.textContent = en;
+        link.appendChild(span);
+      }
+
+      if (jp) {
+        const span = document.createElement('span');
+        span.className = 'jtea-subcat-jp';
+        span.lang = 'ja';
+        span.textContent = jp;
+        link.appendChild(span);
+      }
+
+      link.dataset.jteaSubcat = 'true';
+
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', styleSubcategories
+    );
+  } else {
+    styleSubcategories();
+  }
+
+})();
