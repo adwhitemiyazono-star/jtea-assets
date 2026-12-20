@@ -1300,3 +1300,24 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-e
     0 3px 8px rgba(0, 0, 0, .90),
     0 0 18px rgba(0, 0, 0, .80) !important;
 }
+
+/* トップビジュアルの文字の立体感を強化 */
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual h2,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .subtitle,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-title-en,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-en {
+  text-shadow:
+    0 0 3px #000,
+    0 0 6px #000,
+    0 2px 6px #000,
+    0 4px 12px #000,
+    0 6px 24px rgba(0, 0, 0, .95),
+    0 0 36px rgba(0, 0, 0, .85) !important;
+}
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual {
+  filter:
+    drop-shadow(0 2px 3px #000)
+    drop-shadow(0 4px 8px rgba(0, 0, 0, .9)) !important;
+}
