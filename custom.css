@@ -1970,3 +1970,13 @@ html body #headerwrap #mainHeader .headMessage.marquee a span {
     margin-top: 30px !important;
   }
 }
+
+/* PC版：区切り線の直後にある矢印の位置を合わせる */
+@media (min-width: 1001px) {
+  .sideArea .categoryNav > ul.category > li:has(> a:is(
+    [href$="/categories/6778139"],
+    [href$="/categories/6685288"]
+  )) + li.menu-dropdown-icon::before {
+    top: 18px !important;
+  }
+}
