@@ -262,3 +262,16 @@ html body #itemAttention .salesPeriod {
   padding: 0 !important;
   margin: 4px 0 !important;
 }
+
+/* 数字の視認性向上 */
+
+html body #itemAttention,
+html body #itemAttention *,
+html body #item_detail .jtea-content,
+html body #item_detail .jtea-content *,
+html body #purchase_form label,
+html body #purchase_form select,
+html body #purchase_form option {
+  font-variant-numeric: lining-nums proportional-nums !important;
+  font-feature-settings: "palt" 1, "lnum" 1, "onum" 0 !important;
+}
