@@ -142,3 +142,154 @@
   }
 
 }
+
+/* ========================================
+   JAZZ & TEA
+   Subcategory Navigation
+======================================== */
+
+ul.ChildCategories {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: 100% !important;
+
+  margin: 20px auto 36px !important;
+  padding: 12px 0 !important;
+
+  border: none !important;
+  background: transparent !important;
+}
+
+ul.ChildCategories > li.ChildCategory_child {
+  display: flex !important;
+  flex: 0 1 220px !important;
+  min-width: 0 !important;
+  max-width: 240px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+ul.ChildCategories > li.ChildCategory_child::before {
+  display: none !important;
+  content: none !important;
+}
+
+ul.ChildCategories > li.ChildCategory_child > a {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 32px 12px 16px !important;
+
+  border: 1px solid #c6b68d !important;
+  border-radius: 2px !important;
+  background: #faf9f6 !important;
+
+  text-align: left !important;
+  text-decoration: none !important;
+  font-weight: 400 !important;
+  transition: background .25s, border-color .25s;
+}
+
+/* English */
+
+ul.ChildCategories .jtea-subcat-en {
+  display: block !important;
+  font-family: "Vollkorn", Georgia, serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: .04em !important;
+  line-height: 1.3 !important;
+  color: #806a35 !important;
+}
+
+/* Japanese */
+
+ul.ChildCategories .jtea-subcat-jp {
+  display: block !important;
+  margin-top: 3px !important;
+  font-family: "Noto Serif JP",
+               "Hiragino Mincho ProN", serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  color: #302923 !important;
+}
+
+/* Arrow */
+
+ul.ChildCategories > li.ChildCategory_child > a::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 15px !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-right: 1px solid #9b8349 !important;
+  border-bottom: 1px solid #9b8349 !important;
+  transform: translateY(-50%) rotate(-45deg) !important;
+}
+
+ul.ChildCategories > li.ChildCategory_child > a:hover {
+  background: #eee9df !important;
+  border-color: #9b8349 !important;
+}
+
+/* ========================================
+   Product Catalogue - Japanese Description
+======================================== */
+
+#itemthumbs .jtea-catalogue-jp {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  font-weight: 500 !important;
+}
+
+/* ========================================
+   Mobile
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+  ul.ChildCategories {
+    gap: 10px !important;
+    margin: 12px auto 24px !important;
+    padding: 8px 16px !important;
+  }
+
+  ul.ChildCategories > li.ChildCategory_child {
+    flex: 0 1 calc((100% - 10px) / 2) !important;
+    max-width: calc((100% - 10px) / 2) !important;
+  }
+
+  ul.ChildCategories > li.ChildCategory_child > a {
+    padding: 10px 24px 10px 12px !important;
+  }
+
+  ul.ChildCategories .jtea-subcat-en {
+    font-size: 13px !important;
+  }
+
+  ul.ChildCategories .jtea-subcat-jp {
+    font-size: 12px !important;
+  }
+
+  ul.ChildCategories > li.ChildCategory_child > a::after {
+    right: 12px !important;
+  }
+
+  #itemthumbs .jtea-catalogue-jp {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+}
