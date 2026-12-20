@@ -1448,3 +1448,23 @@ html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
         margin-top: 22px !important;
     }
 }
+
+/* Hero — 余白と英文のウェイト調整 */
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+    margin-top: 50px !important;
+}
+
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-title-en,
+html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .jtea-home-lead-en {
+    font-family: "Cormorant Garamond", serif !important;
+    font-weight: 300 !important;
+    font-synthesis: none !important;
+}
+
+/* スマートフォン */
+@media screen and (max-width: 767px) {
+    html body #pagetopAnchor .flexslider .hero.jtea-home-bilingual .lead {
+        margin-top: 32px !important;
+    }
+}
