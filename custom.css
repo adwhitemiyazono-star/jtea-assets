@@ -2099,3 +2099,31 @@ html body #category-header .category-title {
     0 1px 3px rgba(0, 0, 0, .3)
     !important;
 }
+
+/* ========================================
+   JAZZ & TEA
+   Category Header - Black Stone Texture
+======================================== */
+
+html body #category-header {
+
+  background-color: #191715 !important;
+
+  background-image:
+    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+    !important;
+
+  background-size: cover !important;
+  background-position: center 45% !important;
+  background-repeat: no-repeat !important;
+  background-blend-mode: normal !important;
+
+  box-shadow:
+    inset 0 -1px 0 rgba(212, 191, 145, .3)
+    !important;
+}
+
+html body #category-header .category-title {
+  text-shadow:
+    0 1px 3px rgba(0,0,0,.45) !important;
+}
