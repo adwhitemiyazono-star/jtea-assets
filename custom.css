@@ -2971,3 +2971,24 @@ html.jtea-product-v1 body #item_page_wrap .firstview #itemAttention.jtea-purchas
   html.jtea-product-v1 body #item_page_wrap .firstview #purchase_form .itemOption__input { margin-block: 5px !important; }
 }
 
+/* スマホトップ：「お茶を選ぶ」を既存の案内ボタンに揃える */
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jt-home-shop-link {
+    flex-direction: column;
+    gap: 3px;
+    width: min(calc(100% - 60px), 420px);
+    min-height: 52px;
+    padding: 8px 16px;
+    background: #141313 var(--jt-polish-texture) center / cover !important;
+    border-color: var(--jt-polish-line, #bba77c) !important;
+    color: #fffaf0 !important;
+    font: 400 14px/1.35 "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+    letter-spacing: .04em;
+  }
+  html body #pagetopAnchor .jt-home-shop-link::before {
+    content: "TEA COLLECTION";
+    color: #d4bf91;
+    font: 400 11px/1.2 Vollkorn, Georgia, serif;
+    letter-spacing: .13em;
+  }
+}
