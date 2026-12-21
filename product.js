@@ -1631,3 +1631,41 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",queueRefine,{once:true});
   else queueRefine();
 })();
+
+;/* JAZZ & TEA product v4 | layout-only enhancement. */
+(() => {
+  'use strict';
+  if (!/^\/items\/\d+\/?$/.test(location.pathname)) return;
+  const id = 'jtea-detail-columns-style';
+  if(document.getElementById(id)) return;
+  const style=document.createElement('style');
+  style.id=id;style.textContent="/* JAZZ & TEA v4: desktop editorial two-column product composition.\n   Native purchase form and gallery stay in their original DOM. */\n@media (min-width:1024px) {\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns {\n    display:grid!important;\n    grid-template-columns:minmax(0, .96fr) minmax(0, 1.04fr)!important;\n    column-gap:clamp(24px, 3vw, 54px)!important;\n    row-gap:0!important;\n    align-items:start!important;\n    width:100%!important;\n    max-width:100%!important;\n    box-sizing:border-box!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns::before,\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns::after {\n    display:none!important;\n    content:none!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns > #item-photos,\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns > #item-body {\n    float:none!important;\n    clear:none!important;\n    width:100%!important;\n    max-width:none!important;\n    min-width:0!important;\n    margin:0!important;\n    padding:0!important;\n    box-sizing:border-box!important;\n    align-self:start!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns > #item-photos {\n    grid-column:1!important;\n    grid-row:1!important;\n  }\n  /* Stick only after measuring the actual photo area. Tall galleries can\n     scroll until their bottom is visible, rather than hiding their last row. */\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns > #item-photos.jd-gallery-measured {\n    position:sticky!important;\n    top:min(72px, calc(100vh - var(--jd-gallery-height) - 24px))!important;\n    z-index:1;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns > #item-body {\n    grid-column:2!important;\n    grid-row:1!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns > #item-body > :is(.jtea-product-header,.itemTitle,.actionbox,.showbox) {\n    float:none!important;\n    clear:none!important;\n    width:100%!important;\n    max-width:none!important;\n    min-width:0!important;\n    margin-left:0!important;\n    margin-right:0!important;\n    box-sizing:border-box!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item-body #itemAttention {\n    width:100%!important;\n    max-width:100%!important;\n    min-width:0!important;\n    margin-left:0!important;\n    margin-right:0!important;\n    box-sizing:border-box!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item-body #item_detail {\n    float:none!important;\n    clear:none!important;\n    width:100%!important;\n    min-width:0!important;\n    max-width:100%!important;\n    box-sizing:border-box!important;\n    margin:0!important;\n    padding:20px 0 0!important;\n    overflow-wrap:anywhere!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item_detail .jtea-content {\n    width:100%!important;\n    max-width:100%!important;\n    min-width:0!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item_detail :is(img,video) {\n    max-width:100%!important;\n    height:auto;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item_detail .jtea-product-jp {\n    letter-spacing:.015em!important;\n    line-height:1.85!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item_detail #jtea-volume-test .jv-grid {\n    grid-template-columns:repeat(2,minmax(0,1fr))!important;\n    gap:10px!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item_detail #jtea-volume-test .jv-item {\n    min-width:0!important;\n    gap:8px!important;\n  }\n  html.jtea-detail-refine body #item_page_wrap .firstview.jd-columns #item_detail #jtea-volume-test .jv-item > * {\n    min-width:0;\n    overflow-wrap:anywhere;\n  }\n}\n";
+  (document.head||document.documentElement).append(style);
+  const configure=()=>{
+    const area=document.querySelector('#item_page_wrap .firstview');
+    if(!area||area.classList.contains('jd-columns'))return;
+    const children=[...area.children];
+    const photos=children.find(e=>e.id==='item-photos');
+    const body=children.find(e=>e.id==='item-body');
+    // Only the verified two-child BASE product layout is altered.
+    if(!photos||!body||children.length!==2||!body.querySelector('#item_detail'))return;
+    area.classList.add('jd-columns');
+    const measure=()=>{
+      const h=Math.ceil(photos.getBoundingClientRect().height);
+      if(h>0){
+        const value=h+'px';
+        if(photos.style.getPropertyValue('--jd-gallery-height')!==value)
+          photos.style.setProperty('--jd-gallery-height',value);
+        photos.classList.add('jd-gallery-measured');
+      }
+    };
+    if(typeof ResizeObserver!=='undefined'){
+      const observer=new ResizeObserver(measure);
+      observer.observe(photos);
+      measure();
+    }
+  };
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',configure,{once:true});
+  else configure();
+})();
