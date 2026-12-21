@@ -2795,3 +2795,11 @@ html body :is(#searchform, #search2, .searchformobile, .jt-side-search) input[na
     outline-offset: 2px;
   }
 }
+
+/* スマホ版：カテゴリーのタイトル帯の上下余白を揃える */
+@media (max-width: 767px) {
+  html body #pagetopAnchor #category-header {
+    padding-block-start: clamp(22px, calc(822px - 100vw), 57px) !important;
+    padding-block-end: 14px !important;
+  }
+}
