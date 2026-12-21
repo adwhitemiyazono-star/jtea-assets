@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v6
+/* JAZZ & TEA — site-wide polish v7
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
@@ -432,10 +432,23 @@
     productCards(q('#viewhistoryBox'));
   }
 
+  // Homepage closing picture. Break the existing headline at its natural
+  // phrase boundary without changing the copy or touching either link.
+  function homeClosing() {
+    if (path !== '/') return;
+    const h = q('#homecatvisual > .hero > h2');
+    if (!canRelabel(h) || h.children.length || norm(h.textContent) !== '一杯のお茶から、広がる世界。') return;
+    h.replaceChildren(
+      span('jt-polish-home-phrase','一杯のお茶から、','ja'),
+      span('jt-polish-home-phrase','広がる世界。','ja')
+    );
+    h.dataset.jtPolish = '1';
+  }
+
   function run() {
     // Separate sections: one unexpected theme structure cannot disable the rest.
     for (const job of [
-      staticTitles, footer, bottomFooter, about, membership, product, watchTasting, () => {
+      staticTitles, footer, bottomFooter, about, membership, product, watchTasting, homeClosing, () => {
         if (path === '/search') {
           root.classList.add('jt-polish-search');
           productCards(q('#itemthumbs'));

@@ -1,6 +1,6 @@
-/* JAZZ & TEA — site-wide polish v6
+/* JAZZ & TEA — site-wide polish v7
    Load AFTER custom.css, product.css and listing.css.
-   Scoped additions; never edits BASE checkout, header, drawer or hero. */
+   Scoped additions; never edits BASE checkout, header, drawer or main slider. */
 :root {
   --jt-polish-ink: #302923;
   --jt-polish-gold: #806831;
@@ -826,4 +826,157 @@ html body .footerbar.jt-polish-bottom-footer .jt-polish-cart-ja {
   html body .footerbar.jt-polish-bottom-footer .footernav {gap:4px!important}
   html body .footerbar.jt-polish-bottom-footer .footerFunc {margin:0 auto!important}
   html body .footerbar.jt-polish-bottom-footer > address {margin-top:8px!important}
+}
+
+/* v7 — Homepage closing area. The existing View More event, official
+   website URL, photographic background and live Instagram feed stay intact. */
+html body #pagetopAnchor.mainArea > .mainArea-inner:has(> #moreItems):has(~ #homecatvisual) {
+  padding-bottom:36px!important;
+}
+html body #pagetopAnchor #moreItems {
+  padding-top:28px!important;
+  margin-bottom:0!important;
+  text-align:center!important;
+}
+/* Style the actual anchors directly; retain their existing text and behavior. */
+html body #pagetopAnchor #moreItems > a,
+html body #pagetopAnchor #homecatvisual > .hero > a {
+  display:inline-block!important;
+  box-sizing:border-box!important;
+  width:300px!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;min-height:52px!important;
+  padding:12px 14px!important;
+  border:1px solid var(--jt-polish-line)!important;border-radius:3px!important;
+  background:#141313 var(--jt-polish-texture) center/cover!important;
+  color:var(--jt-polish-gold-light)!important;
+  font:400 12px/1.3 var(--jt-polish-serif)!important;
+  letter-spacing:.13em!important;
+  box-shadow:none!important;text-shadow:none!important;
+  text-align:center!important;text-decoration:none!important;
+  vertical-align:middle!important;
+  transition:opacity .2s ease!important;
+}
+html body #pagetopAnchor #moreItems > a > span,
+html body #pagetopAnchor #homecatvisual > .hero > a > span {
+  display:block!important;
+  color:#fffaf0!important;
+  font:400 13px/1.5 var(--jt-polish-serif)!important;
+  letter-spacing:.035em!important;
+  margin:3px 0 0!important;padding:0!important;
+  text-shadow:none!important;white-space:normal!important;
+}
+html body #pagetopAnchor #moreItems > a:hover,
+html body #pagetopAnchor #homecatvisual > .hero > a:hover {opacity:.87!important}
+html body #pagetopAnchor #moreItems > a:focus-visible,
+html body #pagetopAnchor #homecatvisual > .hero > a:focus-visible {
+  outline:2px solid var(--jt-polish-gold-light)!important;outline-offset:3px!important;
+}
+/* Keep the salon image, but let content set the height instead of a rigid
+   oversized image ratio and independently positioned absolute copy. */
+html body #pagetopAnchor > #homecatvisual {
+  position:relative!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;
+  box-sizing:border-box!important;
+  height:auto!important;min-height:clamp(420px,41vw,560px)!important;max-height:none!important;
+  margin:0!important;padding:64px clamp(24px,5vw,72px)!important;
+  background-color:#141313!important;
+  background-position:center center!important;background-size:cover!important;
+  background-repeat:no-repeat!important;
+  border-top:1px solid rgba(212,191,145,.28)!important;
+  border-bottom:1px solid rgba(212,191,145,.28)!important;
+}
+html body #pagetopAnchor > #homecatvisual > .hero {
+  position:relative!important;inset:auto!important;transform:none!important;
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;max-width:780px!important;height:auto!important;
+  margin:0 auto!important;padding:0!important;
+  text-align:center!important;color:#faf8f4!important;
+}
+html body #pagetopAnchor #homecatvisual > .hero > h2 {
+  margin:0!important;padding:0!important;
+  font:400 clamp(26px,2.8vw,36px)/1.5 var(--jt-polish-serif)!important;
+  letter-spacing:.045em!important;text-align:center!important;
+  text-wrap:balance;word-break:normal!important;
+  white-space:normal!important;
+  color:#faf8f4!important;
+  text-shadow:0 1px 4px #000,0 2px 10px #000!important;
+}
+html body #pagetopAnchor #homecatvisual > .hero > h2 > .jt-polish-home-phrase {
+  display:inline-block!important;
+  white-space:nowrap!important;
+  font:inherit!important;letter-spacing:inherit!important;color:inherit!important;
+}
+/* The divider echoes the fine gold rule already used in the footer headings. */
+html body #pagetopAnchor #homecatvisual > .hero > h2::after {
+  content:""!important;display:block!important;position:static!important;
+  width:54px!important;height:1px!important;
+  margin:17px auto 0!important;
+  background:linear-gradient(90deg,transparent,#d4bf91,transparent)!important;
+}
+html body #pagetopAnchor #homecatvisual > .hero > p {
+  max-width:690px!important;margin:22px auto 0!important;padding:0!important;
+  font:400 16px/1.85 var(--jt-polish-serif)!important;letter-spacing:.025em!important;
+  color:#faf8f4!important;text-align:center!important;text-wrap:pretty;
+  white-space:normal!important;overflow-wrap:break-word!important;
+  text-shadow:0 1px 4px #000,0 2px 10px #000!important;
+}
+html body #pagetopAnchor #homecatvisual > .hero > a {margin:25px auto 0!important}
+/* Keep the existing feed and handle, but match footer social navigation. */
+html body #pagetopAnchor > #instagramfeed {
+  padding-top:24px!important;padding-bottom:0!important;
+}
+html body #pagetopAnchor #instagramfeed > .linktoinstagram {
+  padding:16px 0 0!important;margin:0!important;text-align:center!important;
+}
+html body #pagetopAnchor #instagramfeed > .linktoinstagram > a {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;max-width:100%!important;min-height:44px!important;
+  color:var(--jt-polish-muted)!important;
+  font:400 13px/1.5 var(--jt-polish-serif)!important;
+  letter-spacing:.04em!important;text-decoration:none!important;
+  overflow-wrap:anywhere;
+}
+html body #pagetopAnchor #instagramfeed > .linktoinstagram > a > img {
+  width:20px!important;height:20px!important;max-width:20px!important;
+  object-fit:contain!important;flex:0 0 20px!important;
+  margin:0!important;filter:grayscale(1)!important;opacity:.85!important;
+}
+html body #pagetopAnchor #instagramfeed > .linktoinstagram > a:hover {
+  color:var(--jt-polish-gold)!important;text-decoration:underline!important;
+  text-underline-offset:3px!important;
+}
+@media(max-width:767px) {
+  html body #pagetopAnchor.mainArea > .mainArea-inner:has(> #moreItems):has(~ #homecatvisual) {
+    padding-bottom:24px!important;
+  }
+  html body #pagetopAnchor #moreItems {padding-top:22px!important}
+  html body #pagetopAnchor #moreItems > a,
+  html body #pagetopAnchor #homecatvisual > .hero > a {
+    width:300px!important;max-width:100%!important;
+    padding:10px 8px!important;min-height:52px!important;
+  }
+  html body #pagetopAnchor > #homecatvisual {
+    min-height:clamp(355px,109vw,480px)!important;
+    padding:48px clamp(20px,7.5vw,48px)!important;
+  }
+  html body #pagetopAnchor #homecatvisual > .hero > h2 {
+    font-size:clamp(21px,6.1vw,27px)!important;line-height:1.45!important;
+    letter-spacing:.025em!important;
+  }
+  html body #pagetopAnchor #homecatvisual > .hero > h2 > .jt-polish-home-phrase {
+    display:block!important;
+  }
+  html body #pagetopAnchor #homecatvisual > .hero > h2::after {margin-top:13px!important}
+  html body #pagetopAnchor #homecatvisual > .hero > p {
+    font-size:14px!important;line-height:1.8!important;
+    margin-top:18px!important;letter-spacing:.015em!important;
+  }
+  html body #pagetopAnchor #homecatvisual > .hero > a {margin-top:22px!important}
+  html body #pagetopAnchor > #instagramfeed {padding-top:16px!important}
+  html body #pagetopAnchor #instagramfeed > .linktoinstagram {padding-top:8px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html body #pagetopAnchor #moreItems > a,
+  html body #pagetopAnchor #homecatvisual > .hero > a {transition:none!important}
 }
