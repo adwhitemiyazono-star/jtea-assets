@@ -855,15 +855,15 @@ if (document.readyState === 'loading') {
   }
   function similarProducts(query) {
     const key = normalize(query);
-    if (key.length < 3 || key.length > 48 || !/[\p{L}]/u.test(key)) return [];
+    if (key.length < 2 || key.length > 48 || !/[\p{L}]/u.test(key)) return [];
+    const tokens = query.normalize("NFKC").trim().split(/\s+/u).map(normalize).filter(Boolean);
+    const multi = tokens.length > 1 && tokens.every(token => token.length >= 2);
     const edits = key.length >= 10 ? 2 : key.length >= 4 ? 1 : 0;
     const ranked = [];
     for (const [id, name, kana] of searchProducts) {
-      let best = Infinity;
-      for (const source of [name, kana]) {
-        if (!source) continue;
-        const term = normalize(source);
-        if (!term || term.length > 60) continue;
+      const names = [name, kana].filter(Boolean).map(normalize).filter(term => term.length <= 60);
+      let best = multi && tokens.every(token => names.some(term => term.includes(token))) ? 1.2 : Infinity;
+      for (const term of names) {
         if (term === key) best = 0;
         else if (term.startsWith(key)) best = Math.min(best, 0.6 + (term.length - key.length) * 0.035);
         else if (key.length >= 5 && term.includes(key)) best = Math.min(best, 1.4 + (term.length - key.length) * 0.035);
@@ -885,14 +885,24 @@ if (document.readyState === 'loading') {
     const title = document.createElement("h3");
     title.id = "jt-search-suggestions-title";
     title.textContent = "もしかして、こちらのお茶ですか？";
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "jt-suggest-eyebrow";
+    eyebrow.lang = "en";
+    eyebrow.textContent = "SUGGESTED TEAS";
+    eyebrow.setAttribute("aria-hidden", "true");
+    title.prepend(eyebrow);
     const list = document.createElement("ul");
     for (const {id,name,kana} of results) {
       const li = document.createElement("li");
       const link = document.createElement("a");
       link.href = new URL("/items/" + id, shopOrigin).href;
-      link.textContent = name;
+      const product = document.createElement("span");
+      product.className = "jt-suggest-name";
+      product.textContent = name;
+      link.append(product);
       if (kana) {
         const reading = document.createElement("small");
+        reading.lang = "ja";
         reading.textContent = kana;
         link.append(" ", reading);
       }
@@ -901,15 +911,10 @@ if (document.readyState === 'loading') {
     section.append(title,list);
     if (before?.parentElement === noItems) noItems.insertBefore(section,before);
     else (noItems.querySelector(".noItemsMessage") || noItems.firstElementChild)?.after(section);
-
+  }
+  function styleSearchRecovery() {
     const style = document.createElement("style");
-    style.textContent = [
-      "#pagetopAnchor .jt-search-suggestions{margin:18px auto 22px;padding:14px 0;border-block:1px solid #c9b78f;text-align:left;max-width:600px}",
-      "#pagetopAnchor .jt-search-suggestions h3{margin:0 0 6px!important;font-size:15px!important;font-weight:400!important;color:#705a32!important}",
-      "#pagetopAnchor .jt-search-suggestions ul{list-style:none;margin:0;padding:0}",
-      "#pagetopAnchor .jt-search-suggestions a{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:8px 0;color:#302923;text-decoration:underline;text-underline-offset:3px}",
-      "#pagetopAnchor .jt-search-suggestions small{font-size:12px;color:#756447}"
-    ].join("\n");
+    style.textContent = "html body #pagetopAnchor .jt-search-empty .jt-search-suggestions {\n  box-sizing: border-box; width: 100%; max-width: none; margin: 18px 0 24px; padding: 0; text-align: left;\n  font-family: Vollkorn, \"Noto Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif;\n}\nhtml body #pagetopAnchor .jt-search-empty .jt-search-suggestions h3 {\n  margin: 0 0 12px !important; padding: 0 !important;\n  font: 400 16px/1.55 \"Noto Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif !important;\n  color: #493d32 !important;\n}\nhtml body #pagetopAnchor .jt-search-empty .jt-suggest-eyebrow {\n  display: block; margin-bottom: 4px; color: #826a36; font: 400 11px/1.35 Vollkorn, Georgia, serif; letter-spacing: .14em;\n}\nhtml body #pagetopAnchor .jt-search-empty .jt-search-suggestions ul { display: grid; gap: 8px; list-style: none; margin: 0 !important; padding: 0 !important; }\nhtml body #pagetopAnchor .jt-search-empty .jt-search-suggestions li { margin: 0 !important; padding: 0 !important; }\nhtml body #pagetopAnchor .jt-search-empty .jt-search-suggestions a {\n  box-sizing: border-box; position: relative; display: grid; gap: 2px; align-content: center; min-height: 52px;\n  padding: 9px 38px 9px 14px; background: #fcfbf8; border: 1px solid #bfad87; border-radius: 3px;\n  color: #302923 !important; font: 400 16px/1.35 Vollkorn, \"Noto Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif !important;\n  text-align: left; text-decoration: none !important; overflow-wrap: anywhere;\n}\nhtml body #pagetopAnchor .jt-search-empty .jt-search-suggestions a::after {\n  content: \"\"; position: absolute; right: 17px; top: 50%; width: 6px; height: 6px;\n  border-top: 1px solid #907443; border-right: 1px solid #907443; transform: translateY(-50%) rotate(45deg);\n}\nhtml body #pagetopAnchor .jt-search-empty .jt-search-suggestions a:is(:hover,:focus-visible) { border-color: #907443; background: #f7f2e9; }\nhtml body #pagetopAnchor .jt-search-empty .jt-search-suggestions small { font-size: 12px; color: #79684c; }\nhtml body #pagetopAnchor .jt-search-empty .notfound.search { padding-inline: 0 !important; }\nhtml body #pagetopAnchor .jt-search-empty #search3 { width: 100% !important; max-width: none !important; }\nhtml body #pagetopAnchor .jt-search-empty #sinput3 {\n  background: #fcfbf8 !important; border: 1px solid #bfad87 !important; border-radius: 3px !important;\n  color: #302923 !important; font: 400 16px/1.4 Vollkorn, \"Noto Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif !important;\n}\nhtml body #pagetopAnchor .jt-search-empty #sbtn3 { color: #826a36 !important; }\nhtml body #pagetopAnchor .jt-search-empty .notfound.search > h3 {\n  margin: 0 0 10px !important; font: 400 15px/1.5 \"Noto Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif !important; color: #493d32;\n}\nhtml body #pagetopAnchor .jt-search-empty .notfound.search > h3::before { display: none !important; }";
     document.head.append(style);
   }
   function isShopSearch(form) {
@@ -979,6 +984,7 @@ if (document.readyState === 'loading') {
         const categoryMap = noItems.querySelector(".categoryMap");
         if (categoryMap) categoryMap.before(retry);
       }
+      styleSearchRecovery();
       showSimilar(q,noItems,retry);
     }
     if (path === "/" && !document.querySelector(".jt-home-shop-link")) {
