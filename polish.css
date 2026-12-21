@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v11
+/* JAZZ & TEA — site-wide polish v12
    Load AFTER custom.css, product.css and listing.css.
    Scoped additions; never edits BASE checkout, header, drawer or main slider. */
 :root {
@@ -1441,24 +1441,25 @@ html.jt-polish-v8.jt-polish-v9.jt-polish-v10 body .sideArea .categoryNav.menu li
   html.jt-polish-v8.jt-polish-v9.jt-polish-v10 body .sideArea .categoryNav.menu li.category__item > a {transition:none!important}
 }
 
-/* v11 — One type system for every bilingual category label.
+/* v12 — One type system for every bilingual category label.
    The desktop parent menu's verified font stack, size and weight are the baseline.
    Existing .bi links and translated .jt-v10-nav-pair links share exact properties. */
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 {
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 {
   --jt-nav-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Hiragino Mincho Pro", HGS明朝E, メイリオ, Meiryo, serif;
   --jt-nav-en-size: 11px;
   --jt-nav-ja-size: 14px;
   --jt-nav-weight: 600;
   --jt-nav-spacing: 1px;
+  --jt-nav-lang-gap: 3px;
   --jt-nav-en-colour: #89733e;
   --jt-nav-ja-colour: #302923;
 }
 /* English: original links have a direct text node, converted links use a span.
    Both now use precisely the same font stack and weight. */
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body .sideArea .categoryNav.menu li.category__item > a.bi,
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body .sideArea .categoryNav.menu a.jt-v10-nav-pair > .jt-v10-nav-en,
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body :is(.mobileNav,.hc-offcanvas-nav) a.bi[href*="/categories/"],
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body :is(.mobileNav,.hc-offcanvas-nav) a.appsItemCategoryTag_lowerLink.jt-v10-nav-pair > .jt-v10-nav-en {
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body .sideArea .categoryNav.menu li.category__item > a.bi,
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body .sideArea .categoryNav.menu a.jt-v10-nav-pair > .jt-v10-nav-en,
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body :is(.mobileNav,.hc-offcanvas-nav) a.bi[href*="/categories/"],
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body :is(.mobileNav,.hc-offcanvas-nav) a.appsItemCategoryTag_lowerLink.jt-v10-nav-pair > .jt-v10-nav-en {
   font-family:var(--jt-nav-serif)!important;
   font-size:var(--jt-nav-en-size)!important;
   font-weight:var(--jt-nav-weight)!important;
@@ -1470,10 +1471,10 @@ html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body :is(.mobileNav,.
   text-transform:none!important;
 }
 /* Japanese: match the verified original parent menu. */
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body .sideArea .categoryNav.menu li.category__item > a.bi > span:not(.nav-next),
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body .sideArea .categoryNav.menu a.jt-v10-nav-pair > .jt-v10-nav-ja,
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body :is(.mobileNav,.hc-offcanvas-nav) a.bi[href*="/categories/"] > span:not(.nav-next),
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body :is(.mobileNav,.hc-offcanvas-nav) a.appsItemCategoryTag_lowerLink.jt-v10-nav-pair > .jt-v10-nav-ja {
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body .sideArea .categoryNav.menu li.category__item > a.bi > span:not(.nav-next),
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body .sideArea .categoryNav.menu a.jt-v10-nav-pair > .jt-v10-nav-ja,
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body :is(.mobileNav,.hc-offcanvas-nav) a.bi[href*="/categories/"] > span:not(.nav-next),
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body :is(.mobileNav,.hc-offcanvas-nav) a.appsItemCategoryTag_lowerLink.jt-v10-nav-pair > .jt-v10-nav-ja {
   display:block!important;
   font-family:var(--jt-nav-serif)!important;
   font-size:var(--jt-nav-ja-size)!important;
@@ -1484,12 +1485,12 @@ html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body :is(.mobileNav,.
   font-variant:normal!important;
   color:var(--jt-nav-ja-colour)!important;
   text-transform:none!important;
-  margin:0!important;
+  margin:var(--jt-nav-lang-gap) 0 0!important;
   padding:0!important;
   white-space:normal!important;
   overflow-wrap:break-word!important;
 }
-html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11 body :is(.sideArea .categoryNav.menu,.mobileNav,.hc-offcanvas-nav) a.jt-v10-nav-pair > .jt-v10-nav-en {
+html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body :is(.sideArea .categoryNav.menu,.mobileNav,.hc-offcanvas-nav) a.jt-v10-nav-pair > .jt-v10-nav-en {
   display:block!important;margin:0!important;padding:0!important;white-space:normal!important;
 }
 /* Keep the subtle pointer background from v10, without changing font weight. */
