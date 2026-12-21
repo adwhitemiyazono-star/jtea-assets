@@ -1,9 +1,9 @@
-/* JAZZ & TEA — site-wide polish v8
+/* JAZZ & TEA — site-wide polish v9
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
   const root = document.documentElement;
-  root.classList.add("jt-polish-v8");
+  root.classList.add("jt-polish-v8","jt-polish-v9");
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const q = (s, p = document) => p.querySelector(s);
   const all = (s, p = document) => [...p.querySelectorAll(s)];
@@ -572,6 +572,58 @@
     }
   }
 
+  // v9: a dedicated, compact fallback for BASE's no-match search page.
+  // Preserve existing links, query, native form and dynamically generated suggestions.
+  const v9Observed = new WeakSet();
+  function v9MapLabel(a) {
+    if (!a || a.dataset.jtV9Map || q('a,button,input,img,svg', a)) return;
+    const label = norm(a.textContent);
+    const direct = a.querySelector(':scope > span');
+    const directEn = norm([...a.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '));
+    let p;
+    if (direct && directEn && /[A-Za-z]/.test(directEn) && jp(direct.textContent)) {
+      p = [directEn, norm(direct.textContent)];
+    } else {
+      p = categoryTranslations[label.normalize('NFKC').replace(/\s+/g,'')];
+      if (!p) {
+        const mixed = label.match(/^([A-Za-z][A-Za-z\s&’'().,\-–]+?)\s*([\u3040-\u30ff\u3400-\u9fff].*)$/u);
+        if (mixed) p = [norm(mixed[1]), norm(mixed[2])];
+      }
+    }
+    if (!p || !p[0] || !p[1]) return;
+    a.replaceChildren(span('jt-v9-map-en',p[0],'en'),span('jt-v9-map-ja',p[1],'ja'));
+    a.dataset.jtV9Map='1';
+  }
+  function v9Title(h,en,ja,match) {
+    if(!h || h.dataset.jtV9Title || q('a,button,input,img,svg',h) || !match(norm(h.textContent))) return;
+    h.replaceChildren(span('jt-v9-heading-en',en,'en'),span('jt-v9-heading-ja',ja,'ja'));
+    h.classList.add('jt-v9-heading');
+    h.dataset.jtV9Title='1';
+  }
+  function searchEmptyDesign() {
+    if(path !== '/search') return;
+    const empty=q('section.noItems');
+    if(!empty || !q('.noItemsMessage',empty)) return;
+    empty.classList.add('jt-v9-search');
+    v9Title(q('.noItemsMessage',empty),'NO MATCHES','該当するお茶が見つかりませんでした',s=>s==='該当するお茶が見つかりませんでした');
+    v9Title(q('.jt-search-suggestions > h3',empty),'SUGGESTED TEAS','もしかして、こちらのお茶ですか？',s=>s.includes('もしかして、こちらのお茶ですか'));
+    v9Title(q('.notfound.search > h3',empty),'SEARCH AGAIN','お茶の名前や曲名で再検索',s=>s.includes('もう一度検索'));
+    v9Title(q('.notfound.categoryMap > h3',empty),'BROWSE CATEGORIES','カテゴリーから探す',s=>s.includes('カテゴリーの一覧から探す'));
+    for(const map of all('.notfound.categoryMap > ul#appsItemCategoryTag',empty)) {
+      for(const a of all('li > a[href]',map)) v9MapLabel(a);
+    }
+    // Only the fallback section is observed, never the entire page.
+    if(window.MutationObserver && !v9Observed.has(empty)) {
+      v9Observed.add(empty);
+      let queued=false;
+      new MutationObserver(()=>{
+        if(queued)return;
+        queued=true;
+        requestAnimationFrame(()=>{queued=false;searchEmptyDesign();});
+      }).observe(empty,{subtree:true,childList:true});
+    }
+  }
+
   function run() {
     // Separate sections: one unexpected theme structure cannot disable the rest.
     for (const job of [
@@ -580,7 +632,7 @@
           root.classList.add('jt-polish-search');
           productCards(q('#itemthumbs'));
         }
-      }, listFinish
+      }, listFinish, searchEmptyDesign
     ]) {
       try { job(); } catch (e) { console.warn('[JAZZ & TEA polish]', e); }
     }
@@ -590,8 +642,8 @@
   // Built-in Apps may populate review/recommendation/history areas after DOM ready.
   // A bounded retry, without a page-wide observer or overriding theme listeners.
   window.addEventListener('load', run, {once:true});
-  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish();}, 600);
-  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish();}, 1800);
+  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish(); searchEmptyDesign();}, 600);
+  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish(); searchEmptyDesign();}, 1800);
   window.addEventListener('resize',staticTitles,{passive:true});
   // If the mobile drawer is initialized on first open, reorder its original nodes then.
   document.addEventListener('click',e=>{if(e.target.closest?.('.hc-nav-trigger')){requestAnimationFrame(navigationOrder);setTimeout(navigationOrder,250);}},true);
