@@ -2730,3 +2730,10 @@ html body #pagetopAnchor .jt-page-band.jt-band-single {
   html body #pagetopAnchor .jt-page-band .jt-band-main { font-size: clamp(18px, 5vw, 24px) !important; }
   html body #pagetopAnchor .jt-page-band .jt-band-eyebrow { margin-bottom: 5px !important; }
 }
+
+/* 全ページ：パンくずリストの書体を揃える */
+html body #pagetopAnchor .breadcrumb,
+html body #pagetopAnchor .breadcrumb :is(li, a, span) {
+  font-family: "Vollkorn", "Noto Serif JP", "Hiragino Mincho ProN",
+    "Yu Mincho", Georgia, serif !important;
+}
