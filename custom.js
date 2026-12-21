@@ -766,3 +766,148 @@ if (document.readyState === 'loading') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
   else init();
 })();
+
+/* JAZZ & TEA — shop refinements: published category routes and search aliases */
+(() => {
+  "use strict";
+  const path = location.pathname.replace(/\/+$/, "") || "/";
+  const catalogue = "/categories/6778139";
+  const subscription = "/categories/6778143";
+  const label = "お茶・曲名で検索";
+  const shopOrigin = "https://www.jtea.shop";
+  // Generated from public catalogue titles. All entries preserve the canonical indexed name.
+  const aliases = {
+  "アグアヂベベール": "アグア・ヂ・ベベール",
+  "アップアバブマイヘッド": "アップ・アバブ・マイ・ヘッド",
+  "インザムード": "イン・ザ・ムード",
+  "オールドフォークス": "オールド・フォークス",
+  "クールストラッティン": "クール・ストラッティン",
+  "ザクォータ": "ザ・クォータ",
+  "ザグッドライフ": "ザ・グッドライフ",
+  "ジャイアントステップス": "ジャイアント・ステップス",
+  "ジャストスクイーズミー": "ジャスト・スクイーズ・ミー",
+  "スピークロウ": "スピーク・ロウ",
+  "スモークリングス": "スモーク・リングス",
+  "スリープレスナイト": "スリープレス・ナイト",
+  "スワンダフル": "ス・ワンダフル",
+  "セシボン": "セ・シ・ボン",
+  "ソーホワット": "ソー・ホワット",
+  "ソーロング": "ソー・ロング",
+  "チークトゥチーク": "チーク・トゥ・チーク",
+  "ティーフォートゥー": "ティー・フォー・トゥー",
+  "トゥルーブルー": "トゥルー・ブルー",
+  "ドルフィンダンス": "ドルフィン・ダンス",
+  "ドントノーホワイ": "ドント・ノー・ホワイ",
+  "ノームーンアットオール": "ノームーン・アットオール",
+  "バイマイセルフ": "バイ・マイセルフ",
+  "バードオブビューティー": "バード・オブ・ビューティー",
+  "フィーリンググッド": "フィーリング・グッド",
+  "フライミートゥザムーン": "フライ・ミー・トゥ・ザ・ムーン",
+  "ブルートレイン": "ブルー・トレイン",
+  "プアバタフライ": "プア・バタフライ",
+  "ポルカドッツアンドムーンビームス": "ポルカ・ドッツ・アンド・ムーンビームス",
+  "マイファニーバレンタイン": "マイファニー・バレンタイン",
+  "マイフェイバリットシングス": "マイ・フェイバリット・シングス",
+  "ラウンドミッドナイト": "ラウンド・ミッドナイト",
+  "ラヴァーズコンチェルト": "ラヴァーズ・コンチェルト",
+  "ルッキングアップ": "ルッキング・アップ",
+  "レッツフォールインラブ": "レッツ・フォール・イン・ラブ",
+  "ロータスブロッサム": "ロータス・ブロッサム",
+  "ワルツフォーデビー": "ワルツ・フォー・デビー",
+  "ヴァルスホット": "ヴァルス・ホット"
+};
+  const normalize = value => value.normalize("NFKC").replace(/[\s・･·]/gu, "");
+  function corrected(value) {
+    const raw = value.trim();
+    const key = normalize(raw);
+    return Object.prototype.hasOwnProperty.call(aliases, key) && aliases[key] !== raw
+      ? aliases[key] : "";
+  }
+  function isShopSearch(form) {
+    if (!(form instanceof HTMLFormElement) || form.method.toLowerCase() !== "get") return false;
+    const target = new URL(form.action, location.href);
+    return (target.origin === shopOrigin || target.origin === location.origin) && target.pathname.replace(/\/+$/, "") === "/search";
+  }
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (!isShopSearch(form)) return;
+    const input = form.querySelector('input[name="q"]:not([disabled])');
+    if (!input) return;
+    const match = corrected(input.value);
+    if (match) input.value = match; // native GET still owns results, stock and price
+  }, true);
+
+  function navigation(root) {
+    function fix(a) {
+      const url = new URL(a.href, location.href);
+      if (url.origin !== shopOrigin && url.origin !== location.origin) return;
+      const link = url.pathname.replace(/\/+$/, "");
+      if (link === "/categories/7930113") {
+        url.pathname = subscription;
+        a.href = url.href;
+      }
+      if (link === "/categories/7930118" || link === "/categories/6829207") {
+        const li = a.closest("li");
+        if (li && !li.querySelector("ul li")) li.classList.add("jt-nav-unlisted");
+      }
+    }
+    const selector = 'a[href*="/categories/7930113"], a[href*="/categories/7930118"], a[href*="/categories/6829207"]';
+    if (root.matches?.(selector)) fix(root);
+    root.querySelectorAll?.(selector).forEach(fix);
+  }
+  function init() {
+    const noItems = document.querySelector(".mainArea-inner .noItems");
+    if (path === "/categories/7930113" && noItems) {
+      const url = new URL(location.href);
+      url.pathname = subscription;
+      location.replace(url.href);
+      return;
+    }
+    if (path === "/search" && noItems) {
+      const url = new URL(location.href);
+      const q = url.searchParams.get("q") || "";
+      const match = corrected(q);
+      if (match && Number(url.searchParams.get("page") || 1) <= 1) {
+        url.searchParams.set("q", match);
+        url.searchParams.delete("page");
+        location.replace(url.href);
+        return;
+      }
+      noItems.classList.add("jt-search-empty");
+      const h = noItems.querySelector(".noItemsMessage");
+      if (h) h.textContent = "該当するお茶が見つかりませんでした";
+      const retry = noItems.querySelector(".notfound.search");
+      if (retry) {
+        const title = retry.querySelector("h3");
+        if (title) title.textContent = "お茶の名前や曲名を変えて、もう一度検索";
+        const input = retry.querySelector('input[name="q"]');
+        if (input) {
+          input.placeholder = label;
+          input.setAttribute("aria-label", label);
+        }
+        const button = retry.querySelector('button[type="submit"]');
+        if (button) button.setAttribute("aria-label", "検索");
+        const categoryMap = noItems.querySelector(".categoryMap");
+        if (categoryMap) categoryMap.before(retry);
+      }
+    }
+    if (path === "/" && !document.querySelector(".jt-home-shop-link")) {
+      const slider = document.querySelector("#pagetopAnchor .flexslider");
+      if (slider) {
+        const link = document.createElement("a");
+        link.className = "jt-home-shop-link";
+        link.href = catalogue;
+        link.textContent = "お茶を選ぶ";
+        slider.after(link);
+      }
+    }
+    navigation(document);
+    // BASE can clone the menu after loading; update only the nodes it adds.
+    new MutationObserver(records => {
+      for (const record of records) record.addedNodes.forEach(navigation);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
+})();
+

@@ -2110,7 +2110,7 @@ html body #category-header {
   background-color: #191715 !important;
 
   background-image:
-    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg?v=2")
     !important;
 
   background-size: cover !important;
@@ -2142,7 +2142,7 @@ html body .nav-content li.membership {
   background-color: #191715 !important;
 
   background-image:
-    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg?v=2")
     !important;
 
   background-size: cover !important;
@@ -2446,7 +2446,7 @@ html body #contact .inquirySection > h1 {
     padding: 42px 60px !important;
 
     background: #191715
-        url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+        url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg?v=2")
         center 45% / cover no-repeat !important;
 
     border-bottom: 1px solid #b8a475 !important;
@@ -2539,7 +2539,7 @@ html body #ShopInquiryInquiryForm #buttonLeave {
     padding: 17px 20px !important;
 
     background: #191715
-        url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg")
+        url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg?v=2")
         center / cover no-repeat !important;
 
     border: 1px solid #c7b482 !important;
@@ -2691,7 +2691,7 @@ html body #pagetopAnchor .jt-page-band {
   --jt-band-ivory: #f5efe4;
   background-color: #171615 !important;
   background-image: linear-gradient(rgba(12, 10, 9, .25), rgba(12, 10, 9, .38)),
-    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg") !important;
+    url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg?v=2") !important;
   background-size: cover !important;
   background-position: center !important;
   box-shadow: inset 0 -1px rgba(212, 191, 145, .35) !important;
@@ -2815,3 +2815,159 @@ html body :is(#searchform, #search2, .searchformobile, .jt-side-search) input[na
     padding-block-end: 0 !important;
   }
 }
+
+/* === JAZZ & TEA polish v98 === */
+/* JAZZ & TEA — search recovery and mobile discovery */
+html body .jt-nav-unlisted { display: none !important; }
+html body #pagetopAnchor .jt-search-empty {
+  max-width: 780px;
+  margin: 0 auto !important;
+  padding-block: clamp(16px, 3vw, 30px) !important;
+}
+html body #pagetopAnchor .jt-search-empty .noItemsMessage {
+  margin: 0 0 12px !important;
+  font: 400 clamp(16px, 2.1vw, 21px)/1.5 "Noto Serif JP", "Hiragino Mincho ProN", serif !important;
+  color: #302923;
+}
+html body #pagetopAnchor .jt-search-empty .notfound.search,
+html body #pagetopAnchor .jt-search-empty .notfound.categoryMap { margin-block: 16px !important; }
+html body #pagetopAnchor .jt-search-empty #sinput3::placeholder { color: #78694f; opacity: 1; }
+html body #pagetopAnchor .jt-search-empty #sinput3 { font-size: 16px !important; }
+html body #pagetopAnchor .jt-home-shop-link { display: none !important; }
+html body #itemthumbs .item-box .jtea-catalogue-title .jtea-catalogue-kana { font-size: 12px !important; }
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jt-home-shop-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: min(260px, calc(100% - 48px));
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 16px auto 0 !important;
+    background: #fcfbf8;
+    color: #594727;
+    border: 1px solid #bba77c;
+    border-radius: 3px;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  html body #pagetopAnchor .jtea-intro .jtea-intro-body-en {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+}
+/* Use the optimized texture immediately rather than a cached original. */
+:root { --jt-polish-texture: url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg?v=2") !important; }
+
+/* Desktop: shared title-band width and spacing */
+@media (min-width: 1001px) {
+  html body #pagetopAnchor .mainArea-inner > .pagetitle.jt-page-band,
+  html body #pagetopAnchor .mainArea-inner > .static_wrap:is(#law,#privacy) > div > h2.jt-page-band {
+    box-sizing: border-box !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: calc(-1 * var(--vertical-padding, 60px)) calc(-1 * var(--horizontal-padding, 60px)) 30px !important;
+    padding: 28px var(--horizontal-padding, 60px) !important;
+  }
+  html.jt-polish-contact body #pagetopAnchor .mainArea-inner #contact .inquirySection > h1.jt-page-band {
+    padding: 28px var(--horizontal-padding, 60px) !important;
+    margin-bottom: 30px !important;
+  }
+  html body #pagetopAnchor .mainArea-inner > .pagetitle.jt-page-band > .jt-band-heading {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.jt-polish-about body #pagetopAnchor .static_wrap #AboutHeaderImg {
+    max-width: 780px !important;
+    margin: 0 auto 22px !important;
+  }
+}
+/* About: an uncropped photo and a readable text measure */
+html.jt-polish-about body #pagetopAnchor .static_wrap #about .shopbio { max-width: 41em !important; }
+html.jt-polish-about body #pagetopAnchor #shipping .jt-polish-shipping-part {
+  max-width: 68ch !important;
+  margin-inline: auto !important;
+  text-align: left !important;
+}
+html.jt-polish-about body #pagetopAnchor #shipping .jt-polish-shipping-part p {
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  text-align: left !important;
+}
+/* News listing: compact headings and common image proportions */
+html body #pagetopAnchor #blog .blogListMain > .blog_inner > .blog_title {
+  margin: 0 0 12px !important;
+  text-align: left !important;
+}
+html body #pagetopAnchor #blog .blogListMain > .blog_inner > .blog_title h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  font-size: clamp(18px, 1.7vw, 23px) !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+html body #pagetopAnchor #blog .blogListMain > .blog_inner > .blog_head_image img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  @supports (grid-template-rows: subgrid) {
+    html body.BlogAsPage #pagetopAnchor #blog .blogListMain { row-gap: 0 !important; }
+    html body.BlogAsPage #pagetopAnchor #blog .blogListMain > .blog_inner {
+      display: grid !important;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      min-width: 0;
+      margin-bottom: 0 !important;
+    }
+    html body.BlogAsPage #pagetopAnchor #blog .blog_inner > .blog_title { grid-row: 1; }
+    html body.BlogAsPage #pagetopAnchor #blog .blog_inner > .blog_head_image { grid-row: 2; }
+    html body.BlogAsPage #pagetopAnchor #blog .blog_inner > .blog_contents {
+      grid-row: 3;
+      margin-bottom: 36px !important;
+    }
+  }
+}
+
+/* Product detail: improve readability near the purchase button */
+html.jtea-product-v1 body #item_page_wrap .firstview #itemAttention.jtea-purchase-info {
+  font-size: 13px !important; line-height: 1.55 !important; color: #493f36 !important;
+}
+html.jtea-product-v1 body #item_page_wrap .firstview #itemAttention.jtea-purchase-info :is(p,.attention,.membershipPoint__attentionWrapper) {
+  font-size: 12px !important; line-height: 1.55 !important; color: #493f36 !important;
+}
+html.jtea-product-v1 body #item_page_wrap .firstview #itemAttention.jtea-purchase-info a {
+  text-decoration: underline !important; text-underline-offset: 2px;
+}
+@media (min-width: 1001px) {
+  /* Category landing with subcategories: reduce empty space before the items. */
+  html body #pagetopAnchor .categoryHeaderOn:has(> .ChildCategories.upper) > #category-header { margin-bottom: 24px !important; }
+  html body #pagetopAnchor .categoryHeaderOn > ul.ChildCategories.upper { margin-bottom: 10px !important; }
+
+  /* The description starts below both columns without moving BASE's controls. */
+  html.jtea-product-v1 body #item_page_wrap .firstview { display: flow-root !important; }
+  html.jtea-product-v1 body #item_page_wrap .firstview > #item-photos { float: left !important; width: 50% !important; max-width: 50% !important; }
+  html.jtea-product-v1 body #item_page_wrap .firstview > #item-body,
+  html.jtea-product-v1 body #item_page_wrap .firstview > #item-body > .showbox {
+    display: block !important; float: none !important; width: auto !important; max-width: none !important; overflow: visible !important;
+  }
+  html.jtea-product-v1 body #item_page_wrap .firstview > #item-body > :is(.jtea-product-header,h1.itemTitle,.actionbox),
+  html.jtea-product-v1 body #item_page_wrap .firstview > #item-body #itemAttention.jtea-purchase-info {
+    box-sizing: border-box !important; width: 44% !important; margin-inline-start: auto !important; margin-inline-end: 0 !important;
+  }
+  html.jtea-product-v1 body #item_page_wrap .firstview #item_detail {
+    clear: both !important; box-sizing: border-box !important; width: 100% !important;
+    max-width: 740px !important; margin: 0 auto !important; padding-top: 32px !important;
+  }
+  html.jtea-product-v1 body #item_page_wrap .firstview #purchase_form #itemSelect { margin-block: 14px 20px !important; }
+  html.jtea-product-v1 body #item_page_wrap .firstview #purchase_form #amountSelectWrap { margin-block: 12px 8px !important; }
+  html.jtea-product-v1 body #item_page_wrap .firstview #purchase_form label.itemOption__name { margin-block: 9px 4px !important; }
+  html.jtea-product-v1 body #item_page_wrap .firstview #purchase_form .itemOption__input { margin-block: 5px !important; }
+}
+
