@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v5
+/* JAZZ & TEA — site-wide polish v6
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';

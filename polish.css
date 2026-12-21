@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v5
+/* JAZZ & TEA — site-wide polish v6
    Load AFTER custom.css, product.css and listing.css.
    Scoped additions; never edits BASE checkout, header, drawer or hero. */
 :root {
@@ -771,4 +771,59 @@ html body .item-title.jtea-catalogue-title .jt-polish-tasting-unit {
     margin-top:12px!important;padding-top:12px!important;
     font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere!important;
   }
+}
+
+/* v6 — one consistent page-end rhythm across storefront templates.
+   Only reduce the bottom padding when the main content leads to the footer.
+   On the home page preserve the independent category / Instagram sections. */
+html body #pagetopAnchor.mainArea:has(> #mainFooter) > .mainArea-inner:not(:has(~ #homecatvisual, ~ #instagramfeed)) {
+  padding-bottom:22px!important;
+}
+html body #pagetopAnchor.mainArea > #mainFooter.nav-footer > #utilities {
+  padding-top:24px!important;
+}
+html body #pagetopAnchor.mainArea > .mainArea-inner > ul.ChildCategories.bottom {
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+}
+html.jt-polish-about body #pagetopAnchor #about.static_wrap > #about > :is(#shopinfo,#access,#payment,#shipping):last-child {
+  margin-bottom:0!important;
+}
+/* Footer cart: tertiary navigation, not a call-to-action.
+   Retain the original cart URL, quantity badge, focus ring and touch target. */
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a.jt-polish-cart-link {
+  gap:6px!important;
+  min-width:44px!important;min-height:44px!important;
+  padding:4px 8px!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#d4bf91!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a.jt-polish-cart-link:hover {
+  background:transparent!important;text-decoration:underline!important;text-underline-offset:3px!important;
+}
+html body .footerbar.jt-polish-bottom-footer .footerFunc #baseMenu li.cart > a.jt-polish-cart-link > img {
+  width:13px!important;max-height:14px!important;height:auto!important;opacity:.76!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-cart-en {
+  color:#d4bf91!important;font-size:11px!important;letter-spacing:.055em!important;
+}
+html body .footerbar.jt-polish-bottom-footer .jt-polish-cart-ja {
+  color:#f1e9da!important;font-size:12px!important;letter-spacing:.025em!important;
+}
+@media(max-width:767px) {
+  html body #pagetopAnchor.mainArea:has(> #mainFooter) > .mainArea-inner:not(:has(~ #homecatvisual, ~ #instagramfeed)) {
+    padding-bottom:14px!important;
+  }
+  html body #pagetopAnchor.mainArea > #mainFooter.nav-footer > #utilities {
+    padding-top:18px!important;
+  }
+  html body #pagetopAnchor.mainArea > .mainArea-inner > ul.ChildCategories.bottom {
+    margin-top:20px!important;margin-bottom:0!important;padding-bottom:0!important;
+  }
+  html body #mainFooter #utilities .utility.realstore {margin-bottom:22px!important}
+  html body #mainFooter #utilities .utility.sociallinks {margin-bottom:16px!important}
+  html body .footerbar.jt-polish-bottom-footer .footernav {gap:4px!important}
+  html body .footerbar.jt-polish-bottom-footer .footerFunc {margin:0 auto!important}
+  html body .footerbar.jt-polish-bottom-footer > address {margin-top:8px!important}
 }
