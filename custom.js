@@ -816,12 +816,101 @@ if (document.readyState === 'loading') {
   "ワルツフォーデビー": "ワルツ・フォー・デビー",
   "ヴァルスホット": "ヴァルス・ホット"
 };
-  const normalize = value => value.normalize("NFKC").replace(/[\s・･·]/gu, "");
+  const normalize = value => value.normalize("NFKC").replace(/[ぁ-ゖ]/gu,
+    c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[\s・･·'’‘\u002d\u2010-\u2014]/gu, "").toLowerCase();
+  const searchProducts = [["127152550","C’est si Bon","セ・シ・ボン"],["96282195","Joy To The World","ジョイトゥザワールド"],["59617004","Someday My Prince Will Come","いつか王子様が"],["89485056","Velvet Moon","ベルベットムーン"],["74856155","La Vie en Rose","ラヴィアンローズ"],["74877726","The Good Life","ザ・グッドライフ"],["82766124","Pretend","プリテンド"],["40323525","A Lover’s Concerto","ラヴァーズ・コンチェルト"],["21932874","’S Wonderful","ス・ワンダフル"],["23677313","Misty","ミスティ"],["52982172","Satin Doll","サテンドール"],["52979634","My Favorite Things","マイ・フェイバリット・シングス"],["52982366","No Moon at All","ノームーン・アットオール"],["44788230","So What","ソー・ホワット"],["52979509","Autumn Leaves","枯葉"],["82692342","Nica’s Dream","ニカの夢"],["44788494","By Myself","バイ・マイセルフ"],["44794786","Nebulosa","ネブロサ"],["75521798","Impressions","インプレッションズ"],["82692287","Black Orpheus","黒いオルフェ"],["52982182","Stella by Starlight","星影のステラ"],["40324011","My Funny Valentine","マイファニー・バレンタイン"],["24173007","Over the Rainbow","オーバーザレインボー"],["75521748","Blue Giant","ブルージャイアント"],["52979590","Sunrise","サンライズ"],["74878130","Old Folks","オールド・フォークス"],["24172856","Fly Me to the Moon","フライ・ミー・トゥ・ザ・ムーン"],["74876705","Blue Moon","ブルームーン"],["40274439","Take Five","テイクファイブ"],["59618996","Mona Lisa","モナリザ"],["82692283","Cool Struttin’","クール・ストラッティン"],["59618071","Tennessee Waltz","テネシーワルツ"],["52979260","Feeling Good","フィーリング・グッド"],["44794077","Night and Day","ナイトアンドデイ"],["115593287","Golden Era","ゴールデンエラ"],["115593148","Night Out","ナイトアウト"],["115592962","Soft Mood","ソフトムード"],["72317568","お茶の定期便",""],["72317795","お茶の定期便",""],["71014626","Tea Tasting",""],["106199738","Tea Tasting",""],["106200913","Tea Tasting",""],["127506287","Tea Tasting",""],["169911807","Tea Tasting",""],["169911853","Tea Tasting",""],["42211724","ティーバッグ5種類",""],["33053512","ティーバッグ10種類",""],["33053369","ティーバッグ2種類",""],["164034019","20種類のティーコレクション",""],["84806708","ブック型ギフトボックス",""],["84719997","ブック型ギフトボックス",""],["89473791","100種類のブレンドティー飲み比べ",""],["79776077","Namaskaram","ナマスカラム"],["114262076","Breezin’","ブリージン"],["74877433","Stardust","スターダスト"],["74855104","Lotus Blossom","ロータス・ブロッサム"],["59618953","What A Wonderful World","この素晴らしき世界"],["82692352","Caravan","キャラバン"],["52982196","Dolphin Dance","ドルフィン・ダンス"],["40323964","Blue Train","ブルー・トレイン"],["59617030","Moonlight Serenade","ムーンライトセレナーデ"],["59619007","Lady Bird","レディバード"],["59619044","Waltz for Debby","ワルツ・フォー・デビー"],["59618968","As Time Goes By","時のたつまま"],["59618983","Que Sera, Sera","ケセラセラ"],["44795718","If I’m Lucky","イフアイムラッキー"],["24172715","Smile","スマイル"],["24172792","Good Morning","グッドモーニング"],["82692388","True Blue","トゥルー・ブルー"],["59618976","Yesterdays","イエスタデイズ"],["44788992","Triste","トリスチ"],["44457426","Vishnja","ヴィシュニャ"],["59616980","Giant Steps","ジャイアント・ステップス"],["52979530","Green Heart","グリーンハート"],["44457202","Peace","ピース"],["52979642","Cleopatra’s Dream","クレオパトラの夢"],["52982159","Tenderly","テンダリー"],["110183372","Smoke Rings","スモーク・リングス"],["82692347","Night in Tunisia","チュニジアの夜"],["44793002","Tea for Two","ティー・フォー・トゥー"],["82692368","Take Off","テイクオフ"],["40323593","In The Mood","イン・ザ・ムード"],["52979468","The Shadow of Your Smile","イソシギ"],["52979541","Skylark","スカイラーク"],["44789442","Cloudy Morning","クラウディモーニング"],["44794217","Desperado","デスペラード"],["23677307","Garota de Ipanema","イパネマの娘"],["52982144","Confirmation","コンファメーション"],["52979521","Day By Day","デイバイデイ"],["79775304","Up Above My Head","アップ・アバブ・マイ・ヘッド"],["52982134","The Quota","ザ・クォータ"],["82692385","Fuego","フュエゴ"],["79928745","Cherokee","チェロキー"],["40323927","Moon River","ムーンリバー"],["52982107","So Long","ソー・ロング"],["40323724","Cheek to Cheek","チーク・トゥ・チーク"],["74851140","Polka Dots and Moonbeams","ポルカ・ドッツ・アンド・ムーンビームス"],["74877111","All of Me","オールオブミー"],["79776926","Speak Low","スピーク・ロウ"],["79776354","Bird Of Beauty","バード・オブ・ビューティー"],["79776769","Unforgettable","アンフォゲッタブル"],["24173054","Greensleeves","グリーンスリーブス"],["59616950","Lullaby Of Birdland","バードランドの子守唄"],["44787818","Agua de Beber","アグア・ヂ・ベベール"],["74857203","Don’t Know Why","ドント・ノー・ホワイ"],["163140757","Nature Boy","ネイチャーボーイ"],["82022835","Moanin’","モーニン"],["82692373","Mosaic","モザイク"],["82692335","Valse Hot","ヴァルス・ホット"],["82692337","Let’s Fall in Love","レッツ・フォール・イン・ラブ"],["82692426","Just Squeeze Me","ジャスト・スクイーズ・ミー"],["82692360","Sleepless Night","スリープレス・ナイト"],["82766147","Round Midnight","ラウンド・ミッドナイト"],["82024035","Lush Life","ラッシュライフ"],["79775619","Cyberspace Love","サイバースペースラブ"],["82692417","Charade","シャレード"],["82692401","Honeysuckle Rose","ハニーサックルローズ"],["82692381","Morning Star","モーニングスター"],["82692438","Sway","スウェイ"],["125165637","Time After Time","タイムアフタータイム"],["82085631","Poor Butterfly","プア・バタフライ"],["82692408","Looking Up","ルッキング・アップ"],["82692412","My Way","マイウェイ"],["80836909","Alfie","アルフィー"],["96526725","紅茶クッキーとブレンドティー10杯分のセット【秋冬限定】",""],["92483405","TEA Cookie","ティークッキー"],["63521842","JAZZ&TEA専用缶",""],["23355542","アテネゴールド",""],["84719961","JAZZ&TEAショッパー",""],["85044403","ラッピングリボン",""],["131499491","JAZZ&TEA定期便",""],["148713291","贈り物をお探しのお客様へ",""]];
+  const readings = new Map();
+  for (const [, name, kana] of searchProducts) {
+    const reading = kana || name;
+    if (!/^[ァ-ヿー\s]+$/u.test(reading.normalize("NFKC"))) continue;
+    const key = normalize(reading);
+    if (!key) continue;
+    if (!readings.has(key)) readings.set(key, new Set());
+    readings.get(key).add(reading);
+  }
   function corrected(value) {
     const raw = value.trim();
+    if (raw.length > 100) return "";
     const key = normalize(raw);
-    return Object.prototype.hasOwnProperty.call(aliases, key) && aliases[key] !== raw
-      ? aliases[key] : "";
+    const options = readings.get(key);
+    // Never pick one of multiple official readings without asking.
+    const match = options?.size === 1 ? options.values().next().value
+      : !options && Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : "";
+    return match && match !== raw ? match : "";
+  }
+  function wordsApart(a, b) {
+    // Insertion, deletion, replacement and one adjacent letter swap.
+    const rows = Array.from({length:a.length + 1}, (_,i) => [i]);
+    for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        rows[i][j] = Math.min(rows[i-1][j] + 1, rows[i][j-1] + 1,
+          rows[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) {
+          rows[i][j] = Math.min(rows[i][j], rows[i-2][j-2] + 1);
+        }
+      }
+    }
+    return rows[a.length][b.length];
+  }
+  function similarProducts(query) {
+    const key = normalize(query);
+    if (key.length < 3 || key.length > 48 || !/[\p{L}]/u.test(key)) return [];
+    const edits = key.length >= 10 ? 2 : key.length >= 4 ? 1 : 0;
+    const ranked = [];
+    for (const [id, name, kana] of searchProducts) {
+      let best = Infinity;
+      for (const source of [name, kana]) {
+        if (!source) continue;
+        const term = normalize(source);
+        if (!term || term.length > 60) continue;
+        if (term === key) best = 0;
+        else if (term.startsWith(key)) best = Math.min(best, 0.6 + (term.length - key.length) * 0.035);
+        else if (key.length >= 5 && term.includes(key)) best = Math.min(best, 1.4 + (term.length - key.length) * 0.035);
+        else if (edits > 0 && Math.abs(term.length - key.length) <= edits) {
+          const distance = wordsApart(key, term);
+          if (distance <= edits) best = Math.min(best, 2 + distance + Math.abs(term.length - key.length) * 0.12);
+        }
+      }
+      if (Number.isFinite(best)) ranked.push({id,name,kana,score:best});
+    }
+    return ranked.sort((a,b) => a.score - b.score || a.name.localeCompare(b.name,"ja")).slice(0,3);
+  }
+  function showSimilar(query, noItems, before) {
+    const results = similarProducts(query);
+    if (!results.length || noItems.querySelector(".jt-search-suggestions")) return;
+    const section = document.createElement("section");
+    section.className = "jt-search-suggestions";
+    section.setAttribute("aria-labelledby","jt-search-suggestions-title");
+    const title = document.createElement("h3");
+    title.id = "jt-search-suggestions-title";
+    title.textContent = "もしかして、こちらのお茶ですか？";
+    const list = document.createElement("ul");
+    for (const {id,name,kana} of results) {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = new URL("/items/" + id, shopOrigin).href;
+      link.textContent = name;
+      if (kana) {
+        const reading = document.createElement("small");
+        reading.textContent = kana;
+        link.append(" ", reading);
+      }
+      li.append(link); list.append(li);
+    }
+    section.append(title,list);
+    if (before?.parentElement === noItems) noItems.insertBefore(section,before);
+    else (noItems.querySelector(".noItemsMessage") || noItems.firstElementChild)?.after(section);
+
+    const style = document.createElement("style");
+    style.textContent = [
+      "#pagetopAnchor .jt-search-suggestions{margin:18px auto 22px;padding:14px 0;border-block:1px solid #c9b78f;text-align:left;max-width:600px}",
+      "#pagetopAnchor .jt-search-suggestions h3{margin:0 0 6px!important;font-size:15px!important;font-weight:400!important;color:#705a32!important}",
+      "#pagetopAnchor .jt-search-suggestions ul{list-style:none;margin:0;padding:0}",
+      "#pagetopAnchor .jt-search-suggestions a{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:8px 0;color:#302923;text-decoration:underline;text-underline-offset:3px}",
+      "#pagetopAnchor .jt-search-suggestions small{font-size:12px;color:#756447}"
+    ].join("\n");
+    document.head.append(style);
   }
   function isShopSearch(form) {
     if (!(form instanceof HTMLFormElement) || form.method.toLowerCase() !== "get") return false;
@@ -890,6 +979,7 @@ if (document.readyState === 'loading') {
         const categoryMap = noItems.querySelector(".categoryMap");
         if (categoryMap) categoryMap.before(retry);
       }
+      showSimilar(q,noItems,retry);
     }
     if (path === "/" && !document.querySelector(".jt-home-shop-link")) {
       const slider = document.querySelector("#pagetopAnchor .flexslider");
