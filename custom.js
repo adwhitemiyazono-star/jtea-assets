@@ -715,3 +715,54 @@ if (document.readyState === 'loading') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, {once: true});
   else apply();
 })();
+
+/* ショップ内検索：見出し下のPC検索欄＋案内文の統一 */
+(() => {
+  const text = 'お茶・曲名で検索';
+  const selector = ':is(#searchform, #search2, .searchformobile, .jt-side-search) input[name="q"]';
+  function label(input) {
+    if (input.placeholder !== text) input.placeholder = text;
+    if (!input.hasAttribute('aria-label')) input.setAttribute('aria-label', text);
+  }
+  function scan(node) {
+    if (node.matches?.(selector)) label(node);
+    node.querySelectorAll?.(selector).forEach(label);
+  }
+  function init() {
+    const logo = document.querySelector('.sideArea .sideArea-inner > #shoplogo');
+    const native = document.querySelector('#searchform, #search2');
+    if (logo && native && !document.querySelector('.jt-side-search')) {
+      const form = document.createElement('form');
+      form.className = 'jt-side-search';
+      form.action = native.action;
+      form.method = 'get';
+      form.setAttribute('role', 'search');
+      form.setAttribute('aria-label', '商品検索');
+      const input = document.createElement('input');
+      input.type = 'search';
+      input.name = 'q';
+      input.required = true;
+      label(input);
+      const button = document.createElement('button');
+      button.type = 'submit';
+      button.setAttribute('aria-label', '検索');
+      button.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5" stroke-linecap="round"/></svg>';
+      form.append(input, button);
+      logo.after(form);
+    }
+    scan(document);
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'attributes') {
+          if (record.target.matches(selector)) label(record.target);
+        } else {
+          record.addedNodes.forEach(scan);
+        }
+      }
+    }).observe(document.body, {
+      subtree: true, childList: true, attributes: true, attributeFilter: ['placeholder']
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
+  else init();
+})();
