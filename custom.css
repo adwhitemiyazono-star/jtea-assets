@@ -2659,3 +2659,22 @@ html body #ShopInquiryInquiryForm #buttonLeave {
   }
 
 }
+
+/* 商品一覧：日本語の商品名だけ少し太く */
+html body #itemthumbs .jtea-catalogue-title .jtea-catalogue-name[lang="ja"] {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  font-weight: 600 !important;
+}
+
+/* PC版：店舗情報のラベルと内容を近づける */
+@media (min-width: 1001px) {
+  html body #mainFooter #utilities .utility.realstore dl.jt-polish-details,
+  html.jt-polish-about body #shopinfo dl.jt-polish-details {
+    grid-template-columns: clamp(104px, 14%, 132px) minmax(0, 1fr) !important;
+  }
+
+  html body #mainFooter #utilities .utility.realstore dl.jt-polish-details > :is(dt, dd),
+  html.jt-polish-about body #shopinfo dl.jt-polish-details > :is(dt, dd) {
+    padding-block: 9px !important;
+  }
+}
