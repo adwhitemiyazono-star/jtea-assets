@@ -668,3 +668,50 @@ if (document.readyState === 'loading') {
     }
 
 })();
+
+/* 下層ページ：既存のタイトル帯だけを日英2段に */
+(() => {
+  function apply() {
+    const selectors = [
+      '#category-header > .category-title',
+      '.mainArea-inner > .pagetitle > h2',
+      '#contact .inquirySection > h1',
+      '.static_wrap:is(#law, #privacy) > div > h2'
+    ].join(', ');
+    for (const heading of document.querySelectorAll(selectors)) {
+      if (heading.classList.contains('jt-band-heading') || heading.children.length) continue;
+      const original = heading.textContent.replace(/\s+/g, ' ').trim();
+      if (!original) continue;
+      const mixed = original.match(/^([A-Za-z][^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]*?)\s+(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])(.+)$/u);
+      let [en, title] = mixed ? [mixed[1], mixed[2]] : ['', original];
+      if (heading.matches('#contact .inquirySection > h1') && /^contact(?: us)?$/i.test(original)) {
+        [en, title] = ['CONTACT', 'お問い合わせ'];
+      } else if (heading.matches('.seatchresult-title')) {
+        [en, title] = ['SEARCH RESULTS', original];
+      } else if (/^プライバシーポリシー$/.test(original)) {
+        en = 'PRIVACY POLICY';
+      } else if (/^特定商取引法に基づく表記$/.test(original)) {
+        en = 'LEGAL NOTICE';
+      } else if (heading.matches('.category-title') && !en && !/^[A-Z]/i.test(original)) {
+        en = 'COLLECTION';
+      }
+
+      const span = (className, value, lang) => {
+        const node = document.createElement('span');
+        node.className = className;
+        node.textContent = value;
+        node.lang = lang;
+        return node;
+      };
+      const band = heading.closest('#category-header, .pagetitle') || heading;
+      band.classList.add('jt-page-band');
+      if (band === heading && !heading.closest('#contact')) band.classList.add('jt-band-single');
+      heading.classList.add('jt-band-heading');
+      const main = span('jt-band-main', title, /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(title) ? 'ja' : 'en');
+      if (en) heading.replaceChildren(span('jt-band-eyebrow', en, 'en'), ' ', main);
+      else heading.replaceChildren(main);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, {once: true});
+  else apply();
+})();
