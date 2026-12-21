@@ -2996,3 +2996,30 @@ html.jtea-product-v1 body #item_page_wrap .firstview #itemAttention.jtea-purchas
 html body #pagetopAnchor .jt-home-shop-link {
   display: none !important;
 }
+
+/* スマホの商品詳細：価格から購入ボタンまでの余白を整理 */
+@media (max-width: 767px) {
+  html.jtea-product-v1 body #item_page_wrap #price {
+    margin-block: 12px 16px !important;
+  }
+
+  html.jtea-product-v1 body #item_page_wrap #purchase_form #itemSelect {
+    margin-block: 10px 14px !important;
+  }
+
+  html.jtea-product-v1 body #item_page_wrap #purchase_form label.itemOption__name {
+    margin-block: 8px 4px !important;
+  }
+
+  html.jtea-product-v1 body #item_page_wrap #purchase_form .itemOption__input {
+    margin-block: 4px !important;
+  }
+
+  html.jtea-product-v1 body #item_page_wrap #purchase_form #amountSelectWrap {
+    margin-block: 10px 8px !important;
+  }
+
+  html.jtea-product-v1 body #item_page_wrap #purchase_form select {
+    min-height: 44px !important;
+  }
+}
