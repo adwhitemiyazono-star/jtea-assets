@@ -1,9 +1,9 @@
-/* JAZZ & TEA — site-wide polish v9
+/* JAZZ & TEA — site-wide polish v10
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
   const root = document.documentElement;
-  root.classList.add("jt-polish-v8","jt-polish-v9");
+  root.classList.add("jt-polish-v8","jt-polish-v9","jt-polish-v10");
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const q = (s, p = document) => p.querySelector(s);
   const all = (s, p = document) => [...p.querySelectorAll(s)];
@@ -504,6 +504,35 @@
     }
   }
 
+  // v10: match the verified desktop flyout and both mobile menu copies.
+  // Relabel only plain-text category links; preserve anchor, href, events and hidden items.
+  function navBilingual() {
+    const selector = [
+      '.sideArea .categoryNav.menu ul.category.normal-sub > li.category__item > a[href*="/categories/"]',
+      '.mobileNav a.appsItemCategoryTag_lowerLink[href*="/categories/"]',
+      '.hc-offcanvas-nav a.appsItemCategoryTag_lowerLink[href*="/categories/"]'
+    ].join(',');
+    for (const a of all(selector)) {
+      if (a.dataset.jtV10Nav || a.children.length) continue;
+      const original=norm(a.textContent);
+      if (!original) continue;
+      const key=original.normalize('NFKC').replace(/\s+/g,'').trim();
+      let p=categoryTranslations[key];
+      if (!p) {
+        // Mobile lower menu contains existing English and Japanese on a single line.
+        const mixed=original.match(/^([A-Za-z][A-Za-z\s&’'().,\-–]+?)\s+([\u3040-\u30ff\u3400-\u9fff].*)$/u);
+        if (mixed) p=[norm(mixed[1]),norm(mixed[2])];
+      }
+      if (!p) continue;
+      // Use the original Japanese for exact translation keys (including A–Z).
+      const ja=categoryTranslations[key] ? original : p[1];
+      a.replaceChildren(span('jt-v10-nav-en',p[0],'en'),span('jt-v10-nav-ja',ja,'ja'));
+      a.classList.add('jt-v10-nav-pair');
+      a.setAttribute('aria-label',p[0]+' / '+ja);
+      a.dataset.jtV10Nav='1';
+    }
+  }
+
   function utilityEnd() {
     const f=q('#mainFooter #utilities');
     if(!f || q(':scope > .jt-v8-utility-end',f)) return;
@@ -627,7 +656,7 @@
   function run() {
     // Separate sections: one unexpected theme structure cannot disable the rest.
     for (const job of [
-      staticTitles, footer, utilityEnd, navigationOrder, categoryLabels, bottomFooter, about, membership, product, watchTasting, homeClosing, () => {
+      staticTitles, footer, utilityEnd, navigationOrder, categoryLabels, navBilingual, bottomFooter, about, membership, product, watchTasting, homeClosing, () => {
         if (path === '/search') {
           root.classList.add('jt-polish-search');
           productCards(q('#itemthumbs'));
@@ -642,11 +671,11 @@
   // Built-in Apps may populate review/recommendation/history areas after DOM ready.
   // A bounded retry, without a page-wide observer or overriding theme listeners.
   window.addEventListener('load', run, {once:true});
-  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish(); searchEmptyDesign();}, 600);
-  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish(); searchEmptyDesign();}, 1800);
+  setTimeout(()=>{navigationOrder(); categoryLabels(); navBilingual(); listFinish(); searchEmptyDesign();}, 600);
+  setTimeout(()=>{navigationOrder(); categoryLabels(); navBilingual(); listFinish(); searchEmptyDesign();}, 1800);
   window.addEventListener('resize',staticTitles,{passive:true});
   // If the mobile drawer is initialized on first open, reorder its original nodes then.
-  document.addEventListener('click',e=>{if(e.target.closest?.('.hc-nav-trigger')){requestAnimationFrame(navigationOrder);setTimeout(navigationOrder,250);}},true);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.hc-nav-trigger')){requestAnimationFrame(()=>{navigationOrder();navBilingual();});setTimeout(()=>{navigationOrder();navBilingual();},250);}},true);
   if (path === '/about' || /contact|inquiry/i.test(path) || q('.inquirySection')) {
     // Recalculate after layout/font loading and when the top returns into view.
     requestAnimationFrame(titleCover);
