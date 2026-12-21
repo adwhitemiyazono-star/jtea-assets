@@ -2748,3 +2748,50 @@ html body #pagetopAnchor .jt-page-band .jt-band-eyebrow {
     margin-bottom: 2px !important;
   }
 }
+
+/* 左ナビの検索欄：PCのみ表示 */
+html body .sideArea-inner > .jt-side-search { display: none !important; }
+
+html body :is(#searchform, #search2, .searchformobile, .jt-side-search) input[name="q"] {
+  font-family: "Vollkorn", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+  color: #302923 !important;
+}
+html body :is(#searchform, #search2, .searchformobile, .jt-side-search) input[name="q"]::placeholder {
+  color: #78694f !important;
+  opacity: 1 !important;
+}
+
+@media (min-width: 1001px) {
+  html body .sideArea-inner > .jt-side-search {
+    display: flex !important;
+    align-items: stretch;
+    box-sizing: border-box;
+    height: 36px;
+    margin: 0 21px 13px;
+    background: #fcfbf8;
+    border: 1px solid #bfae89;
+    border-radius: 3px;
+  }
+  html body .jt-side-search > input[name="q"] {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 0 0 10px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+  }
+  html body .jt-side-search > button {
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #806a3c;
+    cursor: pointer;
+  }
+  html body .jt-side-search:focus-within {
+    outline: 2px solid #a48a55;
+    outline-offset: 2px;
+  }
+}
