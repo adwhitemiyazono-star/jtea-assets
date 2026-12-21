@@ -1,9 +1,9 @@
-/* JAZZ & TEA — site-wide polish v10
+/* JAZZ & TEA — site-wide polish v11
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
   const root = document.documentElement;
-  root.classList.add("jt-polish-v8","jt-polish-v9","jt-polish-v10");
+  root.classList.add("jt-polish-v8","jt-polish-v9","jt-polish-v10","jt-polish-v11");
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const q = (s, p = document) => p.querySelector(s);
   const all = (s, p = document) => [...p.querySelectorAll(s)];
