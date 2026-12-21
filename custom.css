@@ -2803,3 +2803,15 @@ html body :is(#searchform, #search2, .searchformobile, .jt-side-search) input[na
     padding-block-end: 14px !important;
   }
 }
+
+/* スマホ版：カテゴリーのタイトル帯の上下余白を揃える */
+@media (max-width: 767px) {
+  html body #pagetopAnchor #category-header {
+    padding-block-start: clamp(22px, calc(822px - 100vw), 57px) !important;
+    padding-block-end: 22px !important;
+  }
+  html body #pagetopAnchor #category-header > .category-title {
+    margin-block-end: 0 !important;
+    padding-block-end: 0 !important;
+  }
+}
