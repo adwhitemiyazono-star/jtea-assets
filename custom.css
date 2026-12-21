@@ -2992,3 +2992,7 @@ html.jtea-product-v1 body #item_page_wrap .firstview #itemAttention.jtea-purchas
     letter-spacing: .13em;
   }
 }
+
+html body #pagetopAnchor .jt-home-shop-link {
+  display: none !important;
+}
