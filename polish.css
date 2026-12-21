@@ -1,4 +1,4 @@
-/* JAZZ & TEA — site-wide polish v7
+/* JAZZ & TEA — site-wide polish v8
    Load AFTER custom.css, product.css and listing.css.
    Scoped additions; never edits BASE checkout, header, drawer or main slider. */
 :root {
@@ -979,4 +979,219 @@ html body #pagetopAnchor #instagramfeed > .linktoinstagram > a:hover {
 @media(prefers-reduced-motion:reduce) {
   html body #pagetopAnchor #moreItems > a,
   html body #pagetopAnchor #homecatvisual > .hero > a {transition:none!important}
+}
+
+/* v8 — final consistency refinements, limited to verified shop elements.
+ * Native links, controls, popup behavior and policy content are retained. */
+
+/* Sidebar search: the input inherited a 10px bottom margin and a 24px
+   content-box height inside its 36px flex form. Make both siblings align. */
+html.jt-polish-v8 body form.jt-side-search {
+  display:flex!important;align-items:center!important;box-sizing:border-box!important;
+  min-height:36px!important;height:36px!important;
+}
+html.jt-polish-v8 body form.jt-side-search > input[type=search] {
+  appearance:none!important;-webkit-appearance:none!important;
+  position:static!important;display:block!important;float:none!important;
+  flex:1 1 0!important;align-self:stretch!important;width:0!important;min-width:0!important;
+  height:auto!important;min-height:0!important;box-sizing:border-box!important;
+  margin:0!important;padding:0 0 0 10px!important;line-height:normal!important;
+  border:0!important;box-shadow:none!important;background:transparent!important;
+  font-family:var(--jt-polish-serif)!important;font-size:13px!important;
+}
+html.jt-polish-v8 body form.jt-side-search > button[type=submit] {
+  display:grid!important;place-items:center!important;flex:0 0 38px!important;
+  height:100%!important;align-self:stretch!important;margin:0!important;padding:0!important;
+}
+html.jt-polish-v8 body form.jt-side-search:focus-within {
+  outline:1px solid var(--jt-polish-gold)!important;outline-offset:2px!important;
+}
+
+/* Bilingual product titles: retain the actual name and kana, balance the
+   apparent stroke weight of Japanese Mincho with the Latin serif. */
+html.jt-polish-v8 body .item-title.jtea-catalogue-title > .jtea-catalogue-name,
+html.jt-polish-v8 body .item-title.jt-polish-card-title > .jt-polish-card-name {
+  font-weight:500!important;
+}
+html.jt-polish-v8 body .item-title :is(.jtea-catalogue-name,.jt-polish-card-name).jt-v8-name-ja,
+html.jt-polish-v8 body .item-title > .jtea-catalogue-name[lang=ja] {
+  font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif!important;
+  font-weight:600!important;letter-spacing:.01em!important;line-height:1.45!important;
+}
+html.jt-polish-v8 body :is(.item-price,.item-detail-price,.jt-polish-details dd) {
+  font-variant-numeric:lining-nums tabular-nums!important;
+  font-feature-settings:"lnum" 1,"tnum" 1!important;
+}
+
+/* Category choices: keep the established two-line typography, including
+   the previously Japanese-only entries. */
+html.jt-polish-v8 body ul.ChildCategories > li > a[data-jt-v8-category] {
+  box-sizing:border-box!important;min-width:0!important;white-space:normal!important;
+}
+html.jt-polish-v8 body ul.ChildCategories > li > a[data-jt-v8-category] > .jtea-subcat-en {
+  display:block!important;font:500 13px/1.4 var(--jt-polish-serif)!important;
+  color:var(--jt-polish-gold)!important;letter-spacing:.025em!important;
+  overflow-wrap:normal!important;white-space:normal!important;
+}
+html.jt-polish-v8 body ul.ChildCategories > li > a[data-jt-v8-category] > .jtea-subcat-jp {
+  display:block!important;font-size:13px!important;line-height:1.5!important;
+  font-weight:500!important;color:var(--jt-polish-ink)!important;
+  white-space:normal!important;
+}
+
+/* Product information: align with the standard body text, without changing
+   recipe, weights, temperature, prices or the detail layout. */
+html.jt-polish-v8.jtea-detail-refine.jtea-detail-finish.jtea-detail-readable body #item_page_wrap #item-body #item_detail .jd-info-table :is(.jtea-tasting-jp,.jtea-spec-body,.jd-info-row > .jd-info-value) {
+  font-size:16px!important;line-height:1.72!important;
+  font-variant-numeric:lining-nums tabular-nums!important;
+  font-feature-settings:"lnum" 1,"tnum" 1!important;
+}
+html.jt-polish-v8.jtea-detail-refine.jtea-detail-finish.jtea-detail-readable body #item_page_wrap #item-body #item_detail .jd-info-table :is(.jtea-tasting-en,.jtea-spec-block > .jtea-full-en,.jd-info-value .jtea-full-en) {
+  font-size:14px!important;line-height:1.65!important;color:#544c41!important;
+  font-variant-numeric:lining-nums tabular-nums!important;
+  font-feature-settings:"lnum" 1,"tnum" 1!important;
+}
+html.jt-polish-v8.jtea-detail-refine.jtea-detail-finish.jtea-detail-readable body #item_page_wrap #item-body #item_detail .jd-info-table :is(.jtea-profile-label,.jd-info-row > .jtea-subheading) {
+  color:#6b5428!important;
+}
+@media(max-width:480px) {
+  html.jt-polish-v8.jtea-detail-refine.jtea-detail-finish.jtea-detail-readable body #item_page_wrap #item-body #item_detail .jd-info-table :is(.jtea-tasting-jp,.jtea-spec-body,.jd-info-row > .jd-info-value) {
+    font-size:15.5px!important;line-height:1.65!important;
+  }
+}
+
+/* Shipping info: restyle BASE's native modal only, never alter display,
+   position, toggle state, prices, checkbox behavior or disclosure controls. */
+html.jt-polish-v8 body #postageInfo.shippingModal {
+  background:var(--jt-polish-paper)!important;color:var(--jt-polish-ink)!important;
+  font-family:var(--jt-polish-serif)!important;
+  border:1px solid var(--jt-polish-line)!important;border-radius:5px!important;
+  box-sizing:border-box!important;max-width:calc(100vw - 24px)!important;
+  font-variant-numeric:lining-nums tabular-nums!important;
+}
+html.jt-polish-v8 body #postageInfo .shippingInfoBlock {
+  color:var(--jt-polish-ink)!important;background:var(--jt-polish-paper)!important;
+}
+html.jt-polish-v8 body #postageInfo .shippingInfo__title {
+  font:500 clamp(17px,2.3vw,22px)/1.55 var(--jt-polish-serif)!important;
+  letter-spacing:.04em!important;color:var(--jt-polish-ink)!important;
+  border-color:var(--jt-polish-line)!important;
+}
+html.jt-polish-v8 body #postageInfo .shippingInfo__tab {
+  border-color:var(--jt-polish-line)!important;
+}
+html.jt-polish-v8 body #postageInfo .shippingInfo__tabButton {
+  font:500 14px/1.45 var(--jt-polish-serif)!important;
+  background:#f2eee4!important;color:#6b5428!important;
+  border-color:var(--jt-polish-line)!important;min-height:42px!important;
+}
+html.jt-polish-v8 body #postageInfo .shippingInfo__tabButton.is_active {
+  color:#f5e5c6!important;background:#171615 var(--jt-polish-texture) center/cover!important;
+  border-color:var(--jt-polish-gold)!important;
+}
+html.jt-polish-v8 body #postageInfo :is(.shippingInfo__intro,.shippingList__description,.shippingList__info,.cot-shipping-methodInfoType,.cot-shipping-sizeHeadPrefectures) {
+  font-family:var(--jt-polish-serif)!important;color:var(--jt-polish-ink)!important;
+  font-size:14px!important;line-height:1.65!important;
+}
+html.jt-polish-v8 body #postageInfo :is(.shippingList__title,.cot-shipping-sizeHeadName) {
+  color:#6b5428!important;font-family:var(--jt-polish-serif)!important;
+  font-weight:600!important;
+}
+html.jt-polish-v8 body #postageInfo :is(.shippingList,.cot-shipping-sizeContainer,.cot-shipping-sizeHead,.shippingList__info,th,td) {
+  border-color:#d8cdb3!important;
+}
+html.jt-polish-v8 body #postageInfo :is(.cot-shipping-methodInfo,.cot-shipping-sizeHead,th) {
+  background:#f3efe6!important;color:#493d2b!important;
+}
+html.jt-polish-v8 body #postageInfo :is(.cot-shipping-methodInfoToggle,.cot-shipping-sizeAreaToggle) {
+  color:#6b5428!important;
+}
+html.jt-polish-v8 body #postageInfo :is(.price,.cot-shipping-sizeBody td,.cot-shipping-sizeBody th) {
+  font-family:"Noto Serif JP","Times New Roman",serif!important;
+  font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1!important;
+}
+html.jt-polish-v8 body #postageInfo :is(button,label):focus-visible {
+  outline:2px solid var(--jt-polish-gold)!important;outline-offset:2px!important;
+}
+
+/* Footer utility layout. Social/search are kept as their original nodes,
+   with a shared closing row below the two original content columns. */
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities {
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:start!important;column-gap:clamp(24px,4vw,64px)!important;row-gap:22px!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities::before,
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities::after {content:none!important;display:none!important}
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities > :is(.utilityG1,.utilityG2) {
+  display:block!important;float:none!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:0!important;padding:0!important;
+  box-sizing:border-box!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities > :is(.utilityG1,.utilityG2) > .utility {
+  margin:0 0 24px!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities > :is(.utilityG1,.utilityG2) > .utility:last-child {
+  margin-bottom:0!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities .utility.imgbanner {
+  margin-top:0!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities .utility.imgbanner img {
+  max-height:440px!important;object-fit:contain!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities .jt-v8-utility-end {
+  grid-column:1/-1!important;display:grid!important;box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:16px 24px!important;align-items:center!important;
+  width:100%!important;min-width:0!important;padding:19px 0 0!important;margin:0!important;
+  border-top:1px solid rgba(128,104,49,.25)!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities .jt-v8-utility-end > :is(.utility.sociallinks,.widget.search) {
+  float:none!important;width:100%!important;max-width:480px!important;min-width:0!important;
+  margin:0 auto!important;padding:0!important;box-sizing:border-box!important;
+}
+html.jt-polish-v8 body #mainFooter #utilities .jt-v8-utility-end > :only-child {grid-column:1/-1!important}
+@media(max-width:767px) {
+  html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities {
+    grid-template-columns:minmax(0,1fr)!important;gap:20px!important;
+  }
+  html.jt-polish-v8 body #mainFooter #utilities.jt-v8-utilities .utility.imgbanner img {max-height:none!important}
+  html.jt-polish-v8 body #mainFooter #utilities .jt-v8-utility-end {
+    grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding-top:15px!important;
+  }
+}
+
+/* Legal and privacy pages: typography only; original legal wording remains. */
+html.jt-polish-v8 body .static_wrap:is(#law,#privacy) > :is(#law,#privacy) {
+  box-sizing:border-box!important;color:var(--jt-polish-ink)!important;
+  font-family:var(--jt-polish-serif)!important;
+}
+html.jt-polish-v8 body .static_wrap:is(#law,#privacy) > :is(#law,#privacy) :is(p,dd,dd li) {
+  font-family:var(--jt-polish-serif)!important;font-weight:400!important;
+  font-size:16px!important;line-height:1.85!important;color:var(--jt-polish-ink)!important;
+  word-break:normal!important;overflow-wrap:anywhere!important;
+  font-variant-numeric:lining-nums tabular-nums!important;
+  font-feature-settings:"lnum" 1,"tnum" 1!important;
+}
+html.jt-polish-v8 body .static_wrap:is(#law,#privacy) > :is(#law,#privacy) :is(h3,dt) {
+  color:#6b5428!important;font:600 17px/1.55 var(--jt-polish-serif)!important;
+  letter-spacing:.025em!important;margin:26px 0 10px!important;
+  padding:12px 0 0!important;border-top:1px solid rgba(128,104,49,.28)!important;
+  background:none!important;
+}
+html.jt-polish-v8 body .static_wrap:is(#law,#privacy) > :is(#law,#privacy) :is(p,dd) {
+  margin:0 0 10px!important;padding:0!important;
+}
+html.jt-polish-v8 body .static_wrap#privacy > #privacy dl {margin:18px 0 0!important}
+html.jt-polish-v8 body .static_wrap#privacy > #privacy dd ul {
+  padding:0 0 0 1em!important;margin:10px 0 0!important;
+}
+html.jt-polish-v8 body .static_wrap#privacy > #privacy dd li {margin:0 0 6px!important}
+@media(max-width:767px) {
+  html.jt-polish-v8 body .static_wrap:is(#law,#privacy) > :is(#law,#privacy) :is(p,dd,dd li) {
+    font-size:15px!important;line-height:1.8!important;
+  }
+  html.jt-polish-v8 body .static_wrap:is(#law,#privacy) > :is(#law,#privacy) :is(h3,dt) {
+    font-size:16px!important;margin-top:21px!important;
+  }
 }

@@ -1,8 +1,9 @@
-/* JAZZ & TEA — site-wide polish v7
+/* JAZZ & TEA — site-wide polish v8
    Presentation only. Existing links, forms, purchase controls and data stay intact. */
 (() => {
   'use strict';
   const root = document.documentElement;
+  root.classList.add("jt-polish-v8");
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const q = (s, p = document) => p.querySelector(s);
   const all = (s, p = document) => [...p.querySelectorAll(s)];
@@ -445,15 +446,141 @@
     h.dataset.jtPolish = '1';
   }
 
+  // v8: keep all existing links and membership controls; move the original LI.
+  function navigationOrder() {
+    for (const list of all('ul.staticNav.banner')) {
+      const contact=q(':scope > li.contact',list);
+      const note=q(':scope > li.freenav02',list);
+      const membership=q(':scope > li.membership',list);
+      if (!contact || !note || !membership || !q(':scope > li.about',list) || !q(':scope > li.freenav01',list)) continue;
+      if (contact.nextElementSibling !== note) list.insertBefore(contact,note);
+    }
+    // BASE's mobile source menu and separately generated off-canvas copy.
+    for (const list of all('.mobileNav > ul, .hc-offcanvas-nav .nav-content > ul')) {
+      const items=[...list.children];
+      const find=(test)=>items.find(li=>{const a=q(':scope > a[href]',li);return a && test(a.getAttribute('href'));});
+      const contact=find(h=>/thebase\.com\/inquiry\//.test(h));
+      const note=find(h=>/^https:\/\/note\.com\/jazzandtea\//.test(h));
+      const about=find(h=>/\/about\/?$/.test(h));
+      const official=find(h=>/^https:\/\/jtea\.jp\/?$/.test(h));
+      const membership=items.find(li=>li.classList.contains('membership')&&q('.linktomypage',li));
+      if(contact&&note&&about&&official&&membership&&contact.nextElementSibling!==note) list.insertBefore(contact,note);
+    }
+  }
+
+  // Verified shop category labels — only recognized labels; preserve URLs.
+  const categoryTranslations = {
+    '種類から選ぶ':['By Tea Type','種類から選ぶ'],
+    '色から選ぶ':['By Liquor Colour','色から選ぶ'],
+    'JAZZの曲名から選ぶ(A–Z)':['By Jazz Tune (A–Z)','JAZZの曲名から選ぶ'],
+    'JAZZの曲名から選ぶ(A-Z)':['By Jazz Tune (A–Z)','JAZZの曲名から選ぶ'],
+    '気分・シーンから選ぶ':['By Mood & Occasion','気分・シーンから選ぶ'],
+    '掲載ページから探す':['By Catalogue Page','掲載ページから探す'],
+    'カタログ未掲載':['Not in Catalogue','カタログ未掲載'],
+    'オンライン限定':['Exclusives','オンライン限定'],
+    '紅茶':['Black Tea','紅茶'], '緑茶':['Green Tea','緑茶'],
+    '白茶':['White Tea','白茶'], '烏龍茶':['Oolong Tea','烏龍茶'],
+    '青茶':['Oolong Tea','青茶'], '黒茶':['Dark Tea','黒茶'],
+    '黄茶':['Yellow Tea','黄茶'], 'ハーブティー':['Herbal Tea','ハーブティー'],
+    'ルイボスティー':['Rooibos Tea','ルイボスティー'],
+    'ノンカフェイン':['Caffeine-Free','ノンカフェイン'],
+    'カフェインレス':['Decaffeinated','カフェインレス'],
+    'ギフト':['Gifts','ギフト'], '茶器':['Teaware','茶器'],
+    '雑貨':['Accessories','雑貨'], '定期便':['Subscription','定期便'],
+    '赤':['Red','赤'], '青':['Blue','青'], '緑':['Green','緑'],
+    '黄':['Yellow','黄'], '紫':['Purple','紫'], 'ピンク':['Pink','ピンク'],
+
+  };
+  function categoryLabels() {
+    for (const a of all('ul.ChildCategories > li > a[href*="/categories/"]')) {
+      if(a.dataset.jtV8Category || q('a,button,input,img,svg',a)) continue;
+      const label=(a.getAttribute('aria-label')||a.textContent).normalize('NFKC').replace(/\s+/g,'').trim();
+      const pair=categoryTranslations[label];
+      if(!pair) continue;
+      a.replaceChildren(span('jtea-subcat-en',pair[0],'en'),span('jtea-subcat-jp',pair[1],'ja'));
+      a.setAttribute('aria-label',pair[0]+' / '+pair[1]);
+      a.dataset.jtV8Category='1';
+      a.dataset.jteaSubcat='true';
+    }
+  }
+
+  function utilityEnd() {
+    const f=q('#mainFooter #utilities');
+    if(!f || q(':scope > .jt-v8-utility-end',f)) return;
+    const g1=q(':scope > .utilityG1',f),g2=q(':scope > .utilityG2',f);
+    if(!g1||!g2||!q(':scope > .utility.realstore',g2)) return;
+    const social=q(':scope > .utility.sociallinks',g2), search=q(':scope > .widget.search',g2);
+    if(!social && !search) return;
+    const row=document.createElement('div');
+    row.className='jt-v8-utility-end';
+    if(social) row.append(social);
+    if(search) row.append(search);
+    f.append(row);
+    f.classList.add('jt-v8-utilities');
+  }
+
+  // Enhance only rendered results, not BASE's query, pagination, or matches.
+  // Count matching distinct terms first; favor product names, then product descriptors.
+  const fold = s => (s||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s\p{P}\p{S}]/gu,'');
+  const terms = [...new Set((new URLSearchParams(location.search).get('q')||'').normalize('NFKC').trim().split(/\s+/).map(fold).filter(Boolean))];
+  const initialCardOrders=new WeakMap();
+  function rankSearch() {
+    if(path!=='/search'||terms.length<2) return;
+    const grid=q('#itemthumbs');
+    if(!grid) return;
+    const cards=[...grid.children].filter(e=>e.matches('.item-box')&&q('.item-title',e));
+    if(cards.length<2) return;
+    let order=initialCardOrders.get(grid);
+    if(!order) {order=new Map(); initialCardOrders.set(grid,order);}
+    cards.forEach(c=>{if(!order.has(c))order.set(c,order.size);});
+    function score(card) {
+      const title=q('.item-title',card);
+      const name=fold([q('.jtea-catalogue-name,.jt-polish-card-name',title)?.textContent,q('.jtea-catalogue-kana,.jt-polish-card-kana',title)?.textContent].filter(Boolean).join(' '));
+      const desc=fold(title.textContent);
+      let hits=0,weight=0;
+      for(const t of terms) {
+        if(name.includes(t)) {hits++;weight+=3;}
+        else if(desc.includes(t)) {hits++;weight++;}
+      }
+      return [hits,weight];
+    }
+    const ranks=cards.map(c=>({c,s:score(c)}));
+    // Leave BASE's order as it is when none of the displayed products matches both.
+    if(!ranks.some(r=>r.s[0]===terms.length)) return;
+    ranks.sort((a,b)=>b.s[0]-a.s[0]||b.s[1]-a.s[1]||order.get(a.c)-order.get(b.c));
+    if(ranks.every((r,i)=>r.c===cards[i])) return;
+    // Move only cards, leaving every non-card/pagination node in its original slot.
+    const markers=cards.map(c=>{const mark=document.createComment('jt-rank');c.before(mark);return mark;});
+    ranks.forEach((r,i)=>markers[i].replaceWith(r.c));
+  }
+  const v8Observed=new WeakSet();
+  function listFinish() {
+    for(const n of all('.jtea-catalogue-name,.jt-polish-card-name')) {
+      n.classList.toggle('jt-v8-name-ja',jp(n.textContent));
+    }
+    rankSearch();
+    if(!window.MutationObserver) return;
+    for(const grid of all('#itemthumbs,#relatedItems,#viewhistoryBox')) {
+      if(v8Observed.has(grid)) continue;
+      v8Observed.add(grid);
+      let queued=false;
+      new MutationObserver(()=>{
+        if(queued)return;
+        queued=true;
+        requestAnimationFrame(()=>{queued=false; listFinish();});
+      }).observe(grid,{childList:true,subtree:true,characterData:true});
+    }
+  }
+
   function run() {
     // Separate sections: one unexpected theme structure cannot disable the rest.
     for (const job of [
-      staticTitles, footer, bottomFooter, about, membership, product, watchTasting, homeClosing, () => {
+      staticTitles, footer, utilityEnd, navigationOrder, categoryLabels, bottomFooter, about, membership, product, watchTasting, homeClosing, () => {
         if (path === '/search') {
           root.classList.add('jt-polish-search');
           productCards(q('#itemthumbs'));
         }
-      }
+      }, listFinish
     ]) {
       try { job(); } catch (e) { console.warn('[JAZZ & TEA polish]', e); }
     }
@@ -463,7 +590,11 @@
   // Built-in Apps may populate review/recommendation/history areas after DOM ready.
   // A bounded retry, without a page-wide observer or overriding theme listeners.
   window.addEventListener('load', run, {once:true});
+  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish();}, 600);
+  setTimeout(()=>{navigationOrder(); categoryLabels(); listFinish();}, 1800);
   window.addEventListener('resize',staticTitles,{passive:true});
+  // If the mobile drawer is initialized on first open, reorder its original nodes then.
+  document.addEventListener('click',e=>{if(e.target.closest?.('.hc-nav-trigger')){requestAnimationFrame(navigationOrder);setTimeout(navigationOrder,250);}},true);
   if (path === '/about' || /contact|inquiry/i.test(path) || q('.inquirySection')) {
     // Recalculate after layout/font loading and when the top returns into view.
     requestAnimationFrame(titleCover);
