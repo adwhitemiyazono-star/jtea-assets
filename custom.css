@@ -2737,3 +2737,14 @@ html body #pagetopAnchor .breadcrumb :is(li, a, span) {
   font-family: "Vollkorn", "Noto Serif JP", "Hiragino Mincho ProN",
     "Yu Mincho", Georgia, serif !important;
 }
+
+/* 全ページ：タイトル帯の日英バランスを調整 */
+html body #pagetopAnchor .jt-page-band .jt-band-eyebrow {
+  font-size: clamp(12px, 1.15vw, 15px) !important;
+  margin-bottom: 3px !important;
+}
+@media (max-width: 767px) {
+  html body #pagetopAnchor .jt-page-band .jt-band-eyebrow {
+    margin-bottom: 2px !important;
+  }
+}
