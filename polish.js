@@ -691,3 +691,79 @@
     setTimeout(run, 2200);
   }
 })();
+/* JAZZ & TEA | BASE first-lesson product, editorial layout.
+   Presentation-only. Preserves the original item, product details, links,
+   native reservation form, payment/shipping/date information and SEO metadata. */
+(()=>{
+  'use strict';
+  if(!/^\/items\/171006352\/?$/.test(location.pathname))return;
+  const page=document.documentElement, originalTitle='世界を旅するティーレッスン｜初回レッスン（TEA PASSPORT付き）';
+  const newNode=(tag,cls,txt)=>{const el=document.createElement(tag); if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+  const css=`
+html.jtea-lesson-v1 #item-body .jl-header .jtea-product-name{font-size:clamp(21px,3.8vw,30px)!important;line-height:1.42!important;font-weight:500!important;letter-spacing:.015em!important;text-wrap:balance}
+html.jtea-lesson-v1 #item-body .jl-header .jtea-product-kana{margin:8px 0 6px!important;line-height:1.65!important;font-size:17px!important}
+html.jtea-lesson-v1 #item-body .jl-passport{display:block;font-size:14px!important;color:#756b5e!important;line-height:1.5!important;letter-spacing:.025em!important}
+html.jtea-lesson-v1 #item-body .jl-header .jtea-product-catch{font-size:clamp(17px,2.2vw,23px)!important;line-height:1.45!important;letter-spacing:.04em!important}
+html.jtea-lesson-v1 #item-body .jl-header .jtea-product-catch-en{font-size:12px!important;font-style:italic!important}
+html.jtea-lesson-v1 #item-body .jl-header{margin-bottom:12px!important}
+html.jtea-lesson-v1 #itemAttention.jtea-purchase-info .preOrder{width:100%!important;background:transparent!important;margin:8px 0!important}
+html.jtea-lesson-v1 #itemAttention.jtea-purchase-info .preOrder__label{color:#806631!important;border:1px solid #b9a477!important;border-radius:2px!important;background:transparent!important;margin:4px 0!important}
+html.jtea-lesson-v1 #itemAttention.jtea-purchase-info .preOrder__data{box-sizing:border-box!important;width:100%!important;background:transparent!important;border:1px solid rgba(155,126,70,.45)!important;color:#51483f!important;font-weight:400!important;font-family:Vollkorn,"Noto Serif JP","Yu Mincho",serif!important;font-size:12px!important;line-height:1.6!important;margin:4px 0 8px!important;padding:10px 12px!important;white-space:normal!important;overflow-wrap:anywhere}
+html.jtea-lesson-v1 #item_detail .jl-title{font-size:13px!important;font-weight:400!important;text-align:center!important;letter-spacing:.14em!important;line-height:1.45!important;margin:0 0 16px!important;color:#806631!important}
+html.jtea-lesson-v1 #item_detail .jl-title-ja{display:block;font-family:Vollkorn,"Noto Serif JP","Yu Mincho",serif!important;font-size:19px!important;font-weight:500!important;color:#302923!important;letter-spacing:.035em!important;margin-top:3px!important}
+html.jtea-lesson-v1 #item_detail .jl-content .jtea-product-jp{margin:0 0 14px!important}
+html.jtea-lesson-v1 #item_detail .jl-content .jl-bullet{margin:0 0 5px!important}
+html.jtea-lesson-v1 #item_detail .jl-notice{font-size:12px!important;color:#756b5e!important;line-height:1.7!important}
+html.jtea-lesson-v1 #item_detail .jl-booking-link{display:block!important;box-sizing:border-box!important;text-align:center!important;padding:12px 9px!important;min-height:44px!important;background:#f9f7f0!important;border:1px solid #b4a070!important;color:#806631!important;text-decoration:none!important;font-size:14px!important;line-height:1.5!important}
+html.jtea-lesson-v1 #item_detail .jl-booking-link:hover{text-decoration:underline!important}
+@media(max-width:400px){html.jtea-lesson-v1 #item-body .jl-header .jtea-product-name{font-size:20px!important}html.jtea-lesson-v1 #item-body .jl-header .jtea-product-kana{font-size:15px!important}html.jtea-lesson-v1 #item-body .jl-passport{font-size:13px!important}}
+`;
+  function apply(){
+    if(page.classList.contains('jtea-lesson-v1'))return;
+    const root=document.querySelector('#item-body'),title=root?.querySelector('h1.itemTitle'),detail=document.querySelector('#item_detail'),desc=detail?.querySelector(':scope > p');
+    if(!title||!detail||!desc||title.textContent.trim()!==originalTitle||title.children.length)return;
+    const bookingLink=desc.querySelector('a');
+    if(!bookingLink||bookingLink.getAttribute('href')!=='https://booking.jtea.jp/base-lesson/'||desc.querySelector('img,video,iframe,form,button,input,script'))return;
+    // Break the native description into lines while retaining the original anchor and text.
+    const lines=[[]]; for(const n of desc.childNodes){if(n.nodeName==='BR')lines.push([]);else lines.at(-1).push(n);}
+    const ltext=ln=>ln.map(n=>n.textContent).join('').trim();
+    const headings={'【セット内容】':['LESSON CONTENTS','セット内容'],'【ご予約について】':['RESERVATION','ご予約について'],'【お土産のお届けについて】':['DELIVERY','お土産のお届けについて']};
+    if(ltext(lines[0])!=='一杯のお茶から、世界を旅する。'||!Object.keys(headings).every(x=>lines.some(ln=>ltext(ln)===x)))return;
+    const header=newNode('div','jtea-product-header jtea-product-other jl-header');
+    header.append(newNode('div','jtea-product-catch','一杯のお茶から、世界を旅する。'),newNode('div','jtea-product-catch-en','Explore the world through tea, one cup at a time.'),newNode('div','jtea-product-line'));
+    title.before(header);
+    title.setAttribute('aria-label',originalTitle);
+    const name=newNode('span','jtea-product-name jtea-detail-ja','世界を旅するティーレッスン');
+    const sub=newNode('span','jtea-product-kana','初回レッスン');
+    sub.append(newNode('span','jl-passport','（TEA PASSPORT付き）'));
+    title.replaceChildren(name,sub);header.append(title);
+    const content=newNode('div','jtea-content jtea-other-content jl-content');
+    for(const ln of lines.slice(1)){
+      const t=ltext(ln);if(!t)continue;
+      if(headings[t]){
+        content.append(newNode('div','jtea-section-divider'));
+        const h=newNode('h2','jl-title',headings[t][0]);h.append(newNode('span','jl-title-ja',headings[t][1]));content.append(h);
+        continue;
+      }
+      const p=newNode('div','jtea-product-jp'+(t.startsWith('・')?' jl-bullet':t.startsWith('※')?' jl-notice':''));
+      for(const n of ln)p.append(n); // move the original BASE anchor, keeping its attributes
+      if(p.contains(bookingLink)){
+        bookingLink.classList.add('jl-booking-link');
+        bookingLink.textContent='レッスンのご予約はこちら';
+        bookingLink.setAttribute('aria-label','レッスン専用予約ページ https://booking.jtea.jp/base-lesson/');
+      }
+      content.append(p);
+    }
+    desc.replaceWith(content);
+    const style=newNode('style','',css);style.id='jtea-lesson-presentation-style';document.head.append(style);
+    page.classList.add('jtea-product-v1','jtea-lesson-v1');
+    document.querySelector('#itemAttention')?.classList.add('jtea-purchase-info');
+    document.querySelectorAll('#price .tax').forEach(t=>t.classList.toggle('jtea-tax-bilingual',t.textContent.trim()==='税込'));
+    const button=root.querySelector('#purchase_form button.purchaseButton__btn--addToCart');
+    if(button&&!button.children.length&&button.textContent.trim()==='予約注文する'){
+      button.replaceChildren(newNode('span','jd-button-en','RESERVE LESSON'),newNode('span','jd-button-jp','予約注文する'));
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
+  window.addEventListener('load',apply,{once:true});
+})();
