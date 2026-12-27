@@ -1690,8 +1690,8 @@ html.jtea-lesson-v31 #item_detail .jl-booking-link:focus-visible{outline:2px sol
 /* v40: visual change restricted to search candidate cards; mobile retains all v39 dimensions. */
 section.noItems.jt-v9-search .jt-search-suggestions .jt-v40-candidate-desktop{display:none!important}
 @media(min-width:768px){
- section.noItems.jt-v9-search .jt-search-suggestions:has(>a.jt-v33-candidate){display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px 24px;align-items:start}
- section.noItems.jt-v9-search .jt-search-suggestions:has(>a.jt-v33-candidate)>:not(a.jt-v33-candidate){grid-column:1/-1}
+ html.jt-polish-search body #pagetopAnchor section.noItems.jt-v9-search .jt-search-suggestions:has(>a.jt-v33-candidate){display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px 24px;align-items:start}
+ html.jt-polish-search body #pagetopAnchor section.noItems.jt-v9-search .jt-search-suggestions:has(>a.jt-v33-candidate)>:not(a.jt-v33-candidate){grid-column:1/-1}
  section.noItems.jt-v9-search .jt-search-suggestions>a.jt-v33-candidate{box-sizing:border-box;width:100%;max-width:520px;justify-content:flex-start!important;align-items:center;gap:16px;padding:10px 0!important;text-align:left!important}
  section.noItems.jt-v9-search .jt-v33-candidate-photo{width:120px;height:90px;object-fit:contain;flex:none}
  section.noItems.jt-v9-search .jt-v33-candidate-copy{display:none!important}
@@ -1704,7 +1704,7 @@ section.noItems.jt-v9-search .jt-search-suggestions .jt-v40-candidate-desktop{di
  section.noItems.jt-v9-search .jt-v40-candidate-link{font:400 12px/1.4 Vollkorn,"Noto Serif JP","Hiragino Mincho ProN",serif!important;color:#806a35;margin-top:7px}
 }
 @media(min-width:1200px){
- section.noItems.jt-v9-search .jt-search-suggestions:has(>a.jt-v33-candidate){grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.jt-polish-search body #pagetopAnchor section.noItems.jt-v9-search .jt-search-suggestions:has(>a.jt-v33-candidate){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 `;document.head.append(st)})();
 /* v33 -- P0: read the current BASE form; never alter posted values, option set,
