@@ -1494,3 +1494,35 @@ html.jt-polish-v8.jt-polish-v9.jt-polish-v10.jt-polish-v11.jt-polish-v12 body :i
   display:block!important;margin:0!important;padding:0!important;white-space:normal!important;
 }
 /* Keep the subtle pointer background from v10, without changing font weight. */
+
+
+/* 2026-12-29: Keep only the collection tab labels legible on iOS. */
+#pagetopAnchor #jt-collection-page .jt-collection-tabs > button.jt-discovery-action[data-jt-saved-view] {
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+#pagetopAnchor #jt-collection-page .jt-collection-tabs > button.jt-discovery-action[data-jt-saved-view][aria-pressed="true"] {
+  background:#141313 url("https://adwhitemiyazono-star.github.io/jtea-assets/black_1.jpg?v=2") center/cover no-repeat!important;
+  color:#fffaf0!important;
+  border-color:#a58c55!important;
+}
+#pagetopAnchor #jt-collection-page .jt-collection-tabs > button.jt-discovery-action[data-jt-saved-view][aria-pressed="true"] > .jt-finder-en {
+  color:#d4bf91!important;
+  -webkit-text-fill-color:#d4bf91!important;
+}
+#pagetopAnchor #jt-collection-page .jt-collection-tabs > button.jt-discovery-action[data-jt-saved-view][aria-pressed="true"] > .jt-finder-ja {
+  color:#fffaf0!important;
+  -webkit-text-fill-color:#fffaf0!important;
+}
+#pagetopAnchor #jt-collection-page .jt-collection-tabs > button.jt-discovery-action[data-jt-saved-view][aria-pressed="false"] {
+  background:#faf9f6!important;
+  color:#302923!important;
+}
+#pagetopAnchor #jt-collection-page .jt-collection-tabs > button.jt-discovery-action[data-jt-saved-view][aria-pressed="false"] > .jt-finder-en {
+  color:#806831!important;
+  -webkit-text-fill-color:#806831!important;
+}
+#pagetopAnchor #jt-collection-page .jt-collection-tabs > button.jt-discovery-action[data-jt-saved-view][aria-pressed="false"] > .jt-finder-ja {
+  color:#302923!important;
+  -webkit-text-fill-color:#302923!important;
+}
